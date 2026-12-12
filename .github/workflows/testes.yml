@@ -1,7 +1,8 @@
 name: Testes
 
-# Roda a cada envio e a cada pull request: confere a sintaxe do JavaScript e testa a página no Chromium
-# (idioma, acessibilidade, celular, movimento reduzido e 404).
+# Roda a cada envio e a cada pull request: confere a sintaxe do JavaScript, as regras de matemática e o conteúdo
+# das missões, as páginas de SEO geradas, a ementa e o jogo inteiro no Chromium (as 6 missões jogadas de ponta a
+# ponta, revisão, certificado, idioma, teclado, celular e acessibilidade com axe).
 on:
   push:
   pull_request:
@@ -18,15 +19,21 @@ jobs:
         with:
           persist-credentials: false
       - name: Sintaxe do JavaScript
-        run: for f in js/*.js testes/*.js ferramentas/*.js; do node --check "$f"; done
+        run: for f in js/*.js js/jogo/*.js testes/*.js testes/*.cjs testes/*.mjs ferramentas/*.js ferramentas/*.mjs; do node --check "$f"; done
+      - name: Regras de matemática e conteúdo das missões
+        run: node --test testes/logica.test.mjs testes/conteudo.test.mjs
+      - name: Páginas de SEO em dia com o conteúdo
+        run: node ferramentas/gerar-paginas.mjs --verificar
       - name: Manifest e ruleset são JSON válido
         run: |
           python3 -m json.tool manifest.webmanifest > /dev/null
           python3 -m json.tool docs/github/ruleset-nautilus-math.json > /dev/null
+          for f in conteudo/*.json conteudo/missoes/*.json; do python3 -m json.tool "$f" > /dev/null; done
       - name: Página no navegador
         run: |
-          npm install --no-save --no-audit --no-fund playwright@1.66.0
+          npm install --no-save --no-audit --no-fund playwright@1.66.0 axe-core@4
           npx playwright install --with-deps chromium
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
           node testes/e2e.js http://localhost:8765/
+          node testes/jogo.e2e.cjs http://localhost:8765/

@@ -1,0 +1,451 @@
+{
+  "id": "cardumes",
+  "quem": "nautilus",
+  "titulo": {
+    "pt": "Cardumes que se cruzam",
+    "en": "Overlapping shoals"
+  },
+  "seo": {
+    "slug": "uniao-e-intersecao-de-conjuntos",
+    "titulo": {
+      "pt": "União e interseção de conjuntos: contar sem repetir",
+      "en": "Union and intersection of sets: counting without repeats"
+    },
+    "descricao": {
+      "pt": "Aprenda união, interseção e cardinalidade de conjuntos montando um diagrama de Venn interativo. Por que |A ∪ B| = |A| + |B| − |A ∩ B|. Grátis, em português e inglês.",
+      "en": "Learn set union, intersection and cardinality by building an interactive Venn diagram. Why |A ∪ B| = |A| + |B| − |A ∩ B|. Free, in Portuguese and English."
+    }
+  },
+  "abertura": {
+    "pt": "Duas expedições contaram as criaturas de um recife. Uma anotou quem brilha no escuro (5 criaturas); a outra, quem vive em grupo (5 criaturas). Somando as listas dá 10, mas o recife não tem 10 criaturas. Onde está o erro?",
+    "en": "Two expeditions counted the creatures on a reef. One noted who glows in the dark (5 creatures); the other, who lives in groups (5 creatures). Adding the lists gives 10, but the reef doesn't have 10 creatures. Where's the mistake?"
+  },
+  "licao": {
+    "ideia": {
+      "pt": "Um conjunto é uma coleção de elementos distintos: cada elemento conta uma vez só. A união A ∪ B junta tudo o que está em A ou em B. A interseção A ∩ B guarda só o que está nos dois. A cardinalidade |A| é quantos elementos A tem. Quem está nos dois conjuntos aparece nas duas listas, por isso |A| + |B| conta esses elementos duas vezes.",
+      "en": "A set is a collection of distinct elements: each element counts only once. The union A ∪ B gathers everything in A or in B. The intersection A ∩ B keeps only what is in both. The cardinality |A| is how many elements A has. Whatever is in both sets appears on both lists, so |A| + |B| counts those elements twice."
+    },
+    "exemplo": {
+      "figura": {
+        "tipo": "venn",
+        "rotulos": {
+          "a": {
+            "pt": "A",
+            "en": "A"
+          },
+          "b": {
+            "pt": "B",
+            "en": "B"
+          }
+        },
+        "contagens": {
+          "a": 3,
+          "ab": 2,
+          "b": 2,
+          "fora": 0
+        }
+      },
+      "passos": [
+        {
+          "pt": "A tem 5 elementos, B tem 4, e 2 deles estão nos dois.",
+          "en": "A has 5 elements, B has 4, and 2 of them are in both."
+        },
+        {
+          "pt": "Somar 5 + 4 = 9 conta os 2 do meio duas vezes. Tirando uma vez: |A ∪ B| = 5 + 4 − 2 = 7.",
+          "en": "Adding 5 + 4 = 9 counts the 2 in the middle twice. Removing them once: |A ∪ B| = 5 + 4 − 2 = 7."
+        },
+        {
+          "pt": "Conferindo pelas regiões do diagrama: só A tem 3, A ∩ B tem 2, só B tem 2. 3 + 2 + 2 = 7.",
+          "en": "Checking with the diagram's regions: only A has 3, A ∩ B has 2, only B has 2. 3 + 2 + 2 = 7."
+        }
+      ]
+    },
+    "confira": {
+      "pergunta": {
+        "pt": "Se |A| = 6, |B| = 6 e |A ∩ B| = 6, quanto vale |A ∪ B|?",
+        "en": "If |A| = 6, |B| = 6 and |A ∩ B| = 6, what is |A ∪ B|?"
+      },
+      "opcoes": [
+        {
+          "texto": {
+            "pt": "12",
+            "en": "12"
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Os 6 elementos comuns foram contados duas vezes. Se a interseção tem 6 e cada conjunto tem 6, A e B são o mesmo conjunto.",
+            "en": "The 6 shared elements were counted twice. If the intersection has 6 and each set has 6, A and B are the same set."
+          }
+        },
+        {
+          "texto": {
+            "pt": "6",
+            "en": "6"
+          },
+          "ok": true,
+          "fb": {
+            "pt": "Isso: 6 + 6 − 6 = 6. A e B têm exatamente os mesmos elementos.",
+            "en": "Right: 6 + 6 − 6 = 6. A and B have exactly the same elements."
+          }
+        },
+        {
+          "texto": {
+            "pt": "0",
+            "en": "0"
+          },
+          "ok": false,
+          "fb": {
+            "pt": "A união nunca tem menos elementos que cada conjunto: tudo o que está em A também está em A ∪ B.",
+            "en": "The union never has fewer elements than either set: everything in A is also in A ∪ B."
+          }
+        }
+      ]
+    }
+  },
+  "etapas": [
+    {
+      "tipo": "venn",
+      "modo": "classificar",
+      "rotulos": {
+        "a": {
+          "pt": "Brilham no escuro",
+          "en": "Glow in the dark"
+        },
+        "b": {
+          "pt": "Vivem em grupo",
+          "en": "Live in groups"
+        }
+      },
+      "previsao": {
+        "pergunta": {
+          "pt": "Antes de montar: quantas criaturas diferentes as duas expedições viram, juntas?",
+          "en": "Before building it: how many different creatures did the two expeditions see, together?"
+        },
+        "resposta": 7
+      },
+      "pedido": {
+        "pt": "Leve cada criatura para a região certa do diagrama. As fichas dizem o que as expedições anotaram. Dá para arrastar ou usar os botões de cada ficha.",
+        "en": "Move each creature to the right region of the diagram. The cards say what the expeditions noted. You can drag or use each card's buttons."
+      },
+      "itens": [
+        {
+          "nome": {
+            "pt": "Água-viva",
+            "en": "Jellyfish"
+          },
+          "a": true,
+          "b": true
+        },
+        {
+          "nome": {
+            "pt": "Peixe-lanterna",
+            "en": "Lanternfish"
+          },
+          "a": true,
+          "b": true
+        },
+        {
+          "nome": {
+            "pt": "Krill",
+            "en": "Krill"
+          },
+          "a": true,
+          "b": true
+        },
+        {
+          "nome": {
+            "pt": "Lula-vampiro",
+            "en": "Vampire squid"
+          },
+          "a": true,
+          "b": false
+        },
+        {
+          "nome": {
+            "pt": "Tamboril",
+            "en": "Anglerfish"
+          },
+          "a": true,
+          "b": false
+        },
+        {
+          "nome": {
+            "pt": "Sardinha",
+            "en": "Sardine"
+          },
+          "a": false,
+          "b": true
+        },
+        {
+          "nome": {
+            "pt": "Golfinho",
+            "en": "Dolphin"
+          },
+          "a": false,
+          "b": true
+        },
+        {
+          "nome": {
+            "pt": "Polvo",
+            "en": "Octopus"
+          },
+          "a": false,
+          "b": false
+        }
+      ],
+      "pistas": [
+        {
+          "pt": "Olhe uma ficha por vez: ela diz “sim” ou “não” para cada conjunto. Quantas combinações de sim e não existem?",
+          "en": "Look at one card at a time: it says “yes” or “no” for each set. How many combinations of yes and no are there?"
+        },
+        {
+          "pt": "Sim e sim vai para o meio (A ∩ B). Só um “sim” vai para o lado daquele conjunto. Nenhum “sim” fica fora dos dois círculos, mas ainda dentro do retângulo.",
+          "en": "Yes and yes goes in the middle (A ∩ B). A single “yes” goes to that set's side. No “yes” stays outside both circles but still inside the rectangle."
+        },
+        {
+          "pt": "Meio: água-viva, peixe-lanterna e krill. Só brilham: lula-vampiro e tamboril. Só em grupo: sardinha e golfinho. Fora: polvo.",
+          "en": "Middle: jellyfish, lanternfish and krill. Only glow: vampire squid and anglerfish. Only groups: sardine and dolphin. Outside: octopus."
+        }
+      ],
+      "concluir": {
+        "pt": "Cada criatura ocupa um lugar só. As 3 do meio estão nas duas listas.",
+        "en": "Each creature takes exactly one place. The 3 in the middle are on both lists."
+      }
+    },
+    {
+      "tipo": "numero",
+      "figura": {
+        "tipo": "venn",
+        "rotulos": {
+          "a": {
+            "pt": "Brilham",
+            "en": "Glow"
+          },
+          "b": {
+            "pt": "Em grupo",
+            "en": "Groups"
+          }
+        },
+        "contagens": {
+          "a": 2,
+          "ab": 3,
+          "b": 2,
+          "fora": 1
+        }
+      },
+      "pedido": {
+        "pt": "Pelo diagrama, quanto vale |A ∪ B|, o número de criaturas que brilham ou vivem em grupo?",
+        "en": "From the diagram, what is |A ∪ B|, the number of creatures that glow or live in groups?"
+      },
+      "resposta": 7,
+      "erros": [
+        {
+          "valor": 10,
+          "fb": {
+            "pt": "Você somou |A| + |B| = 5 + 5. As 3 criaturas do meio entraram duas vezes.",
+            "en": "You added |A| + |B| = 5 + 5. The 3 creatures in the middle went in twice."
+          }
+        },
+        {
+          "valor": 8,
+          "fb": {
+            "pt": "Você incluiu o polvo, que está fora dos dois círculos: ele não brilha nem vive em grupo.",
+            "en": "You included the octopus, which is outside both circles: it neither glows nor lives in groups."
+          }
+        },
+        {
+          "valor": 3,
+          "fb": {
+            "pt": "3 é |A ∩ B|, só o meio. A união é tudo o que está em pelo menos um dos círculos.",
+            "en": "3 is |A ∩ B|, just the middle. The union is everything in at least one of the circles."
+          }
+        }
+      ],
+      "pistas": [
+        {
+          "pt": "Quais regiões ficam dentro de pelo menos um círculo?",
+          "en": "Which regions are inside at least one circle?"
+        },
+        {
+          "pt": "Some só A, o meio e só B. Deixe de fora a região externa.",
+          "en": "Add only A, the middle and only B. Leave the outer region out."
+        },
+        {
+          "pt": "2 + 3 + 2 = 7. Pela fórmula: 5 + 5 − 3 = 7.",
+          "en": "2 + 3 + 2 = 7. By the formula: 5 + 5 − 3 = 7."
+        }
+      ],
+      "concluir": {
+        "pt": "|A ∪ B| = 7. Somar as listas (10) contou o meio duas vezes.",
+        "en": "|A ∪ B| = 7. Adding the lists (10) counted the middle twice."
+      }
+    },
+    {
+      "tipo": "escolha",
+      "quem": "axiom",
+      "pedido": {
+        "pt": "Agora sem desenho: qual fórmula dá |A ∪ B| para quaisquer conjuntos finitos A e B?",
+        "en": "Now without a drawing: which formula gives |A ∪ B| for any finite sets A and B?"
+      },
+      "opcoes": [
+        {
+          "texto": {
+            "pt": "|A| + |B|",
+            "en": "|A| + |B|"
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Só funciona quando A e B não têm nada em comum. No recife deu 10, e a resposta era 7.",
+            "en": "Only works when A and B share nothing. On the reef it gave 10, and the answer was 7."
+          }
+        },
+        {
+          "texto": {
+            "pt": "|A| + |B| − |A ∩ B|",
+            "en": "|A| + |B| − |A ∩ B|"
+          },
+          "ok": true,
+          "fb": {
+            "pt": "É o princípio da inclusão e exclusão: inclui os dois e exclui uma vez o que foi contado em dobro.",
+            "en": "That's the inclusion–exclusion principle: include both, then exclude once what was counted twice."
+          }
+        },
+        {
+          "texto": {
+            "pt": "|A| + |B| − 2·|A ∩ B|",
+            "en": "|A| + |B| − 2·|A ∩ B|"
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Assim o meio some de vez: isso conta só quem está em exatamente um conjunto (a diferença simétrica).",
+            "en": "That removes the middle entirely: it counts only who is in exactly one set (the symmetric difference)."
+          }
+        },
+        {
+          "texto": {
+            "pt": "|A ∩ B|",
+            "en": "|A ∩ B|"
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Isso é só o meio. A união é maior ou igual a cada conjunto.",
+            "en": "That's just the middle. The union is at least as large as each set."
+          }
+        }
+      ],
+      "pistas": [
+        {
+          "pt": "Teste cada fórmula com os números do recife: |A| = 5, |B| = 5, |A ∩ B| = 3. Qual dá 7?",
+          "en": "Test each formula with the reef's numbers: |A| = 5, |B| = 5, |A ∩ B| = 3. Which gives 7?"
+        },
+        {
+          "pt": "Quantas vezes o meio é contado em |A| + |B|? Quantas vezes ele deveria ser contado?",
+          "en": "How many times is the middle counted in |A| + |B|? How many times should it be counted?"
+        },
+        {
+          "pt": "O meio entra duas vezes e deveria entrar uma. Tira-se |A ∩ B| uma vez: |A| + |B| − |A ∩ B|.",
+          "en": "The middle goes in twice and should go in once. Subtract |A ∩ B| once: |A| + |B| − |A ∩ B|."
+        }
+      ]
+    },
+    {
+      "tipo": "numero",
+      "quem": "delta",
+      "pedido": {
+        "pt": "Caso-limite: se nenhuma criatura estivesse nos dois conjuntos, com |A| = 5 e |B| = 5, quanto valeria |A ∪ B|?",
+        "en": "Edge case: if no creature were in both sets, with |A| = 5 and |B| = 5, what would |A ∪ B| be?"
+      },
+      "resposta": 10,
+      "erros": [
+        {
+          "valor": 7,
+          "fb": {
+            "pt": "7 era a resposta quando 3 estavam nos dois. Agora o meio está vazio: |A ∩ B| = 0.",
+            "en": "7 was the answer when 3 were in both. Now the middle is empty: |A ∩ B| = 0."
+          }
+        },
+        {
+          "valor": 5,
+          "fb": {
+            "pt": "Seria 5 se A e B fossem o mesmo conjunto. Aqui eles não têm nada em comum.",
+            "en": "It would be 5 if A and B were the same set. Here they have nothing in common."
+          }
+        }
+      ],
+      "pistas": [
+        {
+          "pt": "Quanto vale |A ∩ B| se ninguém está nos dois?",
+          "en": "What is |A ∩ B| if nobody is in both?"
+        },
+        {
+          "pt": "Use a fórmula com |A ∩ B| = 0.",
+          "en": "Use the formula with |A ∩ B| = 0."
+        },
+        {
+          "pt": "5 + 5 − 0 = 10. Conjuntos sem elementos em comum se chamam disjuntos.",
+          "en": "5 + 5 − 0 = 10. Sets with no elements in common are called disjoint."
+        }
+      ],
+      "concluir": {
+        "pt": "Quando A ∩ B = ∅ (conjuntos disjuntos), somar dá certo, e a fórmula continua valendo: o termo subtraído é zero.",
+        "en": "When A ∩ B = ∅ (disjoint sets), adding works, and the formula still holds: the subtracted term is zero."
+      }
+    }
+  ],
+  "transferencia": {
+    "tipo": "numero",
+    "pedido": {
+      "pt": "Numa turma de 40 estudantes, 25 fazem Python, 18 fazem SQL e 9 fazem os dois. Quantos fazem pelo menos uma das duas matérias?",
+      "en": "In a class of 40 students, 25 take Python, 18 take SQL and 9 take both. How many take at least one of the two subjects?"
+    },
+    "resposta": 34,
+    "erros": [
+      {
+        "valor": 43,
+        "fb": {
+          "pt": "25 + 18 conta duas vezes os 9 que fazem as duas.",
+          "en": "25 + 18 counts the 9 who take both twice."
+        }
+      },
+      {
+        "valor": 25,
+        "fb": {
+          "pt": "25 são só os que fazem Python. Faltou quem faz só SQL: 18 − 9 = 9.",
+          "en": "25 are only the Python students. You left out those taking only SQL: 18 − 9 = 9."
+        }
+      },
+      {
+        "valor": 6,
+        "fb": {
+          "pt": "6 é quantos não fazem nenhuma (40 − 34). A pergunta é quantos fazem pelo menos uma.",
+          "en": "6 is how many take neither (40 − 34). The question asks how many take at least one."
+        }
+      },
+      {
+        "valor": 40,
+        "fb": {
+          "pt": "40 é a turma toda, o universo. Nem todo mundo faz alguma das duas.",
+          "en": "40 is the whole class, the universe. Not everyone takes one of the two."
+        }
+      }
+    ],
+    "pistas": [
+      {
+        "pt": "Quem são A, B e A ∩ B aqui?",
+        "en": "Who are A, B and A ∩ B here?"
+      },
+      {
+        "pt": "|Python| = 25, |SQL| = 18, |Python ∩ SQL| = 9. O 40 é o universo e não entra na fórmula.",
+        "en": "|Python| = 25, |SQL| = 18, |Python ∩ SQL| = 9. The 40 is the universe and doesn't go into the formula."
+      },
+      {
+        "pt": "25 + 18 − 9 = 34. E 40 − 34 = 6 não fazem nenhuma.",
+        "en": "25 + 18 − 9 = 34. And 40 − 34 = 6 take neither."
+      }
+    ],
+    "concluir": {
+      "pt": "34 fazem pelo menos uma. A mesma ideia do recife, com outros números.",
+      "en": "34 take at least one. The same idea as the reef, with other numbers."
+    }
+  }
+}

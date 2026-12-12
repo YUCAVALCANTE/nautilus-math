@@ -1,0 +1,22 @@
+{
+  "laboratorios": [
+    {
+      "id": "conjuntos", "numero": 1, "mundos": ["01 · Sets"], "cor": "#7AA9A2",
+      "nome": { "pt": "Conjuntos", "en": "Sets" },
+      "resumo": { "pt": "Uniões, interseções, diferença e complemento. Contar sem repetir e provar igualdades pintando regiões.", "en": "Unions, intersections, difference and complement. Count without repeats and prove identities by shading regions." },
+      "missoes": ["cardumes", "regioes"]
+    },
+    {
+      "id": "vetores", "numero": 2, "mundos": ["03 · Vectors"], "cor": "#C19C55",
+      "nome": { "pt": "Vetores", "en": "Vectors" },
+      "resumo": { "pt": "Direção e tamanho, soma, norma, produto escalar e as duas formas de medir semelhança.", "en": "Direction and length, addition, norm, dot product and two ways to measure similarity." },
+      "missoes": ["correntes", "similaridades"]
+    },
+    {
+      "id": "matrizes", "numero": 3, "mundos": ["04 · Matrices"], "cor": "#7089A3",
+      "nome": { "pt": "Matrizes", "en": "Matrices" },
+      "resumo": { "pt": "Matrizes como movimentos do plano: para onde vão î e ĵ, determinante e por que a ordem da composição importa.", "en": "Matrices as moves of the plane: where î and ĵ go, the determinant and why the order of composition matters." },
+      "missoes": ["transforma", "ordem"]
+    }
+  ]
+}

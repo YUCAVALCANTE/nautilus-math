@@ -3,7 +3,7 @@
 **Discover the patterns of nature.**
 Jogo educacional gratuito e open source da [Code Fauna](https://yucavalcante.com/code-fauna/): matemática computacional, em português e inglês.
 
-Página: **https://yucavalcante.com/nautilus-math/** (em construção: por enquanto, a ementa)
+Ementa: **https://yucavalcante.com/nautilus-math/** · Jogar: **https://yucavalcante.com/nautilus-math/jogar/**
 
 ## O jogo
 
@@ -18,6 +18,20 @@ Um mundo abstrato que muda de forma à medida que relações matemáticas são d
 
 Cada missão segue cinco etapas: observar, prever, manipular, comparar com a definição e justificar com um caso novo. O MVP cobre 01 Sets, 03 Vectors e 04 Matrices (transformações em 2D).
 
+## O MVP jogável
+
+Três laboratórios, seis missões, cada uma com lição (ideia, exemplo resolvido passo a passo e uma pergunta para conferir), quatro ou cinco etapas e uma transferência sem cópia:
+
+| Laboratório | Missões |
+| --- | --- |
+| 1 · Conjuntos | Cardumes que se cruzam (união, interseção, inclusão e exclusão) · Regiões da concha (diferença, complemento, De Morgan) |
+| 2 · Vetores | Correntes (soma, norma, desigualdade triangular) · O mapa de similaridades (distância, produto escalar, cosseno, vetor nulo) |
+| 3 · Matrizes | A concha se transforma (î e ĵ, espelho, cisalhamento, giro, determinante) · A ordem importa (composição, AB ≠ BA) |
+
+As escolhas de didática vêm de pesquisa: falha produtiva (prever antes de ver), integração intrínseca (a matemática é a própria mecânica), manipulação direta com alternativa numérica, exemplos resolvidos com revelação gradual, pistas em três degraus e revisão espaçada. Os laboratórios aceitam qualquer solução válida e explicam o erro mais comum de cada conta.
+
+Tem também: conta opcional da Code Fauna (Google, GitHub ou Microsoft) com progresso na nuvem, certificado com código e QR (sigla NMT) para quem conclui as seis missões, conquistas, meta semanal, PT/EN, texto maior, alto contraste, animações desligáveis e uma página de aula por missão para busca (`aulas/`).
+
 A referência oficial é o GDD v1.0 e o documento mestre v2.0, no [hub da Code Fauna](https://github.com/YUCAVALCANTE/code-fauna/tree/main/docs).
 
 ## Estrutura
@@ -29,20 +43,33 @@ manifest.webmanifest       nome, cores e ícones para instalar no celular
 css/nautilus.css           identidade visual (azul profundo, dourado, bruma, verde-mar, marfim)
 js/arte.js                 arte generativa: concha, glifos dos 10 mundos, personagens, missões
 js/nautilus.js             idioma PT/EN, animações pausáveis, controle da concha, revelação ao rolar
+jogar/index.html           o jogo (módulos em js/jogo/, estilo em css/jogo.css)
+js/jogo/logica.js          regras puras: conjuntos, vetores, matrizes, leitura de números, níveis
+js/jogo/interativos.js     laboratórios: diagrama de Venn, grade de vetores, concha com matrizes e cartas
+js/jogo/motor.js           lição e fluxo da missão (palpite, manipulação, conferência, pistas, transferência)
+js/jogo/                   também: mapa (app), progresso (estado), revisão, conquistas, conta, certificado, métricas
+conteudo/                  laboratórios e missões em JSON, PT e EN
+aulas/                     páginas de SEO geradas por ferramentas/gerar-paginas.mjs (não editar à mão)
+supabase/esquema.sql       tabela progresso_math, apagar a conta e a linha do certificado
 img/icone.svg              ícone (gerado por ferramentas/gerar_icone.py)
 img/*.png                  favicon, ícones do app e imagem de compartilhamento (ferramentas/gerar_imagens.js)
 fontes/                    Cormorant Garamond, Manrope e JetBrains Mono (SIL OFL, servidas localmente)
-testes/e2e.js              testes no Chromium: idioma, acessibilidade, celular, movimento reduzido, 404
+testes/e2e.js              testes da ementa no Chromium: idioma, acessibilidade, celular, movimento reduzido, 404
+testes/jogo.e2e.cjs        joga as 6 missões de ponta a ponta, mais revisão, certificado, teclado, celular e axe
+testes/*.test.mjs          regras de matemática e conferência do conteúdo (node --test)
 docs/github/               ruleset sugerido para proteger a main
 ```
 
-Tudo é desenhado por código, sem imagens externas, sem cookies e sem rastreamento. As animações param sozinhas com "reduzir movimento" do sistema, e o botão de pausa no topo vale para qualquer pessoa.
+Tudo é desenhado por código, sem imagens externas e sem cookies. O jogo envia métricas anônimas (em que etapa as pessoas param, nunca o que digitam), que se desligam nos Ajustes e nunca saem com "Não rastrear" ligado. As animações param sozinhas com "reduzir movimento" do sistema, e o botão de pausa no topo vale para qualquer pessoa.
 
 ## Rodar localmente
 
 ```
 python3 -m http.server 8000                    # abra http://localhost:8000/
 node testes/e2e.js http://localhost:8000/      # precisa do Playwright
+node testes/jogo.e2e.cjs http://localhost:8000/ # precisa do Playwright e do axe-core
+node --test testes/logica.test.mjs testes/conteudo.test.mjs
+node ferramentas/gerar-paginas.mjs             # depois de mudar uma missão
 python3 ferramentas/gerar_icone.py             # depois de mudar o ícone
 node ferramentas/gerar_imagens.js http://localhost:8000/   # regenera PNGs e imagem de compartilhamento
 ```

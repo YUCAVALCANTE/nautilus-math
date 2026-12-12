@@ -1,0 +1,123 @@
+{
+  "id": "similaridades",
+  "quem": "delta",
+  "titulo": { "pt": "O mapa de similaridades", "en": "The similarity map" },
+  "seo": {
+    "slug": "distancia-euclidiana-e-similaridade-de-cosseno",
+    "titulo": { "pt": "Distância euclidiana e similaridade de cosseno: quando usar cada uma", "en": "Euclidean distance and cosine similarity: when to use each" },
+    "descricao": { "pt": "Compare distância euclidiana, produto escalar e similaridade de cosseno com vetores interativos, e entenda por que o vizinho mais próximo muda com a medida. Base de busca e recomendação, grátis.", "en": "Compare Euclidean distance, dot product and cosine similarity with interactive vectors, and see why the nearest neighbour changes with the measure. The basis of search and recommendation, free." }
+  },
+  "abertura": { "pt": "O observatório guarda cada criatura como um vetor de características: (tamanho, brilho). A lula r = (4, 1) quer saber quem é mais parecido com ela: a = (8, 2) ou b = (3, 3). Delta avisa: a resposta depende de como se mede.", "en": "The observatory stores each creature as a feature vector: (size, glow). The squid r = (4, 1) wants to know who is most like it: a = (8, 2) or b = (3, 3). Delta warns: the answer depends on how you measure." },
+  "licao": {
+    "ideia": { "pt": "A distância euclidiana d(u, v) = ‖u − v‖ mede quão longe as pontas estão. O produto escalar u · v = u₁v₁ + u₂v₂ e a similaridade de cosseno cos θ = (u · v) / (‖u‖ ‖v‖) medem orientação: 1 é mesma direção, 0 é perpendicular, −1 é sentido oposto. O cosseno ignora o tamanho; a distância, não.", "en": "Euclidean distance d(u, v) = ‖u − v‖ measures how far apart the tips are. The dot product u · v = u₁v₁ + u₂v₂ and cosine similarity cos θ = (u · v) / (‖u‖ ‖v‖) measure orientation: 1 is the same direction, 0 is perpendicular, −1 is opposite. Cosine ignores length; distance doesn't." },
+    "exemplo": {
+      "figura": { "tipo": "vetores", "vetores": [ { "nome": "u", "v": [2, 1] }, { "nome": "v", "v": [4, 2], "destaque": true } ] },
+      "passos": [
+        { "pt": "u = (2, 1) e v = (4, 2): v é o dobro de u.", "en": "u = (2, 1) and v = (4, 2): v is twice u." },
+        { "pt": "Distância: d(u, v) = ‖(4 − 2, 2 − 1)‖ = ‖(2, 1)‖ = √5 ≈ 2,24.", "en": "Distance: d(u, v) = ‖(4 − 2, 2 − 1)‖ = ‖(2, 1)‖ = √5 ≈ 2.24." },
+        { "pt": "Cosseno: u · v = 2·4 + 1·2 = 10, e ‖u‖ ‖v‖ = √5 · √20 = 10. cos θ = 10 / 10 = 1.", "en": "Cosine: u · v = 2·4 + 1·2 = 10, and ‖u‖ ‖v‖ = √5 · √20 = 10. cos θ = 10 / 10 = 1." },
+        { "pt": "Pela distância, são diferentes; pelo cosseno, apontam exatamente para o mesmo lado.", "en": "By distance they differ; by cosine they point exactly the same way." }
+      ]
+    },
+    "confira": {
+      "pergunta": { "pt": "Se u · v = 0 e nenhum dos dois é o vetor nulo, o que dá para dizer?", "en": "If u · v = 0 and neither is the zero vector, what can you say?" },
+      "opcoes": [
+        { "texto": { "pt": "São perpendiculares", "en": "They're perpendicular" }, "ok": true, "fb": { "pt": "Isso: cos θ = 0, ângulo de 90°.", "en": "Right: cos θ = 0, a 90° angle." } },
+        { "texto": { "pt": "Apontam na mesma direção", "en": "They point the same way" }, "ok": false, "fb": { "pt": "Mesma direção dá cosseno 1, ou seja, produto escalar positivo e máximo.", "en": "Same direction gives cosine 1, that is, a positive, maximal dot product." } },
+        { "texto": { "pt": "Um deles tem que ser nulo", "en": "One of them must be zero" }, "ok": false, "fb": { "pt": "(1, 0) · (0, 1) = 0 e nenhum é nulo.", "en": "(1, 0) · (0, 1) = 0 and neither is zero." } }
+      ]
+    }
+  },
+  "etapas": [
+    {
+      "tipo": "numero",
+      "figura": { "tipo": "vetores", "limite": 9, "vetores": [ { "nome": "r", "v": [4, 1], "destaque": true }, { "nome": "a", "v": [8, 2] }, { "nome": "b", "v": [3, 3] } ] },
+      "previsao": { "pergunta": { "pt": "Olhando o desenho: pela distância entre as pontas, quem está mais perto de r?", "en": "Looking at the drawing: by the distance between tips, who is closer to r?" }, "opcoes": [ { "pt": "a = (8, 2)", "en": "a = (8, 2)" }, { "pt": "b = (3, 3)", "en": "b = (3, 3)" } ], "resposta": 1 },
+      "pedido": { "pt": "Calcule a distância d(r, b) entre r = (4, 1) e b = (3, 3).", "en": "Calculate the distance d(r, b) between r = (4, 1) and b = (3, 3)." },
+      "resposta": 2.236, "tolerancia": 0.01,
+      "erros": [
+        { "valor": 5, "fb": { "pt": "5 é d², a soma dos quadrados. Falta a raiz: √5.", "en": "5 is d², the sum of squares. You still need the root: √5." } },
+        { "valor": 3, "fb": { "pt": "1 + 2 = 3 é a distância “de quarteirão” (Manhattan), outra medida. A euclidiana usa Pitágoras.", "en": "1 + 2 = 3 is the “city block” (Manhattan) distance, a different measure. Euclidean uses Pythagoras." } }
+      ],
+      "pistas": [
+        { "pt": "Primeiro, o vetor que liga as pontas: r − b.", "en": "First, the vector joining the tips: r − b." },
+        { "pt": "r − b = (1, −2). Agora a norma desse vetor.", "en": "r − b = (1, −2). Now that vector's norm." },
+        { "pt": "d(r, b) = √(1 + 4) = √5 ≈ 2,24. Para comparar: d(r, a) = √17 ≈ 4,12.", "en": "d(r, b) = √(1 + 4) = √5 ≈ 2.24. For comparison: d(r, a) = √17 ≈ 4.12." }
+      ],
+      "concluir": { "pt": "d(r, b) = √5 ≈ 2,24 e d(r, a) = √17 ≈ 4,12. Pela distância, b é o vizinho.", "en": "d(r, b) = √5 ≈ 2.24 and d(r, a) = √17 ≈ 4.12. By distance, b is the neighbour." }
+    },
+    {
+      "tipo": "numero",
+      "pedido": { "pt": "Agora o produto escalar r · a, com r = (4, 1) e a = (8, 2).", "en": "Now the dot product r · a, with r = (4, 1) and a = (8, 2)." },
+      "resposta": 34,
+      "erros": [
+        { "valor": 15, "fb": { "pt": "Você somou todas as coordenadas. O produto escalar multiplica par a par e depois soma: 4·8 + 1·2.", "en": "You added all the coordinates. The dot product multiplies pair by pair, then adds: 4·8 + 1·2." } },
+        { "valor": 32, "fb": { "pt": "Faltou a segunda parcela: 1·2.", "en": "You missed the second term: 1·2." } },
+        { "valor": 16, "fb": { "pt": "Parece 4·2 + 1·8: as coordenadas foram cruzadas. Multiplique x com x e y com y.", "en": "Looks like 4·2 + 1·8: the coordinates got crossed. Multiply x with x and y with y." } }
+      ],
+      "pistas": [
+        { "pt": "u · v = u₁v₁ + u₂v₂. Quem é u₁, v₁, u₂, v₂ aqui?", "en": "u · v = u₁v₁ + u₂v₂. What are u₁, v₁, u₂, v₂ here?" },
+        { "pt": "4·8 + 1·2.", "en": "4·8 + 1·2." },
+        { "pt": "32 + 2 = 34. Como a = 2r, cos(r, a) = 34 / (√17 · √68) = 34 / 34 = 1.", "en": "32 + 2 = 34. Since a = 2r, cos(r, a) = 34 / (√17 · √68) = 34 / 34 = 1." }
+      ],
+      "concluir": { "pt": "r · a = 34, e cos(r, a) = 1: a aponta exatamente como r. Já cos(r, b) ≈ 0,86.", "en": "r · a = 34, and cos(r, a) = 1: a points exactly like r. Meanwhile cos(r, b) ≈ 0.86." }
+    },
+    {
+      "tipo": "escolha", "quem": "axiom",
+      "pedido": { "pt": "Pela distância, b é o mais perto de r. Pelo cosseno, a é o mais parecido. Qual é o vizinho certo?", "en": "By distance, b is closest to r. By cosine, a is most similar. Which is the right neighbour?" },
+      "opcoes": [
+        { "texto": { "pt": "a, porque o cosseno é sempre a melhor medida", "en": "a, because cosine is always the better measure" }, "ok": false, "fb": { "pt": "O cosseno ignora o tamanho. Se tamanho importa para a pergunta, ele esconde uma diferença real.", "en": "Cosine ignores length. If size matters to the question, it hides a real difference." } },
+        { "texto": { "pt": "b, porque está mais perto", "en": "b, because it's closer" }, "ok": false, "fb": { "pt": "Mais perto em valores absolutos, sim. Mas a tem exatamente a mesma proporção entre tamanho e brilho que r.", "en": "Closer in absolute values, yes. But a has exactly the same size-to-glow ratio as r." } },
+        { "texto": { "pt": "Depende da pergunta: se importa a proporção entre as características, a; se importam os valores, b", "en": "It depends on the question: if the ratio between features matters, a; if the values matter, b" }, "ok": true, "fb": { "pt": "Isso. As medidas não são equivalentes: a escolha precisa ser justificada pelo que se quer comparar.", "en": "Yes. The measures aren't equivalent: the choice must be justified by what you want to compare." } }
+      ],
+      "pistas": [
+        { "pt": "O que cada medida ignora?", "en": "What does each measure ignore?" },
+        { "pt": "O cosseno só vê o ângulo; a distância vê onde as pontas estão.", "en": "Cosine only sees the angle; distance sees where the tips are." },
+        { "pt": "Nenhuma é “a certa” sempre. Escolhe-se pela pergunta.", "en": "Neither is always “right”. You choose by the question." }
+      ]
+    },
+    {
+      "tipo": "vetor", "condicao": "mesma_direcao_longe", "valor": 2,
+      "fixos": [ { "nome": "s", "v": [2, 1] } ],
+      "livres": [ { "nome": "u", "inicio": [1, 3] } ],
+      "mostrar": ["cosseno", "distancia"],
+      "pedido": { "pt": "Crie um vetor u com cosseno 1 em relação a s = (2, 1), mas a pelo menos 2 de distância de s. Os medidores mostram os dois valores enquanto você arrasta.", "en": "Create a vector u with cosine 1 relative to s = (2, 1), but at least 2 away from s. The gauges show both values as you drag." },
+      "pistas": [
+        { "pt": "Cosseno 1 quer dizer mesma direção e mesmo sentido. Que vetores apontam exatamente como s?", "en": "Cosine 1 means the same direction. Which vectors point exactly like s?" },
+        { "pt": "Os múltiplos positivos de s: (4, 2), (6, 3)… Qual deles fica a pelo menos 2 de s?", "en": "The positive multiples of s: (4, 2), (6, 3)… Which of them is at least 2 away from s?" },
+        { "pt": "u = (4, 2): d = √5 ≈ 2,24 e cos = 1.", "en": "u = (4, 2): d = √5 ≈ 2.24 and cos = 1." }
+      ],
+      "concluir": { "pt": "Mesmo cosseno, distância diferente: a prova de que as duas medidas contam coisas distintas.", "en": "Same cosine, different distance: proof that the two measures capture different things." }
+    },
+    {
+      "tipo": "vetor", "condicao": "ortogonal",
+      "fixos": [ { "nome": "s", "v": [2, 1] } ],
+      "livres": [ { "nome": "u", "inicio": [3, 3] } ],
+      "mostrar": ["escalar", "cosseno"],
+      "previsao": { "pergunta": { "pt": "Antes de mexer: quanto vai valer s · u quando u for perpendicular a s?", "en": "Before moving anything: what will s · u be when u is perpendicular to s?" }, "resposta": 0 },
+      "pedido": { "pt": "Agora deixe u perpendicular a s = (2, 1), sem usar o vetor nulo.", "en": "Now make u perpendicular to s = (2, 1), without using the zero vector." },
+      "pistas": [
+        { "pt": "Perpendicular quer dizer produto escalar zero: 2·x + 1·y = 0.", "en": "Perpendicular means dot product zero: 2·x + 1·y = 0." },
+        { "pt": "Se x = 1, quanto precisa ser y?", "en": "If x = 1, what must y be?" },
+        { "pt": "u = (1, −2) ou u = (−1, 2), ou qualquer múltiplo deles.", "en": "u = (1, −2) or u = (−1, 2), or any multiple of them." }
+      ],
+      "concluir": { "pt": "s · u = 0: ângulo reto. Há infinitas respostas, todas na mesma reta.", "en": "s · u = 0: a right angle. There are infinitely many answers, all on the same line." }
+    }
+  ],
+  "transferencia": {
+    "tipo": "escolha",
+    "pedido": { "pt": "Uma criatura nova chegou ao observatório com características z = (0, 0). Quanto vale cos(r, z)?", "en": "A new creature reached the observatory with features z = (0, 0). What is cos(r, z)?" },
+    "opcoes": [
+      { "texto": { "pt": "0", "en": "0" }, "ok": false, "fb": { "pt": "0 diria que z é perpendicular a r, uma afirmação falsa. r · z = 0, sim, mas a fórmula também divide por ‖z‖ = 0.", "en": "0 would claim z is perpendicular to r, a false statement. r · z = 0, yes, but the formula also divides by ‖z‖ = 0." } },
+      { "texto": { "pt": "1", "en": "1" }, "ok": false, "fb": { "pt": "O vetor nulo não tem direção, então não pode apontar como r.", "en": "The zero vector has no direction, so it can't point like r." } },
+      { "texto": { "pt": "Não existe: a fórmula divide por ‖z‖ = 0, e o laboratório deve avisar em vez de mostrar um número", "en": "It doesn't exist: the formula divides by ‖z‖ = 0, and the lab should say so instead of showing a number" }, "ok": true, "fb": { "pt": "Isso. Em programação, mostrar 0 ou NaN aqui esconderia o problema. O certo é tratar o caso e sinalizar. A distância, essa sim, existe: d(r, z) = ‖r‖ = √17.", "en": "Right. In code, showing 0 or NaN here would hide the problem. The right move is to handle the case and flag it. Distance does exist: d(r, z) = ‖r‖ = √17." } },
+      { "texto": { "pt": "−1", "en": "−1" }, "ok": false, "fb": { "pt": "−1 seria sentido oposto. O vetor nulo não aponta para lado nenhum.", "en": "−1 would mean opposite direction. The zero vector doesn't point anywhere." } }
+    ],
+    "pistas": [
+      { "pt": "Escreva a fórmula do cosseno e substitua z. O que acontece no denominador?", "en": "Write the cosine formula and substitute z. What happens in the denominator?" },
+      { "pt": "‖z‖ = 0, então o denominador é 0. Dá para dividir por zero?", "en": "‖z‖ = 0, so the denominator is 0. Can you divide by zero?" },
+      { "pt": "O cosseno com o vetor nulo é indefinido. Um bom programa detecta e avisa.", "en": "Cosine with the zero vector is undefined. A good program detects it and warns." }
+    ],
+    "concluir": { "pt": "Casos-limite como o vetor nulo são onde o código costuma quebrar em silêncio.", "en": "Edge cases like the zero vector are where code tends to break silently." }
+  }
+}

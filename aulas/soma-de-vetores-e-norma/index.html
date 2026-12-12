@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Gerado por ferramentas/gerar-paginas.mjs a partir de conteudo/missoes/correntes.json. Não edite à mão. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Soma de vetores e norma: vetores no plano, jogando · Nautilus.math</title>
+<meta name="description" content="Arraste vetores numa grade para entender soma de vetores, coordenadas e norma (comprimento) com o teorema de Pitágoras. Matemática para programação, grátis.">
+<meta name="theme-color" content="#14233A">
+<link rel="canonical" href="https://yucavalcante.com/nautilus-math/aulas/soma-de-vetores-e-norma/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Soma de vetores e norma: vetores no plano, jogando · Nautilus.math">
+<meta property="og:description" content="Arraste vetores numa grade para entender soma de vetores, coordenadas e norma (comprimento) com o teorema de Pitágoras. Matemática para programação, grátis.">
+<meta property="og:url" content="https://yucavalcante.com/nautilus-math/aulas/soma-de-vetores-e-norma/">
+<meta property="og:image" content="https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Soma de vetores e norma: vetores no plano, jogando",
+  "description": "Arraste vetores numa grade para entender soma de vetores, coordenadas e norma (comprimento) com o teorema de Pitágoras. Matemática para programação, grátis.",
+  "url": "https://yucavalcante.com/nautilus-math/aulas/soma-de-vetores-e-norma/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Iniciante",
+  "learningResourceType": "Exercício interativo",
+  "teaches": "Soma de vetores e norma",
+  "image": "https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Matemática para programação grátis · Nautilus.math",
+    "url": "https://yucavalcante.com/nautilus-math/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="envelope topo-linha">
+    <a class="voltar-cf" href="/code-fauna/"><span aria-hidden="true">&lt;</span> Code Fauna</a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span>Nautilus<em>.math</em></span></a>
+    <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+<main id="conteudo" class="envelope aula">
+  <nav class="trilha" aria-label="Trilha"><a href="../../">Nautilus.math</a> › <span data-pt="Laboratório 2" data-en="Lab 2">Laboratório 2</span>: <span data-pt="Vetores" data-en="Vectors">Vetores</span></nav>
+  <h1 data-pt="Soma de vetores e norma: vetores no plano, jogando" data-en="Vector addition and norm: vectors in the plane, by playing">Soma de vetores e norma: vetores no plano, jogando</h1>
+  <p class="lead" data-pt="Arraste vetores numa grade para entender soma de vetores, coordenadas e norma (comprimento) com o teorema de Pitágoras. Matemática para programação, grátis." data-en="Drag vectors on a grid to understand vector addition, coordinates and norm (length) with Pythagoras&#39; theorem. Maths for programming, free.">Arraste vetores numa grade para entender soma de vetores, coordenadas e norma (comprimento) com o teorema de Pitágoras. Matemática para programação, grátis.</p>
+  <p class="cta"><a class="botao" href="../../jogar/#/licao/correntes">▶ <span data-pt="Jogar a missão “Correntes”" data-en="Play the mission “Currents”">Jogar a missão “Correntes”</span></a></p>
+  <p class="nota"><span data-pt="Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado." data-en="Free, nothing to install and no account. Everything you can drag also works from the keyboard.">Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado.</span></p>
+
+  <section aria-labelledby="t-ideia">
+    <h2 id="t-ideia"><span data-pt="A ideia" data-en="The idea">A ideia</span></h2>
+    <p><span data-pt="Um vetor no plano é um par (x, y): quanto anda na horizontal e quanto na vertical. Somar vetores é somar coordenada com coordenada; no desenho, é encostar o começo de um na ponta do outro. A norma ‖v‖ é o comprimento da seta. Pelo teorema de Pitágoras, ‖(x, y)‖ = √(x² + y²)." data-en="A vector in the plane is a pair (x, y): how far it goes horizontally and how far vertically. Adding vectors means adding coordinate by coordinate; in the drawing, you place the start of one at the tip of the other. The norm ‖v‖ is the arrow&#39;s length. By Pythagoras&#39; theorem, ‖(x, y)‖ = √(x² + y²).">Um vetor no plano é um par (x, y): quanto anda na horizontal e quanto na vertical. Somar vetores é somar coordenada com coordenada; no desenho, é encostar o começo de um na ponta do outro. A norma ‖v‖ é o comprimento da seta. Pelo teorema de Pitágoras, ‖(x, y)‖ = √(x² + y²).</span></p>
+  </section>
+  <section aria-labelledby="t-exemplo">
+    <h2 id="t-exemplo"><span data-pt="Exemplo resolvido" data-en="Worked example">Exemplo resolvido</span></h2>
+    <ol class="passos">
+      <li><span data-pt="u = (3, 1) e v = (1, 2)." data-en="u = (3, 1) and v = (1, 2).">u = (3, 1) e v = (1, 2).</span></li>
+      <li><span data-pt="u + v = (3 + 1, 1 + 2) = (4, 3)." data-en="u + v = (3 + 1, 1 + 2) = (4, 3).">u + v = (3 + 1, 1 + 2) = (4, 3).</span></li>
+      <li><span data-pt="‖u + v‖ = √(4² + 3²) = √25 = 5." data-en="‖u + v‖ = √(4² + 3²) = √25 = 5.">‖u + v‖ = √(4² + 3²) = √25 = 5.</span></li>
+      <li><span data-pt="Repare: ‖u‖ + ‖v‖ = √10 + √5 ≈ 5,40, mais que 5. Ir direto é mais curto que fazer o desvio." data-en="Notice: ‖u‖ + ‖v‖ = √10 + √5 ≈ 5.40, more than 5. Going straight is shorter than taking the detour.">Repare: ‖u‖ + ‖v‖ = √10 + √5 ≈ 5,40, mais que 5. Ir direto é mais curto que fazer o desvio.</span></li>
+    </ol>
+  </section>
+  <section aria-labelledby="t-pratica">
+    <h2 id="t-pratica"><span data-pt="O que você pratica na missão" data-en="What you practise in the mission">O que você pratica na missão</span></h2>
+    <p><span data-pt="Nautilus navega por correntes. Cada corrente empurra a concha um tanto para o lado e um tanto para cima ou para baixo: isso é um vetor. Para chegar à gruta, é preciso combinar correntes." data-en="Nautilus travels on currents. Each current pushes the shell some amount sideways and some amount up or down: that&#39;s a vector. To reach the cave, currents have to be combined.">Nautilus navega por correntes. Cada corrente empurra a concha um tanto para o lado e um tanto para cima ou para baixo: isso é um vetor. Para chegar à gruta, é preciso combinar correntes.</span></p>
+    <ol class="etapas">
+        <li><b data-pt="Etapa 1" data-en="Step 1">Etapa 1</b> <span class="tipo">(<span data-pt="vetores na grade" data-en="vectors on the grid">vetores na grade</span>)</span> <span data-pt="Leve a ponta de v até v = (4, −2): 4 para a direita e 2 para baixo. Arraste a ponta da seta ou digite as coordenadas." data-en="Move the tip of v to v = (4, −2): 4 to the right and 2 down. Drag the arrow&#39;s tip or type the coordinates.">Leve a ponta de v até v = (4, −2): 4 para a direita e 2 para baixo. Arraste a ponta da seta ou digite as coordenadas.</span></li>
+        <li><b data-pt="Etapa 2" data-en="Step 2">Etapa 2</b> <span class="tipo">(<span data-pt="cálculo" data-en="calculation">cálculo</span>)</span> <span data-pt="Calcule ‖v‖ para v = (4, −2). Pode escrever √20 ou o valor aproximado com duas casas." data-en="Calculate ‖v‖ for v = (4, −2). You can write √20 or the approximate value to two decimals.">Calcule ‖v‖ para v = (4, −2). Pode escrever √20 ou o valor aproximado com duas casas.</span></li>
+        <li><b data-pt="Etapa 3" data-en="Step 3">Etapa 3</b> <span class="tipo">(<span data-pt="vetores na grade" data-en="vectors on the grid">vetores na grade</span>)</span> <span data-pt="A corrente c₁ = (3, 1) já está ligada. Escolha c₂ para que c₁ + c₂ chegue à gruta, em (5, 4)." data-en="Current c₁ = (3, 1) is already on. Choose c₂ so that c₁ + c₂ reaches the cave at (5, 4).">A corrente c₁ = (3, 1) já está ligada. Escolha c₂ para que c₁ + c₂ chegue à gruta, em (5, 4).</span></li>
+        <li><b data-pt="Etapa 4" data-en="Step 4">Etapa 4</b> <span class="tipo">(<span data-pt="escolha justificada" data-en="justified choice">escolha justificada</span>)</span> <span data-pt="‖c₁ + c₂‖ é igual a ‖c₁‖ + ‖c₂‖?" data-en="Is ‖c₁ + c₂‖ equal to ‖c₁‖ + ‖c₂‖?">‖c₁ + c₂‖ é igual a ‖c₁‖ + ‖c₂‖?</span></li>
+        <li><b data-pt="Transferência" data-en="Transfer">Transferência</b> <span class="tipo">(<span data-pt="vetores na grade" data-en="vectors on the grid">vetores na grade</span>)</span> <span data-pt="Agora há duas correntes livres. Chegue a (3, −1) somando c₁ = (−2, 3), c₂ e c₃. Qualquer combinação que chegue lá vale." data-en="Now there are two free currents. Reach (3, −1) by adding c₁ = (−2, 3), c₂ and c₃. Any combination that gets there counts.">Agora há duas correntes livres. Chegue a (3, −1) somando c₁ = (−2, 3), c₂ e c₃. Qualquer combinação que chegue lá vale.</span></li>
+    </ol>
+    <p><span data-pt="Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus." data-en="Before manipulating, you record a guess, then compare it with the result. Answers like √20 or 4.47 both count, different solutions that meet the request are accepted and hints come in three steps.">Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus.</span></p>
+  </section>
+  <p class="cta"><a class="botao" href="../../jogar/#/licao/correntes">▶ <span data-pt="Jogar agora" data-en="Play now">Jogar agora</span></a></p>
+  <nav class="vizinhas" aria-label="Outras aulas">
+    <a href="../diferenca-complemento-e-leis-de-de-morgan/">← <span data-pt="Diferença, complemento e Leis de De Morgan com diagramas de Venn" data-en="Difference, complement and De Morgan&#39;s laws with Venn diagrams">Diferença, complemento e Leis de De Morgan com diagramas de Venn</span></a>
+    <a href="../distancia-euclidiana-e-similaridade-de-cosseno/"><span data-pt="Distância euclidiana e similaridade de cosseno" data-en="Euclidean distance and cosine similarity">Distância euclidiana e similaridade de cosseno</span> →</a>
+  </nav>
+</main>
+<footer class="rodape">
+  <div class="envelope"><p><a href="/code-fauna/">Code Fauna</a> · <span data-pt="Nautilus.math é gratuito e open source." data-en="Nautilus.math is free and open source.">Nautilus.math é gratuito e open source.</span> <a href="https://github.com/YUCAVALCANTE/nautilus-math">GitHub</a></p>
+  <p><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p></div>
+</footer>
+<script src="../../js/aula.js?v=1"></script>
+</body>
+</html>

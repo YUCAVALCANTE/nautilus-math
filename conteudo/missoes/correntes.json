@@ -1,0 +1,105 @@
+{
+  "id": "correntes",
+  "quem": "nautilus",
+  "titulo": { "pt": "Correntes", "en": "Currents" },
+  "seo": {
+    "slug": "soma-de-vetores-e-norma",
+    "titulo": { "pt": "Soma de vetores e norma: vetores no plano, jogando", "en": "Vector addition and norm: vectors in the plane, by playing" },
+    "descricao": { "pt": "Arraste vetores numa grade para entender soma de vetores, coordenadas e norma (comprimento) com o teorema de Pitágoras. Matemática para programação, grátis.", "en": "Drag vectors on a grid to understand vector addition, coordinates and norm (length) with Pythagoras' theorem. Maths for programming, free." }
+  },
+  "abertura": { "pt": "Nautilus navega por correntes. Cada corrente empurra a concha um tanto para o lado e um tanto para cima ou para baixo: isso é um vetor. Para chegar à gruta, é preciso combinar correntes.", "en": "Nautilus travels on currents. Each current pushes the shell some amount sideways and some amount up or down: that's a vector. To reach the cave, currents have to be combined." },
+  "licao": {
+    "ideia": { "pt": "Um vetor no plano é um par (x, y): quanto anda na horizontal e quanto na vertical. Somar vetores é somar coordenada com coordenada; no desenho, é encostar o começo de um na ponta do outro. A norma ‖v‖ é o comprimento da seta. Pelo teorema de Pitágoras, ‖(x, y)‖ = √(x² + y²).", "en": "A vector in the plane is a pair (x, y): how far it goes horizontally and how far vertically. Adding vectors means adding coordinate by coordinate; in the drawing, you place the start of one at the tip of the other. The norm ‖v‖ is the arrow's length. By Pythagoras' theorem, ‖(x, y)‖ = √(x² + y²)." },
+    "exemplo": {
+      "figura": { "tipo": "vetores", "vetores": [ { "nome": "u", "v": [3, 1] }, { "nome": "v", "v": [1, 2], "de": [3, 1] }, { "nome": "u+v", "v": [4, 3], "destaque": true } ] },
+      "passos": [
+        { "pt": "u = (3, 1) e v = (1, 2).", "en": "u = (3, 1) and v = (1, 2)." },
+        { "pt": "u + v = (3 + 1, 1 + 2) = (4, 3).", "en": "u + v = (3 + 1, 1 + 2) = (4, 3)." },
+        { "pt": "‖u + v‖ = √(4² + 3²) = √25 = 5.", "en": "‖u + v‖ = √(4² + 3²) = √25 = 5." },
+        { "pt": "Repare: ‖u‖ + ‖v‖ = √10 + √5 ≈ 5,40, mais que 5. Ir direto é mais curto que fazer o desvio.", "en": "Notice: ‖u‖ + ‖v‖ = √10 + √5 ≈ 5.40, more than 5. Going straight is shorter than taking the detour." }
+      ]
+    },
+    "confira": {
+      "pergunta": { "pt": "Quanto vale ‖(−3, 4)‖?", "en": "What is ‖(−3, 4)‖?" },
+      "opcoes": [
+        { "texto": { "pt": "5", "en": "5" }, "ok": true, "fb": { "pt": "Isso: √(9 + 16) = √25 = 5. O sinal some ao elevar ao quadrado.", "en": "Right: √(9 + 16) = √25 = 5. The sign disappears when squaring." } },
+        { "texto": { "pt": "1", "en": "1" }, "ok": false, "fb": { "pt": "Você somou −3 + 4. A norma usa os quadrados: √((−3)² + 4²).", "en": "You added −3 + 4. The norm uses squares: √((−3)² + 4²)." } },
+        { "texto": { "pt": "7", "en": "7" }, "ok": false, "fb": { "pt": "3 + 4 = 7 seria andar pelos catetos. A norma é a hipotenusa: √(9 + 16).", "en": "3 + 4 = 7 would be walking along the legs. The norm is the hypotenuse: √(9 + 16)." } }
+      ]
+    }
+  },
+  "etapas": [
+    {
+      "tipo": "vetor", "condicao": "igual", "alvo": [4, -2],
+      "livres": [ { "nome": "v", "inicio": [1, 1] } ],
+      "mostrar": ["norma"],
+      "pedido": { "pt": "Leve a ponta de v até v = (4, −2): 4 para a direita e 2 para baixo. Arraste a ponta da seta ou digite as coordenadas.", "en": "Move the tip of v to v = (4, −2): 4 to the right and 2 down. Drag the arrow's tip or type the coordinates." },
+      "pistas": [
+        { "pt": "Qual número diz o movimento na horizontal: o primeiro ou o segundo?", "en": "Which number gives the horizontal movement: the first or the second?" },
+        { "pt": "x = 4 (direita), y = −2 (o sinal de menos aponta para baixo).", "en": "x = 4 (right), y = −2 (the minus sign points down)." },
+        { "pt": "Digite x = 4 e y = −2 nos campos abaixo da grade.", "en": "Type x = 4 and y = −2 in the fields below the grid." }
+      ],
+      "concluir": { "pt": "v = (4, −2). A grade mostra o comprimento ao lado.", "en": "v = (4, −2). The grid shows the length beside it." }
+    },
+    {
+      "tipo": "numero",
+      "figura": { "tipo": "vetores", "vetores": [ { "nome": "v", "v": [4, -2] } ] },
+      "previsao": { "pergunta": { "pt": "Estime sem calcular: ‖v‖ fica mais perto de qual valor?", "en": "Estimate without calculating: ‖v‖ is closest to which value?" }, "opcoes": [ { "pt": "2", "en": "2" }, { "pt": "4,5", "en": "4.5" }, { "pt": "6", "en": "6" } ], "resposta": 1 },
+      "pedido": { "pt": "Calcule ‖v‖ para v = (4, −2). Pode escrever √20 ou o valor aproximado com duas casas.", "en": "Calculate ‖v‖ for v = (4, −2). You can write √20 or the approximate value to two decimals." },
+      "resposta": 4.472, "tolerancia": 0.01,
+      "erros": [
+        { "valor": 2, "fb": { "pt": "Você fez 4 − 2. A norma não é a soma das coordenadas: é √(4² + (−2)²).", "en": "You did 4 − 2. The norm isn't the sum of the coordinates: it's √(4² + (−2)²)." } },
+        { "valor": 6, "fb": { "pt": "4 + 2 é andar pelos dois catetos. A seta vai em linha reta: use Pitágoras.", "en": "4 + 2 is walking along both legs. The arrow goes in a straight line: use Pythagoras." } },
+        { "valor": 20, "fb": { "pt": "Quase: 16 + 4 = 20 é ‖v‖². Falta tirar a raiz.", "en": "Almost: 16 + 4 = 20 is ‖v‖². You still need the square root." } },
+        { "valor": 3.464, "fb": { "pt": "Parece √12: o quadrado de −2 é +4, não −4. 16 + 4 = 20.", "en": "Looks like √12: the square of −2 is +4, not −4. 16 + 4 = 20." } }
+      ],
+      "pistas": [
+        { "pt": "A seta v é a hipotenusa de um triângulo retângulo. Quanto medem os catetos?", "en": "The arrow v is the hypotenuse of a right triangle. How long are the legs?" },
+        { "pt": "Catetos 4 e 2 (o sinal não muda o comprimento). ‖v‖² = 4² + 2².", "en": "Legs 4 and 2 (the sign doesn't change the length). ‖v‖² = 4² + 2²." },
+        { "pt": "‖v‖ = √(16 + 4) = √20 = 2√5 ≈ 4,47.", "en": "‖v‖ = √(16 + 4) = √20 = 2√5 ≈ 4.47." }
+      ],
+      "concluir": { "pt": "‖v‖ = √20 = 2√5 ≈ 4,47. O valor exato é √20; o 4,47 é uma aproximação.", "en": "‖v‖ = √20 = 2√5 ≈ 4.47. The exact value is √20; 4.47 is an approximation." }
+    },
+    {
+      "tipo": "vetor", "condicao": "soma_alvo", "alvo": [5, 4],
+      "fixos": [ { "nome": "c₁", "v": [3, 1] } ],
+      "livres": [ { "nome": "c₂", "inicio": [0, 1] } ],
+      "mostrar": ["soma"],
+      "previsao": { "pergunta": { "pt": "Antes de mexer: qual vai ser a coordenada x de c₂?", "en": "Before moving anything: what will c₂'s x coordinate be?" }, "resposta": 2 },
+      "pedido": { "pt": "A corrente c₁ = (3, 1) já está ligada. Escolha c₂ para que c₁ + c₂ chegue à gruta, em (5, 4).", "en": "Current c₁ = (3, 1) is already on. Choose c₂ so that c₁ + c₂ reaches the cave at (5, 4)." },
+      "pistas": [
+        { "pt": "Quanto falta, na horizontal e na vertical, para sair da ponta de c₁ e chegar à gruta?", "en": "How much is missing, horizontally and vertically, to go from c₁'s tip to the cave?" },
+        { "pt": "c₂ = gruta − c₁ = (5 − 3, 4 − 1).", "en": "c₂ = cave − c₁ = (5 − 3, 4 − 1)." },
+        { "pt": "c₂ = (2, 3).", "en": "c₂ = (2, 3)." }
+      ],
+      "concluir": { "pt": "c₂ = (5, 4) − (3, 1) = (2, 3). Subtrair vetores responde “quanto falta”.", "en": "c₂ = (5, 4) − (3, 1) = (2, 3). Subtracting vectors answers “how much is missing”." }
+    },
+    {
+      "tipo": "escolha", "quem": "delta",
+      "pedido": { "pt": "‖c₁ + c₂‖ é igual a ‖c₁‖ + ‖c₂‖?", "en": "Is ‖c₁ + c₂‖ equal to ‖c₁‖ + ‖c₂‖?" },
+      "opcoes": [
+        { "texto": { "pt": "Sempre", "en": "Always" }, "ok": false, "fb": { "pt": "Aqui ‖(5, 4)‖ = √41 ≈ 6,40, mas √10 + √13 ≈ 6,77. Um contraexemplo basta para derrubar o “sempre”.", "en": "Here ‖(5, 4)‖ = √41 ≈ 6.40, but √10 + √13 ≈ 6.77. One counterexample is enough to rule out “always”." } },
+        { "texto": { "pt": "Só quando os dois apontam na mesma direção e sentido; nos outros casos, ‖c₁ + c₂‖ é menor", "en": "Only when both point in the same direction; otherwise, ‖c₁ + c₂‖ is smaller" }, "ok": true, "fb": { "pt": "Isso é a desigualdade triangular: ‖u + v‖ ≤ ‖u‖ + ‖v‖, com igualdade só quando um é múltiplo positivo do outro (ou algum é nulo).", "en": "That's the triangle inequality: ‖u + v‖ ≤ ‖u‖ + ‖v‖, with equality only when one is a positive multiple of the other (or one is zero)." } },
+        { "texto": { "pt": "Nunca", "en": "Never" }, "ok": false, "fb": { "pt": "Com (1, 0) e (2, 0): ‖(3, 0)‖ = 3 = 1 + 2. Às vezes é igual.", "en": "With (1, 0) and (2, 0): ‖(3, 0)‖ = 3 = 1 + 2. Sometimes it's equal." } }
+      ],
+      "pistas": [
+        { "pt": "Calcule os dois lados com c₁ = (3, 1) e c₂ = (2, 3).", "en": "Calculate both sides with c₁ = (3, 1) and c₂ = (2, 3)." },
+        { "pt": "Agora tente com dois vetores na mesma direção, como (1, 0) e (2, 0).", "en": "Now try two vectors in the same direction, like (1, 0) and (2, 0)." },
+        { "pt": "Às vezes é igual (mesma direção), às vezes menor (direções diferentes): é a desigualdade triangular.", "en": "Sometimes equal (same direction), sometimes smaller (different directions): it's the triangle inequality." }
+      ]
+    }
+  ],
+  "transferencia": {
+    "tipo": "vetor", "condicao": "soma_alvo", "alvo": [3, -1],
+    "fixos": [ { "nome": "c₁", "v": [-2, 3] } ],
+    "livres": [ { "nome": "c₂", "inicio": [1, 0] }, { "nome": "c₃", "inicio": [0, 1] } ],
+    "mostrar": ["soma"],
+    "pedido": { "pt": "Agora há duas correntes livres. Chegue a (3, −1) somando c₁ = (−2, 3), c₂ e c₃. Qualquer combinação que chegue lá vale.", "en": "Now there are two free currents. Reach (3, −1) by adding c₁ = (−2, 3), c₂ and c₃. Any combination that gets there counts." },
+    "pistas": [
+      { "pt": "Quanto c₂ + c₃ precisa valer, juntos?", "en": "What do c₂ + c₃ need to add up to, together?" },
+      { "pt": "c₂ + c₃ = (3, −1) − (−2, 3) = (5, −4). Divida isso entre os dois como quiser.", "en": "c₂ + c₃ = (3, −1) − (−2, 3) = (5, −4). Split that between the two however you like." },
+      { "pt": "Uma das muitas respostas: c₂ = (5, 0) e c₃ = (0, −4).", "en": "One of many answers: c₂ = (5, 0) and c₃ = (0, −4)." }
+    ],
+    "concluir": { "pt": "Não havia uma resposta única: qualquer par com c₂ + c₃ = (5, −4) funciona.", "en": "There was no single answer: any pair with c₂ + c₃ = (5, −4) works." }
+  }
+}

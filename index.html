@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Nautilus.math · Code Fauna</title>
-<meta name="description" content="Nautilus.math: matemática computacional em dez mundos, de conjuntos a métodos numéricos. Jogo gratuito, open source e bilíngue da Code Fauna, em construção.">
+<title>Matemática para programação grátis · Nautilus.math</title>
+<meta name="description" content="Matemática para programação grátis e jogando: conjuntos, vetores e matrizes com laboratórios interativos. Nautilus.math, jogo open source e bilíngue da Code Fauna.">
 <meta name="theme-color" content="#14233A">
 <meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://yucavalcante.com/nautilus-math/">
@@ -31,48 +31,77 @@
 <link rel="preload" href="fontes/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/nautilus.css">
+<!-- seo:ld -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "LearningResource",
- "name": "Nautilus.math",
+ "@type": "Course",
+ "name": "Matemática para programação grátis · Nautilus.math",
  "alternateName": "Nautilus.math · Code Fauna",
- "description": "Matemática computacional em dez mundos, de conjuntos a métodos numéricos. Jogo educacional gratuito, open source e bilíngue da Code Fauna, em construção.",
+ "description": "Matemática computacional jogando: conjuntos, vetores e matrizes com laboratórios interativos, previsões antes de calcular e pistas em degraus. Três laboratórios e seis missões no ar; dez mundos planejados.",
  "url": "https://yucavalcante.com/nautilus-math/",
- "image": "https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png",
  "inLanguage": [
   "pt-BR",
   "en"
  ],
  "isAccessibleForFree": true,
- "learningResourceType": "Educational game",
- "educationalLevel": "Beginner",
- "about": [
-  "Conjuntos",
-  "Lógica",
-  "Vetores",
-  "Matrizes",
-  "Espaços vetoriais",
-  "Geometria computacional",
-  "Teoria dos grafos",
-  "Derivadas e gradientes",
-  "Otimização",
-  "Métodos numéricos"
+ "educationalLevel": "Iniciante",
+ "teaches": [
+  "conjuntos",
+  "união e interseção",
+  "Leis de De Morgan",
+  "vetores",
+  "norma",
+  "produto escalar",
+  "similaridade de cosseno",
+  "matrizes",
+  "transformações lineares",
+  "determinante",
+  "composição de transformações"
  ],
- "creator": {
+ "image": "https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png",
+ "provider": {
+  "@type": "Organization",
+  "name": "Code Fauna",
+  "url": "https://yucavalcante.com/code-fauna/"
+ },
+ "author": {
   "@type": "Person",
   "name": "Yury Cavalcante",
   "url": "https://yucavalcante.com/"
  },
- "isPartOf": {
-  "@type": "CreativeWorkSeries",
-  "name": "Code Fauna",
-  "url": "https://yucavalcante.com/code-fauna/"
- },
  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
- "creativeWorkStatus": "Em construção"
+ "offers": {
+  "@type": "Offer",
+  "price": 0,
+  "priceCurrency": "BRL",
+  "category": "Free"
+ },
+ "hasCourseInstance": {
+  "@type": "CourseInstance",
+  "courseMode": "Online",
+  "courseWorkload": "PT3H"
+ },
+ "syllabusSections": [
+  {
+   "@type": "Syllabus",
+   "name": "Laboratório 1: Conjuntos",
+   "description": "União e interseção de conjuntos; Diferença, complemento e Leis de De Morgan com diagramas de Venn"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Laboratório 2: Vetores",
+   "description": "Soma de vetores e norma; Distância euclidiana e similaridade de cosseno"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Laboratório 3: Matrizes",
+   "description": "Matrizes 2×2 como transformações lineares do plano; Composição de transformações"
+  }
+ ]
 }
 </script>
+<!-- /seo:ld -->
 </head>
 <body>
 <a class="pular" href="#principal" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
@@ -120,8 +149,9 @@
       </div>
 
       <div class="heroi-acoes">
-        <a class="cta" href="#ementa"><span data-pt="Ver a ementa" data-en="See the syllabus">Ver a ementa</span> <span aria-hidden="true">↓</span></a>
-        <span class="selo"><span class="ponto" aria-hidden="true"></span><span data-pt="Em construção · gratuito e open source" data-en="In development · free and open source">Em construção · gratuito e open source</span></span>
+        <a class="cta" href="jogar/"><span data-pt="Jogar agora" data-en="Play now">Jogar agora</span> <span class="cta-seta" aria-hidden="true">→</span></a>
+        <a class="cta-alt" href="#ementa"><span data-pt="Ver a ementa" data-en="See the syllabus">Ver a ementa</span> <span aria-hidden="true">↓</span></a>
+        <span class="selo"><span class="ponto" aria-hidden="true"></span><span data-pt="Versão jogável: conjuntos, vetores e matrizes · grátis e open source" data-en="Playable version: sets, vectors and matrices · free and open source">Versão jogável: conjuntos, vetores e matrizes · grátis e open source</span></span>
       </div>
     </div>
   </section>
@@ -285,6 +315,17 @@
       </li>
     </ol>
     <p class="nota-mvp revela"><span class="mvp">MVP</span> <span data-pt="Primeira versão jogável: conjuntos, vetores e transformações em 2D. Espaços de alta dimensão e métodos numéricos avançados chegam depois de validar a compreensão." data-en="First playable version: sets, vectors and 2D transformations. High-dimensional spaces and advanced numerical methods come after understanding is validated.">Primeira versão jogável: conjuntos, vetores e transformações em 2D. Espaços de alta dimensão e métodos numéricos avançados chegam depois de validar a compreensão.</span></p>
+    <div class="aulas revela">
+      <h3 data-pt="Aulas jogáveis do MVP" data-en="Playable lessons in the MVP">Aulas jogáveis do MVP</h3>
+      <ul class="aulas-lista">
+<!-- seo:aulas -->
+        <li><b data-pt="Conjuntos" data-en="Sets">Conjuntos</b><span class="aulas-lab"><a href="aulas/uniao-e-intersecao-de-conjuntos/" data-pt="União e interseção de conjuntos" data-en="Union and intersection of sets">União e interseção de conjuntos</a><a href="aulas/diferenca-complemento-e-leis-de-de-morgan/" data-pt="Diferença, complemento e Leis de De Morgan com diagramas de Venn" data-en="Difference, complement and De Morgan&#39;s laws with Venn diagrams">Diferença, complemento e Leis de De Morgan com diagramas de Venn</a></span></li>
+        <li><b data-pt="Vetores" data-en="Vectors">Vetores</b><span class="aulas-lab"><a href="aulas/soma-de-vetores-e-norma/" data-pt="Soma de vetores e norma" data-en="Vector addition and norm">Soma de vetores e norma</a><a href="aulas/distancia-euclidiana-e-similaridade-de-cosseno/" data-pt="Distância euclidiana e similaridade de cosseno" data-en="Euclidean distance and cosine similarity">Distância euclidiana e similaridade de cosseno</a></span></li>
+        <li><b data-pt="Matrizes" data-en="Matrices">Matrizes</b><span class="aulas-lab"><a href="aulas/matrizes-como-transformacoes-lineares/" data-pt="Matrizes 2×2 como transformações lineares do plano" data-en="2×2 matrices as linear transformations of the plane">Matrizes 2×2 como transformações lineares do plano</a><a href="aulas/composicao-de-transformacoes-e-produto-de-matrizes/" data-pt="Composição de transformações" data-en="Composing transformations">Composição de transformações</a></span></li>
+<!-- /seo:aulas -->
+      </ul>
+      <a class="cta" href="jogar/"><span data-pt="Jogar de graça" data-en="Play for free">Jogar de graça</span> <span class="cta-seta" aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="ciclo" id="ciclo" aria-labelledby="ciclo-tit">

@@ -1,0 +1,104 @@
+// Nautilus.math: peças de tela (HTML e SVG) e os retratos dos personagens, desenhados pela arte da ementa (js/arte.js).
+import { t, tx, L } from './i18n.js';
+
+export function h(tag, attrs = {}, ...filhos) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const f of filhos.flat(Infinity)) if (f != null && f !== false) el.append(f instanceof Node ? f : document.createTextNode(String(f)));
+  return el;
+}
+
+// Mesmo jeito de montar, no namespace do SVG
+const NS = 'http://www.w3.org/2000/svg';
+export function s(tag, attrs = {}, ...filhos) {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const f of filhos.flat(Infinity)) if (f != null && f !== false) el.append(f instanceof Node ? f : document.createTextNode(String(f)));
+  return el;
+}
+
+let vivo;
+export function anunciar(msg) {
+  vivo = vivo || document.getElementById('anuncio');
+  if (!vivo) return;
+  vivo.textContent = '';
+  setTimeout(() => { vivo.textContent = msg; }, 50);
+}
+
+export const limpar = el => { el.replaceChildren(); return el; };
+export const semMovimento = () => document.documentElement.classList.contains('sem-movimento');
+
+// ---------- retratos animados (canvas) ----------
+// Um laço só para todos os retratos visíveis; com "Animações" desligado, cada um vira um quadro parado.
+const telas = new Set();
+let laco = null;
+function pintar(tela, tempo) {
+  const { c, quem } = tela;
+  const r = c.getBoundingClientRect();
+  if (!r.width) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const w = Math.round(r.width * dpr), hh = Math.round(r.height * dpr);
+  if (c.width !== w || c.height !== hh) { c.width = w; c.height = hh; }
+  const ctx = c.getContext('2d');
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, w, hh);
+  const f = window.NMArte?.glifos?.[quem];
+  if (!f) return;
+  // o mascote é desenhado para a ementa, deslocado à direita; nos retratos redondos, centraliza e aproxima
+  if (quem === 'nautilus') { ctx.translate(-0.3 * w, -0.08 * hh); ctx.scale(1.33, 1.33); }
+  f(ctx, w, hh, tempo);
+}
+function quadro() {
+  for (const tl of telas) if (!tl.c.isConnected) telas.delete(tl);
+  const parado = semMovimento();
+  const tempo = parado ? 7.5 : performance.now() / 1000;
+  telas.forEach(tl => pintar(tl, tempo));
+  laco = telas.size && !parado ? requestAnimationFrame(quadro) : null;
+}
+export function redesenharRetratos() { if (laco) cancelAnimationFrame(laco); laco = null; requestAnimationFrame(quadro); }
+
+export function retrato(quem, classe = '') {
+  const c = h('canvas', { class: 'retrato-tela', 'aria-hidden': 'true' });
+  const el = h('span', { class: `retrato retrato-${quem} ${classe}` }, c);
+  telas.add({ c, quem });
+  if (!laco) laco = requestAnimationFrame(quadro);
+  return el;
+}
+
+export const nomeQuem = q => t(q === 'axiom' ? 'quemAxiom' : q === 'delta' ? 'quemDelta' : 'quemNautilus');
+
+export function fala(quem, ...conteudo) {
+  return h('div', { class: `fala fala-${quem}` }, retrato(quem), h('div', { class: 'fala-balao' }, h('p', { class: 'fala-quem' }, nomeQuem(quem)), ...conteudo));
+}
+
+export function retorno(tipo, titulo, ...texto) {
+  return h('div', { class: `retorno retorno-${tipo}`, role: tipo === 'nao' ? 'alert' : 'status' },
+    h('p', { class: 'retorno-titulo' }, titulo), ...texto.filter(Boolean).map(x => typeof x === 'string' ? h('p', {}, x) : x));
+}
+
+// Escolha acessível: um grupo de botões; cada um mostra o retorno da alternativa.
+export function escolha(opcoes, aoEscolher) {
+  const grupo = h('div', { class: 'opcoes', role: 'group' });
+  opcoes.forEach((o, i) => {
+    const b = h('button', { class: 'opcao', type: 'button', onclick: () => aoEscolher(o, i, b) }, h('span', { class: 'opcao-letra', 'aria-hidden': 'true' }, 'ABCD'[i]), h('span', {}, tx(o.texto ?? o)));
+    grupo.append(b);
+  });
+  return grupo;
+}
+
+// Matriz escrita entre colchetes, com a primeira coluna em dourado e a segunda em verde
+export function matrizTexto(M, fmt) {
+  return h('span', { class: 'mat', role: 'img', 'aria-label': L(`matriz com linhas ${fmt(M[0][0])}, ${fmt(M[0][1])} e ${fmt(M[1][0])}, ${fmt(M[1][1])}`, `matrix with rows ${fmt(M[0][0])}, ${fmt(M[0][1])} and ${fmt(M[1][0])}, ${fmt(M[1][1])}`) },
+    h('span', { class: 'mat-col c1', 'aria-hidden': 'true' }, h('span', {}, fmt(M[0][0])), h('span', {}, fmt(M[1][0]))),
+    h('span', { class: 'mat-col c2', 'aria-hidden': 'true' }, h('span', {}, fmt(M[0][1])), h('span', {}, fmt(M[1][1]))));
+}
+export { L };
