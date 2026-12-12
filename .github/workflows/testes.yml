@@ -1,0 +1,32 @@
+name: Testes
+
+# Roda a cada envio e a cada pull request: confere a sintaxe do JavaScript e testa a página no Chromium
+# (idioma, acessibilidade, celular, movimento reduzido e 404).
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  conteudo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Sintaxe do JavaScript
+        run: for f in js/*.js testes/*.js ferramentas/*.js; do node --check "$f"; done
+      - name: Manifest e ruleset são JSON válido
+        run: |
+          python3 -m json.tool manifest.webmanifest > /dev/null
+          python3 -m json.tool docs/github/ruleset-nautilus-math.json > /dev/null
+      - name: Página no navegador
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.66.0
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          node testes/e2e.js http://localhost:8765/
