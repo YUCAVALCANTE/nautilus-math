@@ -1,0 +1,47 @@
+/* Nautilus.math · páginas de aula (geradas por ferramentas/gerar-paginas.mjs). Leves, legíveis e sem depender de script. */
+@font-face { font-family: "Cormorant Garamond"; src: url("../fontes/cormorant-garamond-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("../fontes/manrope-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("../fontes/manrope-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  --abismo: #14233a; --fundo-azul: #233c61; --ouro: #c19c55; --ouro-tinta: #7a5c24; --marfim: #f5f0de; --tinta: #1b2d49;
+  --fundo: #f5f0de; --texto: #1b2d49; --suave: #4a5d78; --linha: rgba(27,45,73,.18);
+  --serifa: "Cormorant Garamond", Georgia, serif; --fonte: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fundo: #14233a; --texto: #f5f0de; --suave: #b9c6d6; --linha: rgba(245,240,222,.16); --ouro-tinta: #dcc08a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 1.0625rem/1.65 var(--fonte); color: var(--texto); background: var(--fundo); }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px; border-radius: 6px; }
+.envelope { max-width: 820px; margin: 0 auto; padding: 0 22px; }
+.pular { position: absolute; left: -999px; top: 10px; background: var(--ouro); color: var(--abismo); padding: 10px 14px; border-radius: 10px; font-weight: 700; z-index: 10; }
+.pular:focus { left: 10px; }
+.topo { background: var(--abismo); color: var(--marfim); }
+.topo-linha { display: flex; align-items: center; gap: 14px; padding: 12px 22px; }
+.topo-linha .marca { margin-right: auto; }
+.voltar-cf { font-weight: 700; font-size: .85rem; line-height: 1; text-decoration: none; white-space: nowrap; color: var(--marfim); opacity: .85; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(245,240,222,.25); }
+.voltar-cf:hover { opacity: 1; border-color: var(--ouro); }
+.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 1.4rem var(--serifa); }
+.marca em { color: var(--ouro); }
+.idioma { display: flex; border: 1px solid rgba(245,240,222,.3); border-radius: 999px; padding: 3px; }
+.idioma button { font: 700 .8rem var(--fonte); background: none; color: var(--marfim); border: 0; border-radius: 999px; padding: 6px 10px; cursor: pointer; }
+.idioma button[aria-pressed="true"] { background: var(--ouro); color: var(--abismo); }
+.aula { padding-top: 26px; padding-bottom: 40px; }
+.trilha { font-size: .88rem; color: var(--suave); }
+h1, h2 { font-family: var(--serifa); font-weight: 600; letter-spacing: -.01em; }
+h1 { font-size: clamp(2.1rem, 5.4vw, 3.1rem); line-height: 1.05; margin: 12px 0 12px; }
+h2 { font-size: 1.75rem; margin: 34px 0 10px; }
+.lead { font-size: 1.15rem; color: var(--suave); margin: 0 0 18px; }
+.cta { margin: 22px 0 6px; }
+.botao { display: inline-block; background: var(--ouro); color: var(--abismo); font-weight: 700; text-decoration: none; padding: 13px 22px; border-radius: 999px; box-shadow: 0 4px 0 #7a5c24; }
+.botao:hover { transform: translateY(-1px); }
+.nota { font-size: .9rem; color: var(--suave); margin: 4px 0 0; }
+.passos, .etapas { padding-left: 1.3em; }
+.passos li, .etapas li { margin: 8px 0; }
+.passos li::marker { color: var(--ouro-tinta); font-weight: 700; }
+.etapas b { margin-right: 4px; }
+.tipo { color: var(--suave); font-size: .9rem; }
+.vizinhas { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--linha); font-size: .95rem; }
+.rodape { border-top: 1px solid var(--linha); font-size: .9rem; color: var(--suave); padding: 14px 0 30px; }
+@media (prefers-reduced-motion: reduce) { .botao:hover { transform: none; } }

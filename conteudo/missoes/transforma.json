@@ -1,0 +1,92 @@
+{
+  "id": "transforma",
+  "quem": "axiom",
+  "titulo": { "pt": "A concha se transforma", "en": "The shell transforms" },
+  "seo": {
+    "slug": "matrizes-como-transformacoes-lineares",
+    "titulo": { "pt": "Matrizes 2×2 como transformações lineares do plano", "en": "2×2 matrices as linear transformations of the plane" },
+    "descricao": { "pt": "Arraste î e ĵ e veja a matriz mudar: espelhar, cisalhar e girar uma forma, e entender o determinante como mudança de área. Álgebra linear visual e grátis.", "en": "Drag î and ĵ and watch the matrix change: reflect, shear and rotate a shape, and understand the determinant as a change in area. Visual linear algebra, free." }
+  },
+  "abertura": { "pt": "No mundo das matrizes, a concha de Nautilus muda de forma. Axiom revela o segredo: para saber o que uma matriz faz com o plano inteiro, basta olhar para onde ela leva duas setas, î e ĵ.", "en": "In the world of matrices, Nautilus's shell changes shape. Axiom reveals the secret: to know what a matrix does to the whole plane, you only need to see where it sends two arrows, î and ĵ." },
+  "licao": {
+    "ideia": { "pt": "Uma matriz 2×2 descreve uma transformação linear do plano. Basta saber para onde vão î = (1, 0) e ĵ = (0, 1): a primeira coluna da matriz é a nova posição de î, e a segunda, a de ĵ. Qualquer ponto (x, y) vai para x·(coluna 1) + y·(coluna 2). Retas continuam retas e a origem fica parada.", "en": "A 2×2 matrix describes a linear transformation of the plane. You only need to know where î = (1, 0) and ĵ = (0, 1) go: the matrix's first column is î's new position, and the second is ĵ's. Any point (x, y) goes to x·(column 1) + y·(column 2). Lines stay lines and the origin stays put." },
+    "exemplo": {
+      "figura": { "tipo": "matriz", "matriz": [[2, 0], [0, 1]] },
+      "passos": [
+        { "pt": "M = [[2, 0], [0, 1]]. Primeira coluna (2, 0): î vai para (2, 0). Segunda coluna (0, 1): ĵ fica onde está.", "en": "M = [[2, 0], [0, 1]]. First column (2, 0): î goes to (2, 0). Second column (0, 1): ĵ stays where it is." },
+        { "pt": "O ponto (1, 1) vai para 1·(2, 0) + 1·(0, 1) = (2, 1).", "en": "The point (1, 1) goes to 1·(2, 0) + 1·(0, 1) = (2, 1)." },
+        { "pt": "Resultado: a concha estica 2 vezes na horizontal e a altura não muda.", "en": "Result: the shell stretches 2 times horizontally and its height doesn't change." }
+      ]
+    },
+    "confira": {
+      "pergunta": { "pt": "Na matriz [[0, −1], [1, 0]], para onde vai î?", "en": "In the matrix [[0, −1], [1, 0]], where does î go?" },
+      "opcoes": [
+        { "texto": { "pt": "(0, 1)", "en": "(0, 1)" }, "ok": true, "fb": { "pt": "Isso: é a primeira coluna, lida de cima para baixo.", "en": "Right: it's the first column, read top to bottom." } },
+        { "texto": { "pt": "(0, −1)", "en": "(0, −1)" }, "ok": false, "fb": { "pt": "Essa é a primeira linha. î vai para a primeira coluna.", "en": "That's the first row. î goes to the first column." } },
+        { "texto": { "pt": "(−1, 0)", "en": "(−1, 0)" }, "ok": false, "fb": { "pt": "(−1, 0) é para onde vai ĵ: a segunda coluna.", "en": "(−1, 0) is where ĵ goes: the second column." } }
+      ]
+    }
+  },
+  "etapas": [
+    {
+      "tipo": "matriz", "modo": "construir", "alvo": [[1, 0], [0, -1]],
+      "previsao": { "pergunta": { "pt": "Olhe a silhueta tracejada. O que aconteceu com a concha?", "en": "Look at the dashed outline. What happened to the shell?" }, "opcoes": [ { "pt": "Foi espelhada de cima para baixo", "en": "It was flipped top to bottom" }, { "pt": "Girou meia volta", "en": "It turned half a turn" }, { "pt": "Foi esticada", "en": "It was stretched" } ], "resposta": 0 },
+      "pedido": { "pt": "Arraste as pontas de î (dourada) e ĵ (verde) até a concha coincidir com a silhueta tracejada. Os campos da matriz mudam junto, e também dá para digitar neles.", "en": "Drag the tips of î (gold) and ĵ (green) until the shell matches the dashed outline. The matrix fields change too, and you can type in them." },
+      "pistas": [
+        { "pt": "Na silhueta, o que estava em cima foi para baixo e a largura ficou igual. Qual das duas setas precisa mudar?", "en": "In the outline, what was on top went to the bottom and the width stayed the same. Which of the two arrows has to change?" },
+        { "pt": "î continua em (1, 0). ĵ aponta para baixo.", "en": "î stays at (1, 0). ĵ points down." },
+        { "pt": "î = (1, 0) e ĵ = (0, −1): a matriz é [[1, 0], [0, −1]].", "en": "î = (1, 0) and ĵ = (0, −1): the matrix is [[1, 0], [0, −1]]." }
+      ],
+      "concluir": { "pt": "Espelho no eixo horizontal: [[1, 0], [0, −1]]. Note que o det é −1: o espelho inverte a orientação.", "en": "Reflection in the horizontal axis: [[1, 0], [0, −1]]. Note det is −1: a reflection flips orientation." }
+    },
+    {
+      "tipo": "matriz", "modo": "construir", "alvo": [[1, 1], [0, 1]],
+      "previsao": { "pergunta": { "pt": "Nesta transformação, î fica parado e ĵ vai para (1, 1). Para onde vai o ponto (0, 2)?", "en": "In this transformation, î stays put and ĵ goes to (1, 1). Where does the point (0, 2) go?" }, "opcoes": [ { "pt": "(0, 2)", "en": "(0, 2)" }, { "pt": "(2, 2)", "en": "(2, 2)" }, { "pt": "(1, 2)", "en": "(1, 2)" } ], "resposta": 1 },
+      "pedido": { "pt": "Monte o cisalhamento: î fica em (1, 0) e ĵ tomba para (1, 1). Veja como a concha entorta.", "en": "Build the shear: î stays at (1, 0) and ĵ tips over to (1, 1). Watch how the shell slants." },
+      "pistas": [
+        { "pt": "Qual seta precisa mudar, e para onde?", "en": "Which arrow has to change, and to where?" },
+        { "pt": "Leve a ponta de ĵ para (1, 1).", "en": "Move ĵ's tip to (1, 1)." },
+        { "pt": "A matriz é [[1, 1], [0, 1]]. E (0, 2) vai para 0·(1, 0) + 2·(1, 1) = (2, 2).", "en": "The matrix is [[1, 1], [0, 1]]. And (0, 2) goes to 0·(1, 0) + 2·(1, 1) = (2, 2)." }
+      ],
+      "concluir": { "pt": "Quanto mais alto o ponto, mais ele anda para a direita: (0, 2) foi para (2, 2).", "en": "The higher the point, the further right it moves: (0, 2) went to (2, 2)." }
+    },
+    {
+      "tipo": "numero",
+      "figura": { "tipo": "matriz", "matriz": [[1, 1], [0, 1]] },
+      "pedido": { "pt": "O determinante det M = ad − bc diz por quanto a área é multiplicada. Para M = [[1, 1], [0, 1]], quanto vale det M?", "en": "The determinant det M = ad − bc tells you what the area is multiplied by. For M = [[1, 1], [0, 1]], what is det M?" },
+      "resposta": 1,
+      "erros": [
+        { "valor": 2, "fb": { "pt": "Parece ad + bc. É uma subtração: 1·1 − 1·0.", "en": "Looks like ad + bc. It's a subtraction: 1·1 − 1·0." } },
+        { "valor": 0, "fb": { "pt": "Det 0 achataria tudo numa reta. Confira: a = 1, b = 1, c = 0, d = 1.", "en": "Det 0 would squash everything onto a line. Check: a = 1, b = 1, c = 0, d = 1." } },
+        { "valor": -1, "fb": { "pt": "O sinal saiu trocado. ad − bc = 1·1 − 1·0.", "en": "The sign got flipped. ad − bc = 1·1 − 1·0." } }
+      ],
+      "pistas": [
+        { "pt": "Na matriz [[a, b], [c, d]], quem é a, b, c e d aqui?", "en": "In the matrix [[a, b], [c, d]], what are a, b, c and d here?" },
+        { "pt": "a = 1, b = 1, c = 0, d = 1. Calcule ad − bc.", "en": "a = 1, b = 1, c = 0, d = 1. Calculate ad − bc." },
+        { "pt": "1·1 − 1·0 = 1. A área não muda.", "en": "1·1 − 1·0 = 1. The area doesn't change." }
+      ],
+      "concluir": { "pt": "det = 1: o cisalhamento entorta a concha, mas não muda a área. O quadrado vira um paralelogramo de mesma base e mesma altura.", "en": "det = 1: the shear slants the shell but doesn't change its area. The square becomes a parallelogram with the same base and height." }
+    },
+    {
+      "tipo": "matriz", "modo": "construir", "alvo": [[0, -1], [1, 0]], "quem": "delta",
+      "pedido": { "pt": "Gire a concha 90° no sentido anti-horário. Pense em cada seta separadamente: para onde vai î quando gira um quarto de volta? E ĵ?", "en": "Rotate the shell 90° anticlockwise. Think about each arrow separately: where does î go after a quarter turn? And ĵ?" },
+      "pistas": [
+        { "pt": "î aponta para a direita. Um quarto de volta para a esquerda leva para onde?", "en": "î points right. A quarter turn to the left takes it where?" },
+        { "pt": "î vai para cima, (0, 1). ĵ aponta para cima e vai para a esquerda, (−1, 0).", "en": "î goes up, (0, 1). ĵ points up and goes left, (−1, 0)." },
+        { "pt": "A matriz é [[0, −1], [1, 0]].", "en": "The matrix is [[0, −1], [1, 0]]." }
+      ],
+      "concluir": { "pt": "Rotação de 90°: [[0, −1], [1, 0]]. Det 1, sem espelho e sem mudar a área.", "en": "90° rotation: [[0, −1], [1, 0]]. Det 1, no flip and no change in area." }
+    }
+  ],
+  "transferencia": {
+    "tipo": "matriz", "modo": "construir", "alvo": [[0, 1], [1, 0]],
+    "pedido": { "pt": "Monte a matriz que espelha a concha na diagonal y = x, trocando x com y. Sem silhueta desta vez: pense para onde vão î e ĵ.", "en": "Build the matrix that reflects the shell in the diagonal y = x, swapping x and y. No outline this time: think about where î and ĵ go." },
+    "semSilhueta": true,
+    "pistas": [
+      { "pt": "Trocar x com y: o ponto (1, 0) vira qual?", "en": "Swapping x and y: what does the point (1, 0) become?" },
+      { "pt": "î = (1, 0) vira (0, 1). ĵ = (0, 1) vira (1, 0).", "en": "î = (1, 0) becomes (0, 1). ĵ = (0, 1) becomes (1, 0)." },
+      { "pt": "A matriz é [[0, 1], [1, 0]].", "en": "The matrix is [[0, 1], [1, 0]]." }
+    ],
+    "concluir": { "pt": "[[0, 1], [1, 0]] troca as coordenadas. Det −1: é um espelho, como o da primeira etapa.", "en": "[[0, 1], [1, 0]] swaps the coordinates. Det −1: it's a reflection, like the first step's." }
+  }
+}

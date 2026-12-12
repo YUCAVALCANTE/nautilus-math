@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Gerado por ferramentas/gerar-paginas.mjs a partir de conteudo/missoes/cardumes.json. Não edite à mão. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>União e interseção de conjuntos: contar sem repetir · Nautilus.math</title>
+<meta name="description" content="Aprenda união, interseção e cardinalidade de conjuntos montando um diagrama de Venn interativo. Por que |A ∪ B| = |A| + |B| − |A ∩ B|. Grátis, em português e inglês.">
+<meta name="theme-color" content="#14233A">
+<link rel="canonical" href="https://yucavalcante.com/nautilus-math/aulas/uniao-e-intersecao-de-conjuntos/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="União e interseção de conjuntos: contar sem repetir · Nautilus.math">
+<meta property="og:description" content="Aprenda união, interseção e cardinalidade de conjuntos montando um diagrama de Venn interativo. Por que |A ∪ B| = |A| + |B| − |A ∩ B|. Grátis, em português e inglês.">
+<meta property="og:url" content="https://yucavalcante.com/nautilus-math/aulas/uniao-e-intersecao-de-conjuntos/">
+<meta property="og:image" content="https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "União e interseção de conjuntos: contar sem repetir",
+  "description": "Aprenda união, interseção e cardinalidade de conjuntos montando um diagrama de Venn interativo. Por que |A ∪ B| = |A| + |B| − |A ∩ B|. Grátis, em português e inglês.",
+  "url": "https://yucavalcante.com/nautilus-math/aulas/uniao-e-intersecao-de-conjuntos/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Iniciante",
+  "learningResourceType": "Exercício interativo",
+  "teaches": "União e interseção de conjuntos",
+  "image": "https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Matemática para programação grátis · Nautilus.math",
+    "url": "https://yucavalcante.com/nautilus-math/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="envelope topo-linha">
+    <a class="voltar-cf" href="/code-fauna/"><span aria-hidden="true">&lt;</span> Code Fauna</a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span>Nautilus<em>.math</em></span></a>
+    <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+<main id="conteudo" class="envelope aula">
+  <nav class="trilha" aria-label="Trilha"><a href="../../">Nautilus.math</a> › <span data-pt="Laboratório 1" data-en="Lab 1">Laboratório 1</span>: <span data-pt="Conjuntos" data-en="Sets">Conjuntos</span></nav>
+  <h1 data-pt="União e interseção de conjuntos: contar sem repetir" data-en="Union and intersection of sets: counting without repeats">União e interseção de conjuntos: contar sem repetir</h1>
+  <p class="lead" data-pt="Aprenda união, interseção e cardinalidade de conjuntos montando um diagrama de Venn interativo. Por que |A ∪ B| = |A| + |B| − |A ∩ B|. Grátis, em português e inglês." data-en="Learn set union, intersection and cardinality by building an interactive Venn diagram. Why |A ∪ B| = |A| + |B| − |A ∩ B|. Free, in Portuguese and English.">Aprenda união, interseção e cardinalidade de conjuntos montando um diagrama de Venn interativo. Por que |A ∪ B| = |A| + |B| − |A ∩ B|. Grátis, em português e inglês.</p>
+  <p class="cta"><a class="botao" href="../../jogar/#/licao/cardumes">▶ <span data-pt="Jogar a missão “Cardumes que se cruzam”" data-en="Play the mission “Overlapping shoals”">Jogar a missão “Cardumes que se cruzam”</span></a></p>
+  <p class="nota"><span data-pt="Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado." data-en="Free, nothing to install and no account. Everything you can drag also works from the keyboard.">Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado.</span></p>
+
+  <section aria-labelledby="t-ideia">
+    <h2 id="t-ideia"><span data-pt="A ideia" data-en="The idea">A ideia</span></h2>
+    <p><span data-pt="Um conjunto é uma coleção de elementos distintos: cada elemento conta uma vez só. A união A ∪ B junta tudo o que está em A ou em B. A interseção A ∩ B guarda só o que está nos dois. A cardinalidade |A| é quantos elementos A tem. Quem está nos dois conjuntos aparece nas duas listas, por isso |A| + |B| conta esses elementos duas vezes." data-en="A set is a collection of distinct elements: each element counts only once. The union A ∪ B gathers everything in A or in B. The intersection A ∩ B keeps only what is in both. The cardinality |A| is how many elements A has. Whatever is in both sets appears on both lists, so |A| + |B| counts those elements twice.">Um conjunto é uma coleção de elementos distintos: cada elemento conta uma vez só. A união A ∪ B junta tudo o que está em A ou em B. A interseção A ∩ B guarda só o que está nos dois. A cardinalidade |A| é quantos elementos A tem. Quem está nos dois conjuntos aparece nas duas listas, por isso |A| + |B| conta esses elementos duas vezes.</span></p>
+  </section>
+  <section aria-labelledby="t-exemplo">
+    <h2 id="t-exemplo"><span data-pt="Exemplo resolvido" data-en="Worked example">Exemplo resolvido</span></h2>
+    <ol class="passos">
+      <li><span data-pt="A tem 5 elementos, B tem 4, e 2 deles estão nos dois." data-en="A has 5 elements, B has 4, and 2 of them are in both.">A tem 5 elementos, B tem 4, e 2 deles estão nos dois.</span></li>
+      <li><span data-pt="Somar 5 + 4 = 9 conta os 2 do meio duas vezes. Tirando uma vez: |A ∪ B| = 5 + 4 − 2 = 7." data-en="Adding 5 + 4 = 9 counts the 2 in the middle twice. Removing them once: |A ∪ B| = 5 + 4 − 2 = 7.">Somar 5 + 4 = 9 conta os 2 do meio duas vezes. Tirando uma vez: |A ∪ B| = 5 + 4 − 2 = 7.</span></li>
+      <li><span data-pt="Conferindo pelas regiões do diagrama: só A tem 3, A ∩ B tem 2, só B tem 2. 3 + 2 + 2 = 7." data-en="Checking with the diagram&#39;s regions: only A has 3, A ∩ B has 2, only B has 2. 3 + 2 + 2 = 7.">Conferindo pelas regiões do diagrama: só A tem 3, A ∩ B tem 2, só B tem 2. 3 + 2 + 2 = 7.</span></li>
+    </ol>
+  </section>
+  <section aria-labelledby="t-pratica">
+    <h2 id="t-pratica"><span data-pt="O que você pratica na missão" data-en="What you practise in the mission">O que você pratica na missão</span></h2>
+    <p><span data-pt="Duas expedições contaram as criaturas de um recife. Uma anotou quem brilha no escuro (5 criaturas); a outra, quem vive em grupo (5 criaturas). Somando as listas dá 10, mas o recife não tem 10 criaturas. Onde está o erro?" data-en="Two expeditions counted the creatures on a reef. One noted who glows in the dark (5 creatures); the other, who lives in groups (5 creatures). Adding the lists gives 10, but the reef doesn&#39;t have 10 creatures. Where&#39;s the mistake?">Duas expedições contaram as criaturas de um recife. Uma anotou quem brilha no escuro (5 criaturas); a outra, quem vive em grupo (5 criaturas). Somando as listas dá 10, mas o recife não tem 10 criaturas. Onde está o erro?</span></p>
+    <ol class="etapas">
+        <li><b data-pt="Etapa 1" data-en="Step 1">Etapa 1</b> <span class="tipo">(<span data-pt="diagrama de Venn interativo" data-en="interactive Venn diagram">diagrama de Venn interativo</span>)</span> <span data-pt="Leve cada criatura para a região certa do diagrama. As fichas dizem o que as expedições anotaram. Dá para arrastar ou usar os botões de cada ficha." data-en="Move each creature to the right region of the diagram. The cards say what the expeditions noted. You can drag or use each card&#39;s buttons.">Leve cada criatura para a região certa do diagrama. As fichas dizem o que as expedições anotaram. Dá para arrastar ou usar os botões de cada ficha.</span></li>
+        <li><b data-pt="Etapa 2" data-en="Step 2">Etapa 2</b> <span class="tipo">(<span data-pt="cálculo" data-en="calculation">cálculo</span>)</span> <span data-pt="Pelo diagrama, quanto vale |A ∪ B|, o número de criaturas que brilham ou vivem em grupo?" data-en="From the diagram, what is |A ∪ B|, the number of creatures that glow or live in groups?">Pelo diagrama, quanto vale |A ∪ B|, o número de criaturas que brilham ou vivem em grupo?</span></li>
+        <li><b data-pt="Etapa 3" data-en="Step 3">Etapa 3</b> <span class="tipo">(<span data-pt="escolha justificada" data-en="justified choice">escolha justificada</span>)</span> <span data-pt="Agora sem desenho: qual fórmula dá |A ∪ B| para quaisquer conjuntos finitos A e B?" data-en="Now without a drawing: which formula gives |A ∪ B| for any finite sets A and B?">Agora sem desenho: qual fórmula dá |A ∪ B| para quaisquer conjuntos finitos A e B?</span></li>
+        <li><b data-pt="Etapa 4" data-en="Step 4">Etapa 4</b> <span class="tipo">(<span data-pt="cálculo" data-en="calculation">cálculo</span>)</span> <span data-pt="Caso-limite: se nenhuma criatura estivesse nos dois conjuntos, com |A| = 5 e |B| = 5, quanto valeria |A ∪ B|?" data-en="Edge case: if no creature were in both sets, with |A| = 5 and |B| = 5, what would |A ∪ B| be?">Caso-limite: se nenhuma criatura estivesse nos dois conjuntos, com |A| = 5 e |B| = 5, quanto valeria |A ∪ B|?</span></li>
+        <li><b data-pt="Transferência" data-en="Transfer">Transferência</b> <span class="tipo">(<span data-pt="cálculo" data-en="calculation">cálculo</span>)</span> <span data-pt="Numa turma de 40 estudantes, 25 fazem Python, 18 fazem SQL e 9 fazem os dois. Quantos fazem pelo menos uma das duas matérias?" data-en="In a class of 40 students, 25 take Python, 18 take SQL and 9 take both. How many take at least one of the two subjects?">Numa turma de 40 estudantes, 25 fazem Python, 18 fazem SQL e 9 fazem os dois. Quantos fazem pelo menos uma das duas matérias?</span></li>
+    </ol>
+    <p><span data-pt="Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus." data-en="Before manipulating, you record a guess, then compare it with the result. Answers like √20 or 4.47 both count, different solutions that meet the request are accepted and hints come in three steps.">Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus.</span></p>
+  </section>
+  <p class="cta"><a class="botao" href="../../jogar/#/licao/cardumes">▶ <span data-pt="Jogar agora" data-en="Play now">Jogar agora</span></a></p>
+  <nav class="vizinhas" aria-label="Outras aulas">
+    <span></span>
+    <a href="../diferenca-complemento-e-leis-de-de-morgan/"><span data-pt="Diferença, complemento e Leis de De Morgan com diagramas de Venn" data-en="Difference, complement and De Morgan&#39;s laws with Venn diagrams">Diferença, complemento e Leis de De Morgan com diagramas de Venn</span> →</a>
+  </nav>
+</main>
+<footer class="rodape">
+  <div class="envelope"><p><a href="/code-fauna/">Code Fauna</a> · <span data-pt="Nautilus.math é gratuito e open source." data-en="Nautilus.math is free and open source.">Nautilus.math é gratuito e open source.</span> <a href="https://github.com/YUCAVALCANTE/nautilus-math">GitHub</a></p>
+  <p><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p></div>
+</footer>
+<script src="../../js/aula.js?v=1"></script>
+</body>
+</html>

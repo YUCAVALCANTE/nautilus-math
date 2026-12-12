@@ -253,3 +253,17 @@ section:not(.heroi):not(.faixa-numeros) { padding: clamp(72px, 10vw, 128px) 22px
 .erro-en { font-size: .92rem; color: var(--bruma-clara) !important; }
 .erro-acoes { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; margin-top: 28px; }
 @media (prefers-reduced-motion: reduce) { .erro-icone { animation: none; } }
+
+/* ---------- jogo no ar: chamada e aulas ---------- */
+.cta .cta-seta { animation: none; }
+.cta-alt { display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 999px; border: 1.5px solid rgba(245, 240, 222, .35); color: var(--marfim); font-weight: 700; text-decoration: none; transition: border-color .2s; }
+.cta-alt:hover { border-color: var(--ouro); }
+.aulas { max-width: var(--larg); margin: 30px auto 0; padding: 24px 26px; border-radius: var(--raio); background: rgba(35, 60, 97, .07); border: 1px solid rgba(35, 60, 97, .18); }
+.aulas h3 { font-size: 1.7rem; color: var(--tinta); margin-bottom: 14px; }
+.aulas-lista { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 12px; }
+.aulas-lista li { display: grid; grid-template-columns: 9rem 1fr; gap: 6px 16px; align-items: baseline; }
+.aulas-lista b { font-family: var(--serifa); font-size: 1.3rem; color: var(--tinta); }
+.aulas-lab { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.aulas-lab a { color: #2a4a75; font-weight: 600; text-underline-offset: 3px; }
+.aulas-lab a:hover { color: var(--ouro-tinta); }
+@media (max-width: 700px) { .aulas-lista li { grid-template-columns: 1fr; } .aulas { padding: 20px 18px; } }

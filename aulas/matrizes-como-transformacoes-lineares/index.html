@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Gerado por ferramentas/gerar-paginas.mjs a partir de conteudo/missoes/transforma.json. Não edite à mão. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Matrizes 2×2 como transformações lineares do plano · Nautilus.math</title>
+<meta name="description" content="Arraste î e ĵ e veja a matriz mudar: espelhar, cisalhar e girar uma forma, e entender o determinante como mudança de área. Álgebra linear visual e grátis.">
+<meta name="theme-color" content="#14233A">
+<link rel="canonical" href="https://yucavalcante.com/nautilus-math/aulas/matrizes-como-transformacoes-lineares/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Matrizes 2×2 como transformações lineares do plano · Nautilus.math">
+<meta property="og:description" content="Arraste î e ĵ e veja a matriz mudar: espelhar, cisalhar e girar uma forma, e entender o determinante como mudança de área. Álgebra linear visual e grátis.">
+<meta property="og:url" content="https://yucavalcante.com/nautilus-math/aulas/matrizes-como-transformacoes-lineares/">
+<meta property="og:image" content="https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Matrizes 2×2 como transformações lineares do plano",
+  "description": "Arraste î e ĵ e veja a matriz mudar: espelhar, cisalhar e girar uma forma, e entender o determinante como mudança de área. Álgebra linear visual e grátis.",
+  "url": "https://yucavalcante.com/nautilus-math/aulas/matrizes-como-transformacoes-lineares/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Iniciante",
+  "learningResourceType": "Exercício interativo",
+  "teaches": "Matrizes 2×2 como transformações lineares do plano",
+  "image": "https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Matemática para programação grátis · Nautilus.math",
+    "url": "https://yucavalcante.com/nautilus-math/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="envelope topo-linha">
+    <a class="voltar-cf" href="/code-fauna/"><span aria-hidden="true">&lt;</span> Code Fauna</a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span>Nautilus<em>.math</em></span></a>
+    <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+<main id="conteudo" class="envelope aula">
+  <nav class="trilha" aria-label="Trilha"><a href="../../">Nautilus.math</a> › <span data-pt="Laboratório 3" data-en="Lab 3">Laboratório 3</span>: <span data-pt="Matrizes" data-en="Matrices">Matrizes</span></nav>
+  <h1 data-pt="Matrizes 2×2 como transformações lineares do plano" data-en="2×2 matrices as linear transformations of the plane">Matrizes 2×2 como transformações lineares do plano</h1>
+  <p class="lead" data-pt="Arraste î e ĵ e veja a matriz mudar: espelhar, cisalhar e girar uma forma, e entender o determinante como mudança de área. Álgebra linear visual e grátis." data-en="Drag î and ĵ and watch the matrix change: reflect, shear and rotate a shape, and understand the determinant as a change in area. Visual linear algebra, free.">Arraste î e ĵ e veja a matriz mudar: espelhar, cisalhar e girar uma forma, e entender o determinante como mudança de área. Álgebra linear visual e grátis.</p>
+  <p class="cta"><a class="botao" href="../../jogar/#/licao/transforma">▶ <span data-pt="Jogar a missão “A concha se transforma”" data-en="Play the mission “The shell transforms”">Jogar a missão “A concha se transforma”</span></a></p>
+  <p class="nota"><span data-pt="Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado." data-en="Free, nothing to install and no account. Everything you can drag also works from the keyboard.">Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado.</span></p>
+
+  <section aria-labelledby="t-ideia">
+    <h2 id="t-ideia"><span data-pt="A ideia" data-en="The idea">A ideia</span></h2>
+    <p><span data-pt="Uma matriz 2×2 descreve uma transformação linear do plano. Basta saber para onde vão î = (1, 0) e ĵ = (0, 1): a primeira coluna da matriz é a nova posição de î, e a segunda, a de ĵ. Qualquer ponto (x, y) vai para x·(coluna 1) + y·(coluna 2). Retas continuam retas e a origem fica parada." data-en="A 2×2 matrix describes a linear transformation of the plane. You only need to know where î = (1, 0) and ĵ = (0, 1) go: the matrix&#39;s first column is î&#39;s new position, and the second is ĵ&#39;s. Any point (x, y) goes to x·(column 1) + y·(column 2). Lines stay lines and the origin stays put.">Uma matriz 2×2 descreve uma transformação linear do plano. Basta saber para onde vão î = (1, 0) e ĵ = (0, 1): a primeira coluna da matriz é a nova posição de î, e a segunda, a de ĵ. Qualquer ponto (x, y) vai para x·(coluna 1) + y·(coluna 2). Retas continuam retas e a origem fica parada.</span></p>
+  </section>
+  <section aria-labelledby="t-exemplo">
+    <h2 id="t-exemplo"><span data-pt="Exemplo resolvido" data-en="Worked example">Exemplo resolvido</span></h2>
+    <ol class="passos">
+      <li><span data-pt="M = [[2, 0], [0, 1]]. Primeira coluna (2, 0): î vai para (2, 0). Segunda coluna (0, 1): ĵ fica onde está." data-en="M = [[2, 0], [0, 1]]. First column (2, 0): î goes to (2, 0). Second column (0, 1): ĵ stays where it is.">M = [[2, 0], [0, 1]]. Primeira coluna (2, 0): î vai para (2, 0). Segunda coluna (0, 1): ĵ fica onde está.</span></li>
+      <li><span data-pt="O ponto (1, 1) vai para 1·(2, 0) + 1·(0, 1) = (2, 1)." data-en="The point (1, 1) goes to 1·(2, 0) + 1·(0, 1) = (2, 1).">O ponto (1, 1) vai para 1·(2, 0) + 1·(0, 1) = (2, 1).</span></li>
+      <li><span data-pt="Resultado: a concha estica 2 vezes na horizontal e a altura não muda." data-en="Result: the shell stretches 2 times horizontally and its height doesn&#39;t change.">Resultado: a concha estica 2 vezes na horizontal e a altura não muda.</span></li>
+    </ol>
+  </section>
+  <section aria-labelledby="t-pratica">
+    <h2 id="t-pratica"><span data-pt="O que você pratica na missão" data-en="What you practise in the mission">O que você pratica na missão</span></h2>
+    <p><span data-pt="No mundo das matrizes, a concha de Nautilus muda de forma. Axiom revela o segredo: para saber o que uma matriz faz com o plano inteiro, basta olhar para onde ela leva duas setas, î e ĵ." data-en="In the world of matrices, Nautilus&#39;s shell changes shape. Axiom reveals the secret: to know what a matrix does to the whole plane, you only need to see where it sends two arrows, î and ĵ.">No mundo das matrizes, a concha de Nautilus muda de forma. Axiom revela o segredo: para saber o que uma matriz faz com o plano inteiro, basta olhar para onde ela leva duas setas, î e ĵ.</span></p>
+    <ol class="etapas">
+        <li><b data-pt="Etapa 1" data-en="Step 1">Etapa 1</b> <span class="tipo">(<span data-pt="transformação da concha" data-en="shell transformation">transformação da concha</span>)</span> <span data-pt="Arraste as pontas de î (dourada) e ĵ (verde) até a concha coincidir com a silhueta tracejada. Os campos da matriz mudam junto, e também dá para digitar neles." data-en="Drag the tips of î (gold) and ĵ (green) until the shell matches the dashed outline. The matrix fields change too, and you can type in them.">Arraste as pontas de î (dourada) e ĵ (verde) até a concha coincidir com a silhueta tracejada. Os campos da matriz mudam junto, e também dá para digitar neles.</span></li>
+        <li><b data-pt="Etapa 2" data-en="Step 2">Etapa 2</b> <span class="tipo">(<span data-pt="transformação da concha" data-en="shell transformation">transformação da concha</span>)</span> <span data-pt="Monte o cisalhamento: î fica em (1, 0) e ĵ tomba para (1, 1). Veja como a concha entorta." data-en="Build the shear: î stays at (1, 0) and ĵ tips over to (1, 1). Watch how the shell slants.">Monte o cisalhamento: î fica em (1, 0) e ĵ tomba para (1, 1). Veja como a concha entorta.</span></li>
+        <li><b data-pt="Etapa 3" data-en="Step 3">Etapa 3</b> <span class="tipo">(<span data-pt="cálculo" data-en="calculation">cálculo</span>)</span> <span data-pt="O determinante det M = ad − bc diz por quanto a área é multiplicada. Para M = [[1, 1], [0, 1]], quanto vale det M?" data-en="The determinant det M = ad − bc tells you what the area is multiplied by. For M = [[1, 1], [0, 1]], what is det M?">O determinante det M = ad − bc diz por quanto a área é multiplicada. Para M = [[1, 1], [0, 1]], quanto vale det M?</span></li>
+        <li><b data-pt="Etapa 4" data-en="Step 4">Etapa 4</b> <span class="tipo">(<span data-pt="transformação da concha" data-en="shell transformation">transformação da concha</span>)</span> <span data-pt="Gire a concha 90° no sentido anti-horário. Pense em cada seta separadamente: para onde vai î quando gira um quarto de volta? E ĵ?" data-en="Rotate the shell 90° anticlockwise. Think about each arrow separately: where does î go after a quarter turn? And ĵ?">Gire a concha 90° no sentido anti-horário. Pense em cada seta separadamente: para onde vai î quando gira um quarto de volta? E ĵ?</span></li>
+        <li><b data-pt="Transferência" data-en="Transfer">Transferência</b> <span class="tipo">(<span data-pt="transformação da concha" data-en="shell transformation">transformação da concha</span>)</span> <span data-pt="Monte a matriz que espelha a concha na diagonal y = x, trocando x com y. Sem silhueta desta vez: pense para onde vão î e ĵ." data-en="Build the matrix that reflects the shell in the diagonal y = x, swapping x and y. No outline this time: think about where î and ĵ go.">Monte a matriz que espelha a concha na diagonal y = x, trocando x com y. Sem silhueta desta vez: pense para onde vão î e ĵ.</span></li>
+    </ol>
+    <p><span data-pt="Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus." data-en="Before manipulating, you record a guess, then compare it with the result. Answers like √20 or 4.47 both count, different solutions that meet the request are accepted and hints come in three steps.">Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus.</span></p>
+  </section>
+  <p class="cta"><a class="botao" href="../../jogar/#/licao/transforma">▶ <span data-pt="Jogar agora" data-en="Play now">Jogar agora</span></a></p>
+  <nav class="vizinhas" aria-label="Outras aulas">
+    <a href="../distancia-euclidiana-e-similaridade-de-cosseno/">← <span data-pt="Distância euclidiana e similaridade de cosseno" data-en="Euclidean distance and cosine similarity">Distância euclidiana e similaridade de cosseno</span></a>
+    <a href="../composicao-de-transformacoes-e-produto-de-matrizes/"><span data-pt="Composição de transformações" data-en="Composing transformations">Composição de transformações</span> →</a>
+  </nav>
+</main>
+<footer class="rodape">
+  <div class="envelope"><p><a href="/code-fauna/">Code Fauna</a> · <span data-pt="Nautilus.math é gratuito e open source." data-en="Nautilus.math is free and open source.">Nautilus.math é gratuito e open source.</span> <a href="https://github.com/YUCAVALCANTE/nautilus-math">GitHub</a></p>
+  <p><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p></div>
+</footer>
+<script src="../../js/aula.js?v=1"></script>
+</body>
+</html>

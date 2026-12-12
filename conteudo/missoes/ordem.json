@@ -1,0 +1,92 @@
+{
+  "id": "ordem",
+  "quem": "delta",
+  "titulo": { "pt": "A ordem importa", "en": "Order matters" },
+  "seo": {
+    "slug": "composicao-de-transformacoes-e-produto-de-matrizes",
+    "titulo": { "pt": "Composição de transformações: por que a ordem do produto de matrizes importa", "en": "Composing transformations: why the order of matrix multiplication matters" },
+    "descricao": { "pt": "Combine cartas de girar, esticar e cisalhar para descobrir por que A·B ≠ B·A, e aprenda a ler a composição da direita para a esquerda. Álgebra linear jogando, grátis.", "en": "Combine rotate, stretch and shear cards to discover why A·B ≠ B·A, and learn to read composition right to left. Linear algebra by playing, free." }
+  },
+  "abertura": { "pt": "Delta tem um baralho de movimentos: girar, esticar, cisalhar, espelhar. “Girar e depois esticar dá o mesmo que esticar e depois girar?”, pergunta. Só há um jeito de saber: testar.", "en": "Delta has a deck of moves: rotate, stretch, shear, reflect. “Does rotating then stretching give the same as stretching then rotating?” it asks. There's only one way to find out: test it." },
+  "licao": {
+    "ideia": { "pt": "Aplicar uma transformação e depois outra também é uma transformação: a composição. Se primeiro vem A e depois B, a matriz da composição é o produto B·A. Lê-se da direita para a esquerda, como em funções: B(A(x)). Em geral, B·A ≠ A·B: trocar a ordem pode levar a outra forma.", "en": "Applying one transformation and then another is also a transformation: the composition. If A comes first and B second, the composition's matrix is the product B·A. Read it right to left, as with functions: B(A(x)). In general, B·A ≠ A·B: swapping the order can lead to a different shape." },
+    "exemplo": {
+      "figura": { "tipo": "matriz", "matriz": [[0, -2], [1, 0]] },
+      "passos": [
+        { "pt": "R gira 90° no sentido anti-horário; E estica 2 vezes na horizontal.", "en": "R rotates 90° anticlockwise; E stretches 2 times horizontally." },
+        { "pt": "Primeiro R, depois E: î → R → (0, 1) → E → (0, 1). ĵ → R → (−1, 0) → E → (−2, 0). Matriz E·R = [[0, −2], [1, 0]].", "en": "First R, then E: î → R → (0, 1) → E → (0, 1). ĵ → R → (−1, 0) → E → (−2, 0). Matrix E·R = [[0, −2], [1, 0]]." },
+        { "pt": "Primeiro E, depois R: î → E → (2, 0) → R → (0, 2). Já é diferente: î termina em (0, 2), não em (0, 1).", "en": "First E, then R: î → E → (2, 0) → R → (0, 2). Already different: î ends at (0, 2), not (0, 1)." }
+      ]
+    },
+    "confira": {
+      "pergunta": { "pt": "Primeiro acontece A, depois B. Qual produto representa isso?", "en": "First A happens, then B. Which product represents that?" },
+      "opcoes": [
+        { "texto": { "pt": "B·A", "en": "B·A" }, "ok": true, "fb": { "pt": "Isso: a matriz mais à direita age primeiro, como em B(A(x)).", "en": "Right: the rightmost matrix acts first, as in B(A(x))." } },
+        { "texto": { "pt": "A·B", "en": "A·B" }, "ok": false, "fb": { "pt": "Em A·B, quem age primeiro é B. A ordem de leitura é da direita para a esquerda.", "en": "In A·B, B acts first. The reading order is right to left." } },
+        { "texto": { "pt": "A + B", "en": "A + B" }, "ok": false, "fb": { "pt": "Somar matrizes não é fazer uma transformação depois da outra.", "en": "Adding matrices isn't doing one transformation after the other." } }
+      ]
+    }
+  },
+  "etapas": [
+    {
+      "tipo": "matriz", "modo": "sequencia", "cartas": ["R", "E"], "alvoSequencia": ["R", "E"], "maxCartas": 2,
+      "previsao": { "pergunta": { "pt": "Antes de jogar: se você trocar a ordem das duas cartas, a forma final muda?", "en": "Before playing: if you swap the order of the two cards, does the final shape change?" }, "opcoes": [ { "pt": "Sim, muda", "en": "Yes, it changes" }, { "pt": "Não, dá na mesma", "en": "No, it's the same" } ], "resposta": 0 },
+      "pedido": { "pt": "Use as cartas R (girar 90°) e E (esticar 2× na horizontal), na ordem que quiser, para levar a concha até a silhueta tracejada. Cada carta anima o movimento.", "en": "Use cards R (rotate 90°) and E (stretch 2× horizontally), in any order, to bring the shell to the dashed outline. Each card animates the move." },
+      "pistas": [
+        { "pt": "A silhueta está deitada ou em pé? Ela é mais larga ou mais alta que a concha original?", "en": "Is the outline lying down or standing up? Is it wider or taller than the original shell?" },
+        { "pt": "A silhueta está em pé e esticada na horizontal depois do giro. Experimente as duas ordens e compare.", "en": "The outline stands upright and is stretched horizontally after the turn. Try both orders and compare." },
+        { "pt": "Primeiro R, depois E. A matriz é E·R = [[0, −2], [1, 0]].", "en": "First R, then E. The matrix is E·R = [[0, −2], [1, 0]]." }
+      ],
+      "concluir": { "pt": "Só uma ordem chega lá. Na outra, quem estica é a altura da concha já girada.", "en": "Only one order gets there. In the other, what gets stretched is the height of the already rotated shell." }
+    },
+    {
+      "tipo": "matriz", "modo": "sequencia", "cartas": ["S", "R"], "alvoSequencia": ["S", "R"], "maxCartas": 2,
+      "pedido": { "pt": "Agora com S (cisalhar) e R (girar 90°). Chegue à silhueta.", "en": "Now with S (shear) and R (rotate 90°). Reach the outline." },
+      "pistas": [
+        { "pt": "A silhueta entorta em que direção: para os lados ou para cima e para baixo?", "en": "Which way does the outline slant: sideways or up and down?" },
+        { "pt": "Se entortou na vertical, o cisalhamento (que entorta na horizontal) aconteceu antes do giro.", "en": "If it slants vertically, the shear (which slants horizontally) happened before the turn." },
+        { "pt": "Primeiro S, depois R. A matriz é R·S = [[0, −1], [1, 1]].", "en": "First S, then R. The matrix is R·S = [[0, −1], [1, 1]]." }
+      ],
+      "concluir": { "pt": "Cisalhar e depois girar: o cisalhamento gira junto e passa a entortar na vertical.", "en": "Shear then rotate: the shear turns too and now slants vertically." }
+    },
+    {
+      "tipo": "escolha", "quem": "axiom",
+      "pedido": { "pt": "Então nenhum par de transformações comuta? Qual destes pares dá o mesmo resultado em qualquer ordem?", "en": "So no pair of transformations commutes? Which of these pairs gives the same result in either order?" },
+      "opcoes": [
+        { "texto": { "pt": "E (esticar 2× na horizontal) e D (achatar pela metade na vertical)", "en": "E (stretch 2× horizontally) and D (squash by half vertically)" }, "ok": true, "fb": { "pt": "Isso: cada uma mexe num eixo só, sem misturar. Matrizes diagonais comutam entre si.", "en": "Right: each acts on one axis only, without mixing. Diagonal matrices commute with each other." } },
+        { "texto": { "pt": "R (girar) e S (cisalhar)", "en": "R (rotate) and S (shear)" }, "ok": false, "fb": { "pt": "Você acabou de ver que não: a ordem mudou a silhueta.", "en": "You just saw they don't: the order changed the outline." } },
+        { "texto": { "pt": "R (girar) e E (esticar)", "en": "R (rotate) and E (stretch)" }, "ok": false, "fb": { "pt": "Foi a primeira etapa: só uma ordem chegava à silhueta.", "en": "That was the first step: only one order reached the outline." } }
+      ],
+      "pistas": [
+        { "pt": "O que E faz com a vertical? E o que D faz com a horizontal?", "en": "What does E do to the vertical? And what does D do to the horizontal?" },
+        { "pt": "Se uma transformação só mexe na horizontal e a outra só na vertical, importa quem vem primeiro?", "en": "If one transformation only touches the horizontal and the other only the vertical, does it matter who goes first?" },
+        { "pt": "E·D = D·E = [[2, 0], [0, 0,5]]. A comutação existe, mas é exceção, não regra.", "en": "E·D = D·E = [[2, 0], [0, 0.5]]. Commuting happens, but it's the exception, not the rule." }
+      ]
+    },
+    {
+      "tipo": "numero",
+      "pedido": { "pt": "Com A = [[1, 2], [0, 1]] e B = [[0, −1], [1, 0]], quanto vale a entrada de cima à esquerda de A·B?", "en": "With A = [[1, 2], [0, 1]] and B = [[0, −1], [1, 0]], what is the top-left entry of A·B?" },
+      "resposta": 2,
+      "erros": [
+        { "valor": 0, "fb": { "pt": "0 é o canto de B·A: a ordem foi trocada. Em A·B, use a linha 1 de A com a coluna 1 de B.", "en": "0 is the corner of B·A: the order got swapped. In A·B, use row 1 of A with column 1 of B." } },
+        { "valor": 1, "fb": { "pt": "Parece 1·1. A entrada é linha 1 de A (1, 2) vezes coluna 1 de B (0, 1): 1·0 + 2·1.", "en": "Looks like 1·1. The entry is row 1 of A (1, 2) times column 1 of B (0, 1): 1·0 + 2·1." } }
+      ],
+      "pistas": [
+        { "pt": "A entrada (linha 1, coluna 1) de A·B é o produto escalar da linha 1 de A com a coluna 1 de B.", "en": "Entry (row 1, column 1) of A·B is the dot product of row 1 of A with column 1 of B." },
+        { "pt": "Linha 1 de A: (1, 2). Coluna 1 de B: (0, 1).", "en": "Row 1 of A: (1, 2). Column 1 of B: (0, 1)." },
+        { "pt": "1·0 + 2·1 = 2. Em B·A, o mesmo canto dá 0·1 + (−1)·0 = 0.", "en": "1·0 + 2·1 = 2. In B·A, the same corner gives 0·1 + (−1)·0 = 0." }
+      ],
+      "concluir": { "pt": "A·B começa com 2; B·A começa com 0. Um só número já prova que A·B ≠ B·A.", "en": "A·B starts with 2; B·A starts with 0. A single number already proves A·B ≠ B·A." }
+    }
+  ],
+  "transferencia": {
+    "tipo": "matriz", "modo": "sequencia", "cartas": ["F", "S", "R"], "alvoSequencia": ["F", "S"], "maxCartas": 3,
+    "pedido": { "pt": "Três cartas agora: F (espelhar no eixo vertical), S (cisalhar) e R (girar). Use as que precisar, na ordem certa, para chegar à silhueta.", "en": "Three cards now: F (reflect in the vertical axis), S (shear) and R (rotate). Use the ones you need, in the right order, to reach the outline." },
+    "pistas": [
+      { "pt": "A silhueta está espelhada? Está girada? Está entortada?", "en": "Is the outline reflected? Rotated? Slanted?" },
+      { "pt": "Ela está espelhada e entortada, sem giro. Teste F e S nas duas ordens.", "en": "It's reflected and slanted, no rotation. Test F and S in both orders." },
+      { "pt": "Primeiro F, depois S. A matriz é S·F = [[−1, 1], [0, 1]].", "en": "First F, then S. The matrix is S·F = [[−1, 1], [0, 1]]." }
+    ],
+    "concluir": { "pt": "Você identificou as transformações e a ordem delas só olhando o resultado.", "en": "You identified the transformations and their order just by looking at the result." }
+  }
+}

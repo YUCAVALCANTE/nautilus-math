@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Gerado por ferramentas/gerar-paginas.mjs a partir de conteudo/missoes/ordem.json. Não edite à mão. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Composição de transformações: por que a ordem do produto de matrizes importa · Nautilus.math</title>
+<meta name="description" content="Combine cartas de girar, esticar e cisalhar para descobrir por que A·B ≠ B·A, e aprenda a ler a composição da direita para a esquerda. Álgebra linear jogando, grátis.">
+<meta name="theme-color" content="#14233A">
+<link rel="canonical" href="https://yucavalcante.com/nautilus-math/aulas/composicao-de-transformacoes-e-produto-de-matrizes/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Composição de transformações: por que a ordem do produto de matrizes importa · Nautilus.math">
+<meta property="og:description" content="Combine cartas de girar, esticar e cisalhar para descobrir por que A·B ≠ B·A, e aprenda a ler a composição da direita para a esquerda. Álgebra linear jogando, grátis.">
+<meta property="og:url" content="https://yucavalcante.com/nautilus-math/aulas/composicao-de-transformacoes-e-produto-de-matrizes/">
+<meta property="og:image" content="https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Composição de transformações: por que a ordem do produto de matrizes importa",
+  "description": "Combine cartas de girar, esticar e cisalhar para descobrir por que A·B ≠ B·A, e aprenda a ler a composição da direita para a esquerda. Álgebra linear jogando, grátis.",
+  "url": "https://yucavalcante.com/nautilus-math/aulas/composicao-de-transformacoes-e-produto-de-matrizes/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Iniciante",
+  "learningResourceType": "Exercício interativo",
+  "teaches": "Composição de transformações",
+  "image": "https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Matemática para programação grátis · Nautilus.math",
+    "url": "https://yucavalcante.com/nautilus-math/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="envelope topo-linha">
+    <a class="voltar-cf" href="/code-fauna/"><span aria-hidden="true">&lt;</span> Code Fauna</a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span>Nautilus<em>.math</em></span></a>
+    <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+<main id="conteudo" class="envelope aula">
+  <nav class="trilha" aria-label="Trilha"><a href="../../">Nautilus.math</a> › <span data-pt="Laboratório 3" data-en="Lab 3">Laboratório 3</span>: <span data-pt="Matrizes" data-en="Matrices">Matrizes</span></nav>
+  <h1 data-pt="Composição de transformações: por que a ordem do produto de matrizes importa" data-en="Composing transformations: why the order of matrix multiplication matters">Composição de transformações: por que a ordem do produto de matrizes importa</h1>
+  <p class="lead" data-pt="Combine cartas de girar, esticar e cisalhar para descobrir por que A·B ≠ B·A, e aprenda a ler a composição da direita para a esquerda. Álgebra linear jogando, grátis." data-en="Combine rotate, stretch and shear cards to discover why A·B ≠ B·A, and learn to read composition right to left. Linear algebra by playing, free.">Combine cartas de girar, esticar e cisalhar para descobrir por que A·B ≠ B·A, e aprenda a ler a composição da direita para a esquerda. Álgebra linear jogando, grátis.</p>
+  <p class="cta"><a class="botao" href="../../jogar/#/licao/ordem">▶ <span data-pt="Jogar a missão “A ordem importa”" data-en="Play the mission “Order matters”">Jogar a missão “A ordem importa”</span></a></p>
+  <p class="nota"><span data-pt="Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado." data-en="Free, nothing to install and no account. Everything you can drag also works from the keyboard.">Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado.</span></p>
+
+  <section aria-labelledby="t-ideia">
+    <h2 id="t-ideia"><span data-pt="A ideia" data-en="The idea">A ideia</span></h2>
+    <p><span data-pt="Aplicar uma transformação e depois outra também é uma transformação: a composição. Se primeiro vem A e depois B, a matriz da composição é o produto B·A. Lê-se da direita para a esquerda, como em funções: B(A(x)). Em geral, B·A ≠ A·B: trocar a ordem pode levar a outra forma." data-en="Applying one transformation and then another is also a transformation: the composition. If A comes first and B second, the composition&#39;s matrix is the product B·A. Read it right to left, as with functions: B(A(x)). In general, B·A ≠ A·B: swapping the order can lead to a different shape.">Aplicar uma transformação e depois outra também é uma transformação: a composição. Se primeiro vem A e depois B, a matriz da composição é o produto B·A. Lê-se da direita para a esquerda, como em funções: B(A(x)). Em geral, B·A ≠ A·B: trocar a ordem pode levar a outra forma.</span></p>
+  </section>
+  <section aria-labelledby="t-exemplo">
+    <h2 id="t-exemplo"><span data-pt="Exemplo resolvido" data-en="Worked example">Exemplo resolvido</span></h2>
+    <ol class="passos">
+      <li><span data-pt="R gira 90° no sentido anti-horário; E estica 2 vezes na horizontal." data-en="R rotates 90° anticlockwise; E stretches 2 times horizontally.">R gira 90° no sentido anti-horário; E estica 2 vezes na horizontal.</span></li>
+      <li><span data-pt="Primeiro R, depois E: î → R → (0, 1) → E → (0, 1). ĵ → R → (−1, 0) → E → (−2, 0). Matriz E·R = [[0, −2], [1, 0]]." data-en="First R, then E: î → R → (0, 1) → E → (0, 1). ĵ → R → (−1, 0) → E → (−2, 0). Matrix E·R = [[0, −2], [1, 0]].">Primeiro R, depois E: î → R → (0, 1) → E → (0, 1). ĵ → R → (−1, 0) → E → (−2, 0). Matriz E·R = [[0, −2], [1, 0]].</span></li>
+      <li><span data-pt="Primeiro E, depois R: î → E → (2, 0) → R → (0, 2). Já é diferente: î termina em (0, 2), não em (0, 1)." data-en="First E, then R: î → E → (2, 0) → R → (0, 2). Already different: î ends at (0, 2), not (0, 1).">Primeiro E, depois R: î → E → (2, 0) → R → (0, 2). Já é diferente: î termina em (0, 2), não em (0, 1).</span></li>
+    </ol>
+  </section>
+  <section aria-labelledby="t-pratica">
+    <h2 id="t-pratica"><span data-pt="O que você pratica na missão" data-en="What you practise in the mission">O que você pratica na missão</span></h2>
+    <p><span data-pt="Delta tem um baralho de movimentos: girar, esticar, cisalhar, espelhar. “Girar e depois esticar dá o mesmo que esticar e depois girar?”, pergunta. Só há um jeito de saber: testar." data-en="Delta has a deck of moves: rotate, stretch, shear, reflect. “Does rotating then stretching give the same as stretching then rotating?” it asks. There&#39;s only one way to find out: test it.">Delta tem um baralho de movimentos: girar, esticar, cisalhar, espelhar. “Girar e depois esticar dá o mesmo que esticar e depois girar?”, pergunta. Só há um jeito de saber: testar.</span></p>
+    <ol class="etapas">
+        <li><b data-pt="Etapa 1" data-en="Step 1">Etapa 1</b> <span class="tipo">(<span data-pt="transformação da concha" data-en="shell transformation">transformação da concha</span>)</span> <span data-pt="Use as cartas R (girar 90°) e E (esticar 2× na horizontal), na ordem que quiser, para levar a concha até a silhueta tracejada. Cada carta anima o movimento." data-en="Use cards R (rotate 90°) and E (stretch 2× horizontally), in any order, to bring the shell to the dashed outline. Each card animates the move.">Use as cartas R (girar 90°) e E (esticar 2× na horizontal), na ordem que quiser, para levar a concha até a silhueta tracejada. Cada carta anima o movimento.</span></li>
+        <li><b data-pt="Etapa 2" data-en="Step 2">Etapa 2</b> <span class="tipo">(<span data-pt="transformação da concha" data-en="shell transformation">transformação da concha</span>)</span> <span data-pt="Agora com S (cisalhar) e R (girar 90°). Chegue à silhueta." data-en="Now with S (shear) and R (rotate 90°). Reach the outline.">Agora com S (cisalhar) e R (girar 90°). Chegue à silhueta.</span></li>
+        <li><b data-pt="Etapa 3" data-en="Step 3">Etapa 3</b> <span class="tipo">(<span data-pt="escolha justificada" data-en="justified choice">escolha justificada</span>)</span> <span data-pt="Então nenhum par de transformações comuta? Qual destes pares dá o mesmo resultado em qualquer ordem?" data-en="So no pair of transformations commutes? Which of these pairs gives the same result in either order?">Então nenhum par de transformações comuta? Qual destes pares dá o mesmo resultado em qualquer ordem?</span></li>
+        <li><b data-pt="Etapa 4" data-en="Step 4">Etapa 4</b> <span class="tipo">(<span data-pt="cálculo" data-en="calculation">cálculo</span>)</span> <span data-pt="Com A = [[1, 2], [0, 1]] e B = [[0, −1], [1, 0]], quanto vale a entrada de cima à esquerda de A·B?" data-en="With A = [[1, 2], [0, 1]] and B = [[0, −1], [1, 0]], what is the top-left entry of A·B?">Com A = [[1, 2], [0, 1]] e B = [[0, −1], [1, 0]], quanto vale a entrada de cima à esquerda de A·B?</span></li>
+        <li><b data-pt="Transferência" data-en="Transfer">Transferência</b> <span class="tipo">(<span data-pt="transformação da concha" data-en="shell transformation">transformação da concha</span>)</span> <span data-pt="Três cartas agora: F (espelhar no eixo vertical), S (cisalhar) e R (girar). Use as que precisar, na ordem certa, para chegar à silhueta." data-en="Three cards now: F (reflect in the vertical axis), S (shear) and R (rotate). Use the ones you need, in the right order, to reach the outline.">Três cartas agora: F (espelhar no eixo vertical), S (cisalhar) e R (girar). Use as que precisar, na ordem certa, para chegar à silhueta.</span></li>
+    </ol>
+    <p><span data-pt="Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus." data-en="Before manipulating, you record a guess, then compare it with the result. Answers like √20 or 4.47 both count, different solutions that meet the request are accepted and hints come in three steps.">Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus.</span></p>
+  </section>
+  <p class="cta"><a class="botao" href="../../jogar/#/licao/ordem">▶ <span data-pt="Jogar agora" data-en="Play now">Jogar agora</span></a></p>
+  <nav class="vizinhas" aria-label="Outras aulas">
+    <a href="../matrizes-como-transformacoes-lineares/">← <span data-pt="Matrizes 2×2 como transformações lineares do plano" data-en="2×2 matrices as linear transformations of the plane">Matrizes 2×2 como transformações lineares do plano</span></a>
+    <a href="../../#ementa"><span data-pt="Ver a ementa completa →" data-en="See the full syllabus →">Ver a ementa completa →</span></a>
+  </nav>
+</main>
+<footer class="rodape">
+  <div class="envelope"><p><a href="/code-fauna/">Code Fauna</a> · <span data-pt="Nautilus.math é gratuito e open source." data-en="Nautilus.math is free and open source.">Nautilus.math é gratuito e open source.</span> <a href="https://github.com/YUCAVALCANTE/nautilus-math">GitHub</a></p>
+  <p><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p></div>
+</footer>
+<script src="../../js/aula.js?v=1"></script>
+</body>
+</html>

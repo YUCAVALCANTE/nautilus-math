@@ -1,0 +1,91 @@
+{
+  "id": "regioes",
+  "quem": "axiom",
+  "titulo": { "pt": "Regiões da concha", "en": "Regions of the shell" },
+  "seo": {
+    "slug": "diferenca-complemento-e-leis-de-de-morgan",
+    "titulo": { "pt": "Diferença, complemento e Leis de De Morgan com diagramas de Venn", "en": "Difference, complement and De Morgan's laws with Venn diagrams" },
+    "descricao": { "pt": "Pinte regiões de um diagrama de Venn para entender diferença, complemento e as Leis de De Morgan, e veja por que as quatro regiões provam a igualdade. Grátis, interativo.", "en": "Shade regions of a Venn diagram to understand difference, complement and De Morgan's laws, and see why four regions prove the identity. Free, interactive." }
+  },
+  "abertura": { "pt": "Axiom desconfia de desenhos bonitos. “Um diagrama só vale como argumento se cobrir todos os casos”, diz. Nesta missão, cada expressão de conjuntos vira um jeito de pintar a concha, e duas expressões só são iguais se pintarem exatamente as mesmas regiões.", "en": "Axiom distrusts pretty drawings. “A diagram only counts as an argument if it covers every case,” it says. In this mission, each set expression becomes a way of shading the shell, and two expressions are equal only if they shade exactly the same regions." },
+  "licao": {
+    "ideia": { "pt": "O universo U é tudo o que está em jogo: o retângulo. A diferença A ∖ B é o que está em A e não está em B. O complemento Aᶜ é tudo de U que fica fora de A. Com dois conjuntos, o diagrama tem 4 regiões: só A, A e B, só B, e fora dos dois. Elas esgotam as possibilidades, porque cada elemento está ou não está em A, e está ou não está em B.", "en": "The universe U is everything in play: the rectangle. The difference A ∖ B is what is in A and not in B. The complement Aᶜ is everything in U outside A. With two sets, the diagram has 4 regions: only A, A and B, only B, and outside both. They cover every possibility, because each element either is or isn't in A, and either is or isn't in B." },
+    "exemplo": {
+      "figura": { "tipo": "venn", "rotulos": { "a": { "pt": "A", "en": "A" }, "b": { "pt": "B", "en": "B" } }, "sombra": ["a"] },
+      "passos": [
+        { "pt": "Vamos pintar A ∩ Bᶜ. Primeiro Bᶜ: tudo fora de B, ou seja, as regiões “só A” e “fora”.", "en": "Let's shade A ∩ Bᶜ. First Bᶜ: everything outside B, that is, the regions “only A” and “outside”." },
+        { "pt": "Agora a interseção com A: das duas, só “só A” também está em A.", "en": "Now intersect with A: of those two, only “only A” is also in A." },
+        { "pt": "Resultado: A ∩ Bᶜ pinta só a região “só A”, a mesma de A ∖ B. Logo A ∩ Bᶜ = A ∖ B.", "en": "Result: A ∩ Bᶜ shades only the “only A” region, the same as A ∖ B. So A ∩ Bᶜ = A ∖ B." }
+      ]
+    },
+    "confira": {
+      "pergunta": { "pt": "Que região B ∖ A pinta?", "en": "Which region does B ∖ A shade?" },
+      "opcoes": [
+        { "texto": { "pt": "Só B", "en": "Only B" }, "ok": true, "fb": { "pt": "Isso: está em B e não está em A.", "en": "Right: it's in B and not in A." } },
+        { "texto": { "pt": "A e B (o meio)", "en": "A and B (the middle)" }, "ok": false, "fb": { "pt": "O meio está em A, e B ∖ A tira tudo o que está em A.", "en": "The middle is in A, and B ∖ A removes everything in A." } },
+        { "texto": { "pt": "Só A", "en": "Only A" }, "ok": false, "fb": { "pt": "Essa é A ∖ B. A ordem importa na diferença.", "en": "That's A ∖ B. Order matters in a difference." } }
+      ]
+    }
+  },
+  "etapas": [
+    {
+      "tipo": "venn", "modo": "sombrear", "alvo": "A∖B",
+      "rotulos": { "a": { "pt": "Brilham", "en": "Glow" }, "b": { "pt": "Em grupo", "en": "Groups" } },
+      "pedido": { "pt": "Pinte A ∖ B: as criaturas que brilham, mas não vivem em grupo. Toque numa região (ou use os botões) para pintar ou despintar.", "en": "Shade A ∖ B: the creatures that glow but don't live in groups. Tap a region (or use the buttons) to shade or unshade it." },
+      "pistas": [
+        { "pt": "Que regiões estão dentro de A? Delas, quais também estão em B?", "en": "Which regions are inside A? Of those, which are also in B?" },
+        { "pt": "A tem duas regiões: “só A” e o meio. O meio está em B, então sai.", "en": "A has two regions: “only A” and the middle. The middle is in B, so it goes." },
+        { "pt": "Pinte só a região “só A”.", "en": "Shade only the “only A” region." }
+      ],
+      "concluir": { "pt": "A ∖ B é a parte de A que não encosta em B.", "en": "A ∖ B is the part of A that doesn't touch B." }
+    },
+    {
+      "tipo": "venn", "modo": "sombrear", "alvo": "(A∪B)ᶜ",
+      "rotulos": { "a": { "pt": "Brilham", "en": "Glow" }, "b": { "pt": "Em grupo", "en": "Groups" } },
+      "previsao": { "pergunta": { "pt": "Antes de pintar: quantas das 4 regiões (A∪B)ᶜ vai cobrir?", "en": "Before shading: how many of the 4 regions will (A∪B)ᶜ cover?" }, "resposta": 1 },
+      "pedido": { "pt": "Pinte (A ∪ B)ᶜ: o complemento da união.", "en": "Shade (A ∪ B)ᶜ: the complement of the union." },
+      "pistas": [
+        { "pt": "Comece pelo que está dentro dos parênteses: que regiões A ∪ B pinta?", "en": "Start inside the brackets: which regions does A ∪ B shade?" },
+        { "pt": "A ∪ B pinta só A, o meio e só B. O complemento é o que sobra.", "en": "A ∪ B shades only A, the middle and only B. The complement is what's left." },
+        { "pt": "Pinte só a região de fora, dentro do retângulo e fora dos dois círculos.", "en": "Shade only the outside region, inside the rectangle and outside both circles." }
+      ],
+      "concluir": { "pt": "(A ∪ B)ᶜ é quem não está em nenhum dos dois: uma região só.", "en": "(A ∪ B)ᶜ is whoever is in neither: a single region." }
+    },
+    {
+      "tipo": "venn", "modo": "sombrear", "alvo": "Aᶜ∩Bᶜ",
+      "rotulos": { "a": { "pt": "Brilham", "en": "Glow" }, "b": { "pt": "Em grupo", "en": "Groups" } },
+      "pedido": { "pt": "Agora pinte Aᶜ ∩ Bᶜ: o que está fora de A e, ao mesmo tempo, fora de B. Compare com a etapa anterior.", "en": "Now shade Aᶜ ∩ Bᶜ: what is outside A and, at the same time, outside B. Compare with the previous step." },
+      "pistas": [
+        { "pt": "Aᶜ pinta duas regiões, Bᶜ pinta duas. A interseção fica com as que aparecem nas duas listas.", "en": "Aᶜ shades two regions, Bᶜ shades two. The intersection keeps those on both lists." },
+        { "pt": "Aᶜ = {só B, fora}. Bᶜ = {só A, fora}. O que as duas têm em comum?", "en": "Aᶜ = {only B, outside}. Bᶜ = {only A, outside}. What do they share?" },
+        { "pt": "Só a região de fora. A mesma da etapa anterior.", "en": "Only the outside region. The same as the previous step." }
+      ],
+      "concluir": { "pt": "Pintou igual a (A ∪ B)ᶜ.", "en": "Same shading as (A ∪ B)ᶜ." }
+    },
+    {
+      "tipo": "escolha", "quem": "axiom",
+      "pedido": { "pt": "(A ∪ B)ᶜ e Aᶜ ∩ Bᶜ pintaram exatamente as mesmas regiões. O que isso mostra?", "en": "(A ∪ B)ᶜ and Aᶜ ∩ Bᶜ shaded exactly the same regions. What does that show?" },
+      "opcoes": [
+        { "texto": { "pt": "Que são iguais só para estas criaturas", "en": "That they're equal only for these creatures" }, "ok": false, "fb": { "pt": "As 4 regiões não dependem das criaturas: são todas as combinações possíveis de estar ou não em A e em B. Funciona para quaisquer conjuntos.", "en": "The 4 regions don't depend on the creatures: they're every possible combination of being in A or not and in B or not. It works for any sets." } },
+        { "texto": { "pt": "Que são iguais para quaisquer A e B: é uma Lei de De Morgan", "en": "That they're equal for any A and B: it's one of De Morgan's laws" }, "ok": true, "fb": { "pt": "Isso. Como as 4 regiões cobrem todos os casos, conferir região por região é uma prova para dois conjuntos, como uma tabela-verdade.", "en": "Yes. Since the 4 regions cover every case, checking region by region is a proof for two sets, like a truth table." } },
+        { "texto": { "pt": "Que complemento e união são a mesma operação", "en": "That complement and union are the same operation" }, "ok": false, "fb": { "pt": "Não: o complemento troca a união pela interseção. É justamente essa troca que a lei descreve.", "en": "No: the complement swaps union for intersection. That swap is exactly what the law describes." } }
+      ],
+      "pistas": [
+        { "pt": "As regiões do diagrama mudam se as criaturas forem outras?", "en": "Do the diagram's regions change if the creatures are different?" },
+        { "pt": "Cada elemento cai em exatamente uma das 4 regiões. Se as duas expressões concordam nas 4, concordam em todo elemento.", "en": "Each element falls in exactly one of the 4 regions. If the two expressions agree on all 4, they agree on every element." },
+        { "pt": "A resposta é a Lei de De Morgan: o complemento da união é a interseção dos complementos, para quaisquer A e B.", "en": "The answer is De Morgan's law: the complement of the union is the intersection of the complements, for any A and B." }
+      ]
+    }
+  ],
+  "transferencia": {
+    "tipo": "venn", "modo": "sombrear", "alvo": "Aᶜ∪Bᶜ",
+    "rotulos": { "a": { "pt": "A", "en": "A" }, "b": { "pt": "B", "en": "B" } },
+    "pedido": { "pt": "A outra Lei de De Morgan troca ∪ e ∩ de lugar. Pinte Aᶜ ∪ Bᶜ. Depois pense: que expressão mais curta pinta as mesmas regiões?", "en": "De Morgan's other law swaps ∪ and ∩. Shade Aᶜ ∪ Bᶜ. Then think: which shorter expression shades the same regions?" },
+    "pistas": [
+      { "pt": "União junta: fica tudo o que está em Aᶜ ou em Bᶜ.", "en": "Union gathers: keep everything in Aᶜ or in Bᶜ." },
+      { "pt": "Aᶜ = {só B, fora}. Bᶜ = {só A, fora}. Junte as duas listas.", "en": "Aᶜ = {only B, outside}. Bᶜ = {only A, outside}. Merge both lists." },
+      { "pt": "Pinte só A, só B e fora. Fica de fora só o meio: Aᶜ ∪ Bᶜ = (A ∩ B)ᶜ.", "en": "Shade only A, only B and outside. Only the middle is left out: Aᶜ ∪ Bᶜ = (A ∩ B)ᶜ." }
+    ],
+    "concluir": { "pt": "Aᶜ ∪ Bᶜ = (A ∩ B)ᶜ: tudo menos o meio. É a segunda Lei de De Morgan.", "en": "Aᶜ ∪ Bᶜ = (A ∩ B)ᶜ: everything but the middle. That's De Morgan's second law." }
+  }
+}

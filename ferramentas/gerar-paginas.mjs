@@ -1,0 +1,186 @@
+// Nautilus.math: gera as páginas estáticas de SEO a partir do conteúdo das missões (padrão docs/seo-dos-jogos.md do hub).
+//  - aulas/<slug>/index.html: uma aula por missão, com a ideia, o exemplo resolvido, o que se pratica e o botão de jogar;
+//  - o bloco de dados estruturados Course e a lista de aulas da página inicial (entre marcadores seo:);
+//  - sitemap.xml do jogo.
+// Uso: node ferramentas/gerar-paginas.mjs            (gera)
+//      node ferramentas/gerar-paginas.mjs --verificar (o CI falha se algo estiver desatualizado)
+// Rode de novo sempre que mudar o conteúdo de uma missão ou a lista de laboratórios.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = 'https://yucavalcante.com/nautilus-math/';
+const HOJE = process.env.DATA_SITEMAP || '2026-12-12';
+const verificar = process.argv.includes('--verificar');
+
+const ler = p => JSON.parse(fs.readFileSync(path.join(RAIZ, p), 'utf8'));
+const labs = ler('conteudo/laboratorios.json').laboratorios;
+const ordem = labs.flatMap(l => l.missoes);
+const missoes = Object.fromEntries(ordem.map(id => [id, ler(`conteudo/missoes/${id}.json`)]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const bi = (o, tag = 'span', attrs = '') => `<${tag}${attrs} data-pt="${esc(o.pt)}" data-en="${esc(o.en)}">${esc(o.pt)}</${tag}>`;
+const labDe = id => labs.find(l => l.missoes.includes(id));
+const curto = o => ({ pt: o.pt.split(': ')[0], en: o.en.split(': ')[0] });
+const TIPO = {
+  escolha: { pt: 'escolha justificada', en: 'justified choice' }, numero: { pt: 'cálculo', en: 'calculation' },
+  venn: { pt: 'diagrama de Venn interativo', en: 'interactive Venn diagram' }, vetor: { pt: 'vetores na grade', en: 'vectors on the grid' },
+  matriz: { pt: 'transformação da concha', en: 'shell transformation' },
+};
+
+const pendencias = [];
+function gravar(rel, conteudo) {
+  const alvo = path.join(RAIZ, rel);
+  const atual = fs.existsSync(alvo) ? fs.readFileSync(alvo, 'utf8') : null;
+  if (atual === conteudo) return;
+  if (verificar) { pendencias.push(rel); return; }
+  fs.mkdirSync(path.dirname(alvo), { recursive: true });
+  fs.writeFileSync(alvo, conteudo);
+  console.log('gerado:', rel);
+}
+function trocarEntre(texto, marca, novo) {
+  const ini = `<!-- seo:${marca} -->`, fim = `<!-- /seo:${marca} -->`;
+  const a = texto.indexOf(ini), b = texto.indexOf(fim);
+  if (a < 0 || b < 0) throw new Error(`marcadores seo:${marca} não encontrados`);
+  return texto.slice(0, a + ini.length) + '\n' + novo + '\n' + texto.slice(b);
+}
+
+// ---------- uma página por missão ----------
+function paginaAula(id) {
+  const m = missoes[id], lab = labDe(id), s = m.seo;
+  const url = `${SITE}aulas/${s.slug}/`;
+  const i = ordem.indexOf(id);
+  const ant = missoes[ordem[i - 1]], prox = missoes[ordem[i + 1]];
+  const etapas = [...m.etapas, m.transferencia].map((e, k) => {
+    const rot = k === m.etapas.length ? { pt: 'Transferência', en: 'Transfer' } : { pt: `Etapa ${k + 1}`, en: `Step ${k + 1}` };
+    return `        <li>${bi(rot, 'b')} <span class="tipo">(${bi(TIPO[e.tipo])})</span> ${bi(e.pedido)}</li>`;
+  }).join('\n');
+  const passos = m.licao.exemplo.passos.map(p => `      <li>${bi(p)}</li>`).join('\n');
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'LearningResource',
+    name: s.titulo.pt, description: s.descricao.pt, url, inLanguage: ['pt-BR', 'en'], isAccessibleForFree: true,
+    educationalLevel: 'Iniciante', learningResourceType: 'Exercício interativo', teaches: curto(s.titulo).pt,
+    image: `${SITE}img/og-nautilus-math.png`,
+    isPartOf: { '@type': 'Course', name: 'Matemática para programação grátis · Nautilus.math', url: SITE, provider: { '@type': 'Organization', name: 'Code Fauna', url: 'https://yucavalcante.com/code-fauna/' } },
+  };
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Gerado por ferramentas/gerar-paginas.mjs a partir de conteudo/missoes/${id}.json. Não edite à mão. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>${esc(s.titulo.pt)} · Nautilus.math</title>
+<meta name="description" content="${esc(s.descricao.pt)}">
+<meta name="theme-color" content="#14233A">
+<link rel="canonical" href="${url}">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="${esc(s.titulo.pt)} · Nautilus.math">
+<meta property="og:description" content="${esc(s.descricao.pt)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}img/og-nautilus-math.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+${JSON.stringify(ld, null, 2)}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="envelope topo-linha">
+    <a class="voltar-cf" href="/code-fauna/"><span aria-hidden="true">&lt;</span> Code Fauna</a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span>Nautilus<em>.math</em></span></a>
+    <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+<main id="conteudo" class="envelope aula">
+  <nav class="trilha" aria-label="Trilha"><a href="../../">Nautilus.math</a> › ${bi({ pt: `Laboratório ${lab.numero}`, en: `Lab ${lab.numero}` })}: ${bi(lab.nome)}</nav>
+  <h1 data-pt="${esc(s.titulo.pt)}" data-en="${esc(s.titulo.en)}">${esc(s.titulo.pt)}</h1>
+  <p class="lead" data-pt="${esc(s.descricao.pt)}" data-en="${esc(s.descricao.en)}">${esc(s.descricao.pt)}</p>
+  <p class="cta"><a class="botao" href="../../jogar/#/licao/${id}">▶ ${bi({ pt: `Jogar a missão “${m.titulo.pt}”`, en: `Play the mission “${m.titulo.en}”` })}</a></p>
+  <p class="nota">${bi({ pt: 'Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado.', en: 'Free, nothing to install and no account. Everything you can drag also works from the keyboard.' })}</p>
+
+  <section aria-labelledby="t-ideia">
+    <h2 id="t-ideia">${bi({ pt: 'A ideia', en: 'The idea' })}</h2>
+    <p>${bi(m.licao.ideia)}</p>
+  </section>
+  <section aria-labelledby="t-exemplo">
+    <h2 id="t-exemplo">${bi({ pt: 'Exemplo resolvido', en: 'Worked example' })}</h2>
+    <ol class="passos">
+${passos}
+    </ol>
+  </section>
+  <section aria-labelledby="t-pratica">
+    <h2 id="t-pratica">${bi({ pt: 'O que você pratica na missão', en: 'What you practise in the mission' })}</h2>
+    <p>${bi(m.abertura)}</p>
+    <ol class="etapas">
+${etapas}
+    </ol>
+    <p>${bi({ pt: 'Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus.', en: 'Before manipulating, you record a guess, then compare it with the result. Answers like √20 or 4.47 both count, different solutions that meet the request are accepted and hints come in three steps.' })}</p>
+  </section>
+  <p class="cta"><a class="botao" href="../../jogar/#/licao/${id}">▶ ${bi({ pt: 'Jogar agora', en: 'Play now' })}</a></p>
+  <nav class="vizinhas" aria-label="Outras aulas">
+    ${ant ? `<a href="../${ant.seo.slug}/">← ${bi(curto(ant.seo.titulo))}</a>` : '<span></span>'}
+    ${prox ? `<a href="../${prox.seo.slug}/">${bi(curto(prox.seo.titulo))} →</a>` : `<a href="../../#ementa">${bi({ pt: 'Ver a ementa completa →', en: 'See the full syllabus →' })}</a>`}
+  </nav>
+</main>
+<footer class="rodape">
+  <div class="envelope"><p><a href="/code-fauna/">Code Fauna</a> · ${bi({ pt: 'Nautilus.math é gratuito e open source.', en: 'Nautilus.math is free and open source.' })} <a href="https://github.com/YUCAVALCANTE/nautilus-math">GitHub</a></p>
+  <p><a href="/code-fauna/privacidade/">${bi({ pt: 'Privacidade', en: 'Privacy' })}</a> · <a href="/code-fauna/termos/">${bi({ pt: 'Termos de uso', en: 'Terms of use' })}</a></p></div>
+</footer>
+<script src="../../js/aula.js?v=1"></script>
+</body>
+</html>
+`;
+}
+
+// ---------- página inicial: dados estruturados e lista de aulas ----------
+function blocoLd() {
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'Course',
+    name: 'Matemática para programação grátis · Nautilus.math',
+    alternateName: 'Nautilus.math · Code Fauna',
+    description: 'Matemática computacional jogando: conjuntos, vetores e matrizes com laboratórios interativos, previsões antes de calcular e pistas em degraus. Três laboratórios e seis missões no ar; dez mundos planejados.',
+    url: SITE, inLanguage: ['pt-BR', 'en'], isAccessibleForFree: true, educationalLevel: 'Iniciante',
+    teaches: ['conjuntos', 'união e interseção', 'Leis de De Morgan', 'vetores', 'norma', 'produto escalar', 'similaridade de cosseno', 'matrizes', 'transformações lineares', 'determinante', 'composição de transformações'],
+    image: `${SITE}img/og-nautilus-math.png`,
+    provider: { '@type': 'Organization', name: 'Code Fauna', url: 'https://yucavalcante.com/code-fauna/' },
+    author: { '@type': 'Person', name: 'Yury Cavalcante', url: 'https://yucavalcante.com/' },
+    license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'BRL', category: 'Free' },
+    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT3H' },
+    syllabusSections: labs.map(l => ({ '@type': 'Syllabus', name: `Laboratório ${l.numero}: ${l.nome.pt}`, description: l.missoes.map(id => curto(missoes[id].seo.titulo).pt).join('; ') })),
+  };
+  return `<script type="application/ld+json">\n${JSON.stringify(ld, null, 1)}\n</script>`;
+}
+function blocoAulas() {
+  return labs.map(l => `        <li>${bi(l.nome, 'b')}<span class="aulas-lab">${l.missoes.map(id => { const c = curto(missoes[id].seo.titulo); return `<a href="aulas/${missoes[id].seo.slug}/" data-pt="${esc(c.pt)}" data-en="${esc(c.en)}">${esc(c.pt)}</a>`; }).join('')}</span></li>`).join('\n');
+}
+
+function sitemap() {
+  const urls = [
+    `  <url>\n    <loc>${SITE}</loc>\n    <xhtml:link rel="alternate" hreflang="pt-BR" href="${SITE}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${SITE}?lang=en"/>\n    <lastmod>${HOJE}</lastmod>\n  </url>`,
+    `  <url>\n    <loc>${SITE}jogar/</loc>\n    <lastmod>${HOJE}</lastmod>\n  </url>`,
+    ...ordem.map(id => `  <url>\n    <loc>${SITE}aulas/${missoes[id].seo.slug}/</loc>\n    <lastmod>${HOJE}</lastmod>\n  </url>`),
+  ];
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
+}
+
+for (const id of ordem) gravar(`aulas/${missoes[id].seo.slug}/index.html`, paginaAula(id));
+let inicio = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
+inicio = trocarEntre(inicio, 'ld', blocoLd());
+inicio = trocarEntre(inicio, 'aulas', blocoAulas());
+gravar('index.html', inicio);
+gravar('sitemap.xml', sitemap());
+
+if (verificar) {
+  if (pendencias.length) { console.error('Páginas desatualizadas; rode node ferramentas/gerar-paginas.mjs:\n  ' + pendencias.join('\n  ')); process.exit(1); }
+  console.log(`ok: ${ordem.length} aulas, página inicial e sitemap em dia`);
+}
