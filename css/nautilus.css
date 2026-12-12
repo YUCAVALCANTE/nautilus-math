@@ -130,7 +130,7 @@ section:not(.heroi):not(.faixa-numeros) { padding: clamp(72px, 10vw, 128px) 22px
 .mundos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
 .mundo { position: relative; background: #fffdf6; border: 1px solid rgba(35, 60, 97, .14); border-radius: var(--raio); padding: 18px 20px 20px; box-shadow: 0 1px 0 rgba(35, 60, 97, .05); transition: transform .45s var(--mola), box-shadow .45s var(--mola), border-color .3s; }
 .mundo:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -24px rgba(20, 35, 58, .45); border-color: var(--ouro); }
-.mundo-topo { display: flex; justify-content: space-between; align-items: center; }
+.mundo-topo { display: flex; justify-content: space-between; align-items: center; min-height: 24px; }
 .mundo-no { font: 500 .85rem/1 var(--mono); color: var(--ouro-tinta); }
 .mvp { font: 700 .66rem/1 var(--mono); letter-spacing: .12em; padding: 5px 8px; border-radius: 999px; background: var(--fundo); color: var(--marfim); }
 .glifo { width: 100%; aspect-ratio: 16 / 9; margin: 10px 0 12px; border-radius: 12px; background: var(--abismo); }
@@ -220,7 +220,7 @@ section:not(.heroi):not(.faixa-numeros) { padding: clamp(72px, 10vw, 128px) 22px
   .ato { grid-template-columns: 1fr; gap: 18px; }
   .ato-cab { position: static; }
   .ciclo-corpo, .missoes-grade, .projeto-grade { grid-template-columns: 1fr; }
-  .orbita { max-width: 380px; }
+  .orbita { max-width: 320px; }
   .cartas, .principios { grid-template-columns: 1fr; max-width: 560px; }
   .rodape-int { grid-template-columns: 1fr; }
 }
@@ -228,9 +228,12 @@ section:not(.heroi):not(.faixa-numeros) { padding: clamp(72px, 10vw, 128px) 22px
   .heroi { min-height: auto; }
   .heroi-int { padding: 300px 20px 64px; }
   .concha { height: 340px; bottom: auto; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
-  .sobretitulo { letter-spacing: .1em; gap: 6px 12px; }
+  .sobretitulo { letter-spacing: .1em; gap: 8px 12px; }
   .sobretitulo span + span::before { margin-right: 12px; }
-  .faixa-numeros ul { grid-template-columns: repeat(3, 1fr); row-gap: 18px; }
+  .sobretitulo span:last-child { flex-basis: 100%; }
+  .sobretitulo span:last-child::before { content: none; }
+  .faixa-numeros ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 8px; }
+  .faixa-numeros li { flex: 0 0 30%; }
   .faixa-numeros li { flex-direction: column; align-items: center; gap: 4px; }
   .marca span { display: none; }
   .voltar-cf { padding: 8px 10px; }
