@@ -31,6 +31,7 @@
 <link rel="preload" href="fontes/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/nautilus.css">
+<link rel="stylesheet" href="css/mascotes.css">
 <!-- seo:ld -->
 <script type="application/ld+json">
 {
@@ -132,6 +133,7 @@
 
   <section class="heroi" id="inicio" aria-labelledby="titulo">
     <canvas class="concha" id="concha" aria-hidden="true"></canvas>
+    <div class="heroi-mascote" aria-hidden="true"><span class="heroi-mascote-int" data-mascote="nautilus"></span></div>
     <div class="heroi-int">
       <p class="sobretitulo"><span>Code Fauna</span><span>Nº 10</span><span data-pt="Matemática computacional" data-en="Computational mathematics">Matemática computacional</span></p>
       <h1 id="titulo">Nautilus<em>.math</em></h1>
@@ -358,19 +360,19 @@
     </div>
     <ul class="cartas">
       <li class="carta revela">
-        <canvas class="emblema" data-glifo="nautilus" aria-hidden="true"></canvas>
+        <span class="emblema-mascote" data-compacto data-mascote="nautilus" aria-hidden="true"></span>
         <h3>Nautilus</h3>
         <p class="papel-pers" data-pt="O explorador" data-en="The explorer">O explorador</p>
         <p data-pt="Convida você a prever relações e comparar resultados. Cresce câmara por câmara, como a concha." data-en="Invites you to predict relations and compare results. Grows chamber by chamber, like the shell.">Convida você a prever relações e comparar resultados. Cresce câmara por câmara, como a concha.</p>
       </li>
       <li class="carta revela">
-        <canvas class="emblema" data-glifo="axiom" aria-hidden="true"></canvas>
+        <span class="emblema-mascote" data-compacto data-mascote="axiom" aria-hidden="true"></span>
         <h3>Axiom</h3>
         <p class="papel-pers" data-pt="O guardião das definições" data-en="The keeper of definitions">O guardião das definições</p>
         <p data-pt="Exige que a intuição vire definição. Para ele, um desenho bonito ainda não é prova." data-en="Demands that intuition become definition. To Axiom, a nice drawing is not yet a proof.">Exige que a intuição vire definição. Para ele, um desenho bonito ainda não é prova.</p>
       </li>
       <li class="carta revela">
-        <canvas class="emblema" data-glifo="delta" aria-hidden="true"></canvas>
+        <span class="emblema-mascote" data-compacto data-mascote="delta" aria-hidden="true"></span>
         <h3>Delta</h3>
         <p class="papel-pers" data-pt="O observador" data-en="The observer">O observador</p>
         <p data-pt="Traz casos-limite, contraexemplos e verificações numéricas. E se o vetor for nulo?" data-en="Brings edge cases, counterexamples and numerical checks. What if the vector is zero?">Traz casos-limite, contraexemplos e verificações numéricas. E se o vetor for nulo?</p>
@@ -441,6 +443,7 @@
 </footer>
 
 <script src="js/arte.js"></script>
+<script src="js/mascotes.js"></script>
 <script src="js/nautilus.js"></script>
 </body>
 </html>

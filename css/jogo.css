@@ -83,6 +83,10 @@ html.alto-contraste .topo { background: #000; }
 .retrato-axiom { background: radial-gradient(circle at 50% 40%, #3a3a52, var(--abismo) 72%); }
 .retrato-delta { background: radial-gradient(circle at 50% 40%, #234c55, var(--abismo) 72%); }
 .retrato-tela { width: 100%; height: 100%; }
+.retrato-svg { display: inline-flex; align-items: center; justify-content: center; overflow: visible; }
+.retrato-svg .m-svg { width: 96%; height: 96%; }
+.retrato-svg .m-sombra { display: none; }
+.marca-icone.retrato-svg .m-svg { width: 100%; height: 100%; }
 .lab-glifo { width: 64px; height: 64px; border-radius: 16px; }
 
 /* ---------- cartões e falas ---------- */
@@ -432,3 +436,35 @@ html.sem-movimento *, html.sem-movimento *::before, html.sem-movimento *::after 
 .venn-lab .ficha-reg { grid-column: 1 / -1; }
 @media (max-width: 900px) { .venn-lab:has(.fichas) { grid-template-columns: 1fr; } }
 @media (min-width: 901px) { .venn-lab:has(.fichas) > .lab-svg { position: sticky; top: 78px; } }
+
+/* ---------- comemoração ao concluir a missão ---------- */
+.festa { position: relative; display: flex; justify-content: center; margin: 4px 0 6px; }
+.festa .festa-mascote { width: 150px; height: 150px; border-width: 2px; }
+.festa-bolhas { position: absolute; inset: 0; pointer-events: none; }
+.festa-bolhas .fb { position: absolute; bottom: 10%; left: 50%; width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid rgba(191, 216, 230, .85); opacity: 0; animation: festa-bolha 2.4s ease-out forwards; }
+.festa-bolhas .fb0 { --x: -120px; animation-delay: .05s; } .festa-bolhas .fb1 { --x: 110px; width: 8px; height: 8px; animation-delay: .2s; }
+.festa-bolhas .fb2 { --x: -70px; width: 16px; height: 16px; animation-delay: .35s; } .festa-bolhas .fb3 { --x: 150px; animation-delay: .5s; }
+.festa-bolhas .fb4 { --x: -160px; width: 7px; height: 7px; animation-delay: .65s; } .festa-bolhas .fb5 { --x: 60px; width: 18px; height: 18px; animation-delay: .8s; }
+.festa-bolhas .fb6 { --x: -20px; width: 10px; height: 10px; border-color: rgba(232, 196, 106, .9); animation-delay: .95s; }
+.festa-bolhas .fb:nth-child(n+8) { animation-delay: 1.2s; }
+@keyframes festa-bolha { 0% { transform: translate(-50%, 0) scale(.4); opacity: 0; } 15% { opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--x)), -170px) scale(1.2); opacity: 0; } }
+html.sem-movimento .festa-bolhas { display: none; }
+
+/* ---------- missões bloqueadas (em ordem, como no Coral e no Silk) ---------- */
+.missao-link.bloqueada { cursor: not-allowed; background: rgba(245, 240, 222, .06); color: var(--suave); border: 2px dashed rgba(193, 156, 85, .3); }
+.missao-link.bloqueada:hover { transform: none; border-color: rgba(193, 156, 85, .3); }
+.missao-link.bloqueada b { color: inherit; }
+.cadeado { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%;
+  background: rgba(193, 156, 85, .14); color: #c9a65f; }
+.cadeado svg { width: 22px; height: 22px; }
+
+/* ---------- teste "Já sei um pouco" ---------- */
+.diagnostico { display: grid; gap: 18px; }
+.diag-corpo h2 { font-size: 1.6rem; margin: 6px 0 14px; }
+.diag-lista { font-size: 1.15rem; line-height: 1.8; }
+.diag-cta { border-style: dashed; }
+.missao-link.bloqueada .ml-status { color: var(--suave); }
+.fala > .retrato-svg { width: 84px; height: 84px; }
+@media (max-width: 700px) { .fala > .retrato-svg { width: 58px; height: 58px; } }

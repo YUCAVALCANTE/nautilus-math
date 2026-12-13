@@ -5,7 +5,7 @@ const VERSAO = 1;
 const novo = () => ({
   v: VERSAO,
   ajustes: { idioma: null, textoMaior: false, contraste: false, animacoes: null, metricas: true },
-  missoes: {}, licoes: {}, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], antesVisto: false,
+  missoes: {}, licoes: {}, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], antesVisto: false, liberadas: [], diagnostico: false,
 });
 
 let E = novo(), disponivel = true, aoSalvar = () => {};
@@ -34,8 +34,8 @@ export const hoje = () => Math.floor((Date.now() - new Date().getTimezoneOffset(
 
 // Só o que vai para a nuvem (ajustes ficam no aparelho)
 export function progresso() {
-  const { missoes, licoes, dias, meta, revisao, revisoes, antesVisto } = E;
-  return { v: VERSAO, missoes, licoes, dias, meta, revisao, revisoes, antesVisto };
+  const { missoes, licoes, dias, meta, revisao, revisoes, antesVisto, liberadas, diagnostico } = E;
+  return { v: VERSAO, missoes, licoes, dias, meta, revisao, revisoes, antesVisto, liberadas, diagnostico };
 }
 
 // Junta o progresso da conta com o deste aparelho sem perder nada dos dois lados.
@@ -62,6 +62,8 @@ export function juntarProgresso(nuvem) {
   }
   E.revisoes = [...new Set([...(nuvem.revisoes || []), ...(E.revisoes || [])])].sort((a, b) => a - b).slice(-400);
   E.antesVisto = E.antesVisto || nuvem.antesVisto;
+  E.liberadas = [...new Set([...(nuvem.liberadas || []), ...(E.liberadas || [])])];
+  E.diagnostico = E.diagnostico || !!nuvem.diagnostico;
   salvar();
 }
 
@@ -100,6 +102,15 @@ export function concluirMissao(id) {
   salvar();
 }
 export function marcarLicao(id) { E.licoes[id] = true; salvar(); }
+// Missões em ordem, como no Coral e no Silk: cada uma libera a próxima.
+// Também abre o que já tem progresso (ninguém perde acesso) e o que o teste "Já sei um pouco" liberou.
+export function liberada(C, id) {
+  const i = C.ordem.indexOf(id);
+  if (i <= 0) return true;
+  return !!(E.missoes[C.ordem[i - 1]]?.concluida || E.missoes[id] || E.licoes[id] || (E.liberadas || []).includes(id));
+}
+export function liberar(ids) { E.liberadas = [...new Set([...(E.liberadas || []), ...ids])]; salvar(); }
+export function marcarDiagnostico() { E.diagnostico = true; salvar(); }
 export function marcarAntes() { E.antesVisto = true; salvar(); }
 export function ajustar(chave, valor) { E.ajustes[chave] = valor; salvar(); }
 

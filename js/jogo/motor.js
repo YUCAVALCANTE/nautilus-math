@@ -1,7 +1,8 @@
 // Nautilus.math: a lição (ideia, exemplo resolvido passo a passo, confira) e o fluxo de uma missão:
 // contexto → etapas (observar, prever, manipular, comparar) → transferência → resultado.
 import { t, tx, L, getLang } from './i18n.js';
-import { h, anunciar, limpar, fala, retorno, escolha } from './ui.js';
+import { h, anunciar, limpar, fala, retorno, escolha, retrato } from './ui.js';
+import { som } from './audio.js';
 import * as E from './estado.js';
 import { LABS, figura } from './interativos.js';
 import { ev } from './metricas.js';
@@ -229,13 +230,17 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
     try { erro = r.erros?.length ? JSON.parse(r.erros[0]) : null; } catch { erro = null; }
     passo = etapas.length;
     atualizarPassos();
+    const novas = novasDesde(C, E.estado(), conquistasAntes);
+    const festa = retrato(def.quem || 'nautilus', 'festa-mascote');
+    const bolhas = h('div', { class: 'festa-bolhas', 'aria-hidden': 'true' }, ...Array.from({ length: 14 }, (_, k) => h('span', { class: `fb fb${k % 7}` })));
     limpar(area).append(h('div', { class: 'resultado' },
+      h('div', { class: 'festa' }, bolhas, festa),
       h('h2', { tabindex: '-1' }, t('resultadoTitulo')),
       h('p', { class: 'nivel' }, t('nivelTitulo', { n: t(`nivel${nv || 1}`) }), ' · ', t('xp', { n: xp(r) })),
       h('p', {}, t(`nivelExp${nv || 1}`)),
       prevs.length ? h('p', {}, t('previsoesAcertos', { a: prevs.filter(Boolean).length, b: prevs.length })) : null,
       erro && (erro.pt || erro.en) ? h('div', { class: 'cartao' }, h('h3', {}, t('erroQueEnsinou')), h('p', {}, tx(erro))) : null,
-      avisoNovas(novasDesde(C, E.estado(), conquistasAntes)),
+      avisoNovas(novas),
       h('p', { class: 'small' }, L('As perguntas desta missão voltam na revisão do dia a partir de amanhã.', 'This mission\'s questions come back in the daily review from tomorrow.')),
       h('div', { class: 'acoes' },
         aoProxima ? h('button', { class: 'btn primario', type: 'button', onclick: aoProxima }, t('proximaMissao'), ' →') : null,
@@ -243,6 +248,9 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
         h('button', { class: 'btn alt', type: 'button', onclick: () => mostrar(0) }, t('jogarDeNovo')))));
     area.querySelector('h2').focus();
     anunciar(t('resultadoTitulo'));
+    som.concluir();
+    if (novas?.length) setTimeout(() => som.conquista(), 700);
+    window.NMMascotes?.reagir(festa, 'feliz', 2600);
   }
 
   raiz.querySelector('h1').focus();
