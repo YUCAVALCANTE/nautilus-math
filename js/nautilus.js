@@ -42,7 +42,7 @@
     document.title = T.titulo;
     var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', T.descricao);
     bIdioma.textContent = T.rotuloIdioma;
-    bIdioma.setAttribute('aria-label', T.trocaIdioma);
+    bIdioma.setAttribute('aria-label', T.rotuloIdioma + ' · ' + T.trocaIdioma);
     bIdioma.setAttribute('lang', lang === 'en' ? 'pt-BR' : 'en');
     atualizarMovimentoRotulo();
     atualizarParametro(false);

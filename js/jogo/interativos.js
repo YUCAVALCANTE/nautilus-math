@@ -210,7 +210,7 @@ function vennClassificar(et, rot, aoMudar) {
 function grade({ xmin, xmax, ymin, ymax, u, pad = 18, rotulosCada = 1 }) {
   const W = (xmax - xmin) * u + pad * 2, H = (ymax - ymin) * u + pad * 2;
   const X = x => pad + (x - xmin) * u, Y = y => pad + (ymax - y) * u;
-  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'lab-svg grade', role: 'img' });
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'lab-svg grade', role: 'group' });
   const g = s('g', { class: 'g-linhas' });
   for (let x = Math.ceil(xmin); x <= xmax; x++) g.append(s('line', { x1: X(x), y1: Y(ymin), x2: X(x), y2: Y(ymax), class: x === 0 ? 'eixo' : '' }));
   for (let y = Math.ceil(ymin); y <= ymax; y++) g.append(s('line', { x1: X(xmin), y1: Y(y), x2: X(xmax), y2: Y(y), class: y === 0 ? 'eixo' : '' }));
@@ -389,6 +389,7 @@ function figuraVetores(fig) {
     svg.append(seta(X(v.de[0]), Y(v.de[1]), X(ate[0]), Y(ate[1]), v.destaque ? 'livre cor-0' : 'fixo', v.destaque ? 3.5 : 3),
       s('text', { x: tx0, y: ty0 + 4, 'text-anchor': Math.abs(nx) < 0.3 ? 'middle' : (lado * nx > 0 ? 'start' : 'end'), class: `v-nome fig ${v.destaque ? 'cor-0' : 'fixo-txt'}` }, v.nome));
   });
+  svg.setAttribute('role', 'img');
   svg.setAttribute('aria-label', vs.map(v => `${v.nome} = ${par(v.v)}${v.de[0] || v.de[1] ? L(`, começando em ${par(v.de)}`, `, starting at ${par(v.de)}`) : ''}`).join('. '));
   return { el: h('div', { class: 'lab-figura' }, svg) };
 }
@@ -496,6 +497,7 @@ export function matriz(et, { somenteLeitura = false, aoMudar = () => {} } = {}) 
     }));
     ctrl.forEach((c, k) => {
       alcas.append(c.g);
+      c.atualizarAria();
       arrastavel(svg, c.g, {
         aoMover: p => {
           const v = gr.deTela(p).map(n => Math.round(n * 2) / 2);

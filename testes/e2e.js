@@ -54,7 +54,7 @@ function ok(cond, msg) {
   await p.click('#b-idioma');
   ok(await p.evaluate(() => document.documentElement.lang) === 'en', 'o botão troca para inglês');
   ok((await p.textContent('#ementa-tit')) === 'The journey in four acts', 'títulos mudam de idioma');
-  ok((await p.getAttribute('#b-idioma', 'aria-label')) === 'Mudar para português', 'o botão de idioma tem rótulo acessível');
+  ok((await p.getAttribute('#b-idioma', 'aria-label')) === 'PT · Mudar para português', 'o botão de idioma tem rótulo acessível');
   await p.reload();
   ok(await p.evaluate(() => document.documentElement.lang) === 'en', 'a escolha de idioma é lembrada');
   await p.click('#b-idioma');

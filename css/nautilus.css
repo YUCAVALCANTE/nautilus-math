@@ -206,7 +206,7 @@ section:not(.heroi):not(.faixa-numeros) { padding: clamp(72px, 10vw, 128px) 22px
 .rodape-texto { margin: 0; }
 .rodape-texto a { color: var(--ouro-claro); }
 .rodape-nav { display: flex; gap: 16px; flex-wrap: wrap; }
-.rodape-nav a { color: var(--marfim); text-decoration-color: rgba(193, 156, 85, .6); text-underline-offset: 4px; }
+.rodape-nav a { display: inline-flex; align-items: center; min-height: 24px; color: var(--marfim); text-decoration-color: rgba(193, 156, 85, .6); text-underline-offset: 4px; }
 
 /* ---------- revelação ao rolar ---------- */
 .js .revela { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--mola), transform .9s var(--mola); transition-delay: var(--atraso, 0s); }
