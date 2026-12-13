@@ -104,7 +104,7 @@ ${JSON.stringify(ld, null, 2)}
   <nav class="trilha" aria-label="Trilha"><a href="../../">Nautilus.math</a> › ${bi({ pt: `Laboratório ${lab.numero}`, en: `Lab ${lab.numero}` })}: ${bi(lab.nome)}</nav>
   <h1 data-pt="${esc(s.titulo.pt)}" data-en="${esc(s.titulo.en)}">${esc(s.titulo.pt)}</h1>
   <p class="lead" data-pt="${esc(s.descricao.pt)}" data-en="${esc(s.descricao.en)}">${esc(s.descricao.pt)}</p>
-  <p class="cta"><a class="botao" href="../../jogar/#/licao/${id}">▶ ${bi({ pt: `Jogar a missão “${m.titulo.pt}”`, en: `Play the mission “${m.titulo.en}”` })}</a></p>
+  <p class="cta"><a class="botao" href="../../#/licao/${id}">▶ ${bi({ pt: `Jogar a missão “${m.titulo.pt}”`, en: `Play the mission “${m.titulo.en}”` })}</a></p>
   <p class="nota">${bi({ pt: 'Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado.', en: 'Free, nothing to install and no account. Everything you can drag also works from the keyboard.' })}</p>
 
   <section aria-labelledby="t-ideia">
@@ -125,10 +125,10 @@ ${etapas}
     </ol>
     <p>${bi({ pt: 'Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus.', en: 'Before manipulating, you record a guess, then compare it with the result. Answers like √20 or 4.47 both count, different solutions that meet the request are accepted and hints come in three steps.' })}</p>
   </section>
-  <p class="cta"><a class="botao" href="../../jogar/#/licao/${id}">▶ ${bi({ pt: 'Jogar agora', en: 'Play now' })}</a></p>
+  <p class="cta"><a class="botao" href="../../#/licao/${id}">▶ ${bi({ pt: 'Jogar agora', en: 'Play now' })}</a></p>
   <nav class="vizinhas" aria-label="Outras aulas">
     ${ant ? `<a href="../${ant.seo.slug}/">← ${bi(curto(ant.seo.titulo))}</a>` : '<span></span>'}
-    ${prox ? `<a href="../${prox.seo.slug}/">${bi(curto(prox.seo.titulo))} →</a>` : `<a href="../../#ementa">${bi({ pt: 'Ver a ementa completa →', en: 'See the full syllabus →' })}</a>`}
+    ${prox ? `<a href="../${prox.seo.slug}/">${bi(curto(prox.seo.titulo))} →</a>` : `<a href="../../ementa/#ementa">${bi({ pt: 'Ver a ementa completa →', en: 'See the full syllabus →' })}</a>`}
   </nav>
 </main>
 <footer class="rodape">
@@ -160,24 +160,34 @@ function blocoLd() {
   };
   return `<script type="application/ld+json">\n${JSON.stringify(ld, null, 1)}\n</script>`;
 }
-function blocoAulas() {
-  return labs.map(l => `        <li>${bi(l.nome, 'b')}<span class="aulas-lab">${l.missoes.map(id => { const c = curto(missoes[id].seo.titulo); return `<a href="aulas/${missoes[id].seo.slug}/" data-pt="${esc(c.pt)}" data-en="${esc(c.en)}">${esc(c.pt)}</a>`; }).join('')}</span></li>`).join('\n');
+function blocoAulas(pre = '../') {
+  return labs.map(l => `        <li>${bi(l.nome, 'b')}<span class="aulas-lab">${l.missoes.map(id => { const c = curto(missoes[id].seo.titulo); return `<a href="${pre}aulas/${missoes[id].seo.slug}/" data-pt="${esc(c.pt)}" data-en="${esc(c.en)}">${esc(c.pt)}</a>`; }).join('')}</span></li>`).join('\n');
+}
+
+// texto que aparece enquanto o jogo carrega (e para quem chega pela busca): o que é, o que se aprende e as aulas
+function blocoTexto() {
+  const itens = labs.map(l => `      <li><b>${esc(l.nome.pt)}</b>: ${l.missoes.map(id => `<a href="aulas/${missoes[id].seo.slug}/">${esc(curto(missoes[id].seo.titulo).pt)}</a>`).join(' · ')}</li>`).join('\n');
+  return `    <ul class="seo-aulas">\n${itens}\n    </ul>`;
 }
 
 function sitemap() {
   const urls = [
     `  <url>\n    <loc>${SITE}</loc>\n    <xhtml:link rel="alternate" hreflang="pt-BR" href="${SITE}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${SITE}?lang=en"/>\n    <lastmod>${HOJE}</lastmod>\n  </url>`,
-    `  <url>\n    <loc>${SITE}jogar/</loc>\n    <lastmod>${HOJE}</lastmod>\n  </url>`,
+    `  <url>\n    <loc>${SITE}ementa/</loc>\n    <lastmod>${HOJE}</lastmod>\n  </url>`,
     ...ordem.map(id => `  <url>\n    <loc>${SITE}aulas/${missoes[id].seo.slug}/</loc>\n    <lastmod>${HOJE}</lastmod>\n  </url>`),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
 for (const id of ordem) gravar(`aulas/${missoes[id].seo.slug}/index.html`, paginaAula(id));
+// o jogo abre direto no endereço (como Coral e Silk): ele leva o Course e um texto estático para os buscadores
 let inicio = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
 inicio = trocarEntre(inicio, 'ld', blocoLd());
-inicio = trocarEntre(inicio, 'aulas', blocoAulas());
+inicio = trocarEntre(inicio, 'texto', blocoTexto());
 gravar('index.html', inicio);
+let ementa = fs.readFileSync(path.join(RAIZ, 'ementa/index.html'), 'utf8');
+ementa = trocarEntre(ementa, 'aulas', blocoAulas('../'));
+gravar('ementa/index.html', ementa);
 gravar('sitemap.xml', sitemap());
 
 if (verificar) {

@@ -6,7 +6,7 @@ const { chromium, devices } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
-const BASE = (process.argv[2] || 'http://localhost:8765/') + 'jogar/';
+const BASE = process.argv[2] || 'http://localhost:8765/';
 const RAIZ = path.resolve(__dirname, '..');
 const ler = p => JSON.parse(fs.readFileSync(path.join(RAIZ, p), 'utf8'));
 const labs = ler('conteudo/laboratorios.json').laboratorios;
@@ -95,11 +95,16 @@ async function resolverEtapa(p, et) {
 
   console.log('Abertura');
   await p.goto(BASE);
-  await p.waitForSelector('.antes h1');
-  ok(await p.textContent('.antes h1') === 'Antes de começar', 'primeira visita abre "Antes de começar"');
+  await p.waitForSelector('.jornada');
+  ok(await p.locator('.jornada-btn').textContent().then(x => x.includes('Começar a jornada')), 'primeira visita abre direto o jogo com "Começar a jornada"');
+  ok(await p.locator('.mundo-item').count() === 10, 'os dez mundos aparecem no mapa');
+  ok(await p.locator('.mundo-item.futuro').count() === 7, 'os sete mundos futuros aparecem como "em breve"');
+  ok(await p.locator('.cena-mar .cm-camara').count() === 10, 'a cena tem as dez câmaras da concha');
   await p.keyboard.press('Tab');
   ok(await p.evaluate(() => document.activeElement.className) === 'pular', 'primeiro Tab vai para "Pular para o conteúdo"');
-  ok(await p.locator('.antes-mascote svg .m-olhos').count() === 1, 'o mascote Nautilus aparece em SVG, com olhos');
+  ok(await p.locator('.jr-mascote svg .m-olhos').count() === 1, 'o mascote Nautilus aparece em SVG, com olhos');
+  await p.goto(BASE + '#/antes'); await p.waitForSelector('.antes h1');
+  ok(await p.textContent('.antes h1') === 'Antes de começar', '"Antes de começar" continua no menu');
 
   console.log('Ordem das missões');
   await p.goto(BASE + '#/mapa'); await p.waitForSelector('.mapa-jogo');
@@ -130,11 +135,14 @@ async function resolverEtapa(p, et) {
     console.log(`Missão ${id}`);
     await p.goto(BASE + '#/missao/' + id);
     await p.waitForSelector('.licao h1');
-    ok(true, 'missão nova abre a lição antes');
+    ok(await p.locator('.player .pl-fechar').count() === 1 && await p.locator('#topo').isHidden(), 'missão nova abre a lição antes, em tela focada');
+    await p.click('.pl-rodape .btn'); // abertura → nova ideia
+    await p.click('.pl-rodape .btn'); // nova ideia → exemplo
     const passos = def.licao.exemplo.passos.length;
-    for (let i = 1; i < passos; i++) await p.click('text=Mostrar o próximo passo');
+    for (let i = 1; i < passos; i++) await p.click('.pl-rodape .btn:has-text("Mostrar o próximo passo")');
     ok(await p.locator('.passos-exemplo li').count() === passos, `exemplo resolvido mostra os ${passos} passos`);
-    await p.click('text=Começar a missão');
+    await p.click('.pl-rodape .btn'); // exemplo → confira
+    await p.click('.pl-rodape .btn:has-text("Começar a missão")');
     await p.waitForSelector('.bancada');
     const etapas = [...def.etapas, def.transferencia];
     for (let i = 0; i < etapas.length; i++) {
@@ -143,7 +151,7 @@ async function resolverEtapa(p, et) {
       await resolverEtapa(p, et);
       ok(!(await p.innerText('main')).includes('undefined'), `etapa ${i + 1}: nenhum "undefined" na tela`);
       ok(true, `etapa ${i + 1} (${et.tipo}${et.modo ? '/' + et.modo : ''}${et.condicao ? '/' + et.condicao : ''}) resolvida`);
-      await p.click('.bancada > .acoes button');
+      await p.click('.pl-rodape .btn');
       await p.waitForTimeout(50);
     }
     await p.waitForSelector('.resultado h2');

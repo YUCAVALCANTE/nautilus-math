@@ -107,6 +107,32 @@ export function retorno(tipo, titulo, ...texto) {
     h('p', { class: 'retorno-titulo' }, titulo), ...texto.filter(Boolean).map(x => typeof x === 'string' ? h('p', {}, x) : x));
 }
 
+// ---------- player: a lição e a missão rodam em tela focada, como no Coral e no Silk ----------
+// Topo com ✕ (volta ao mapa), "Nautilus.math / Mundo", contador; barra de progresso; corpo; botão fixo embaixo.
+export function player({ mundo, titulo }) {
+  document.body.classList.add('em-player');
+  const fill = h('span', { class: 'pl-fill' });
+  const barra = h('div', { class: 'pl-barra', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-label': L('Progresso', 'Progress') }, fill);
+  const contador = h('span', { class: 'pl-contador' });
+  const topo = h('header', { class: 'pl-topo' },
+    h('a', { class: 'pl-fechar', href: '#/mapa', 'aria-label': L('Fechar e voltar ao mapa', 'Close and go back to the map') }, '✕'),
+    h('p', { class: 'pl-titulo' }, h('span', { class: 'pl-marca' }, 'Nautilus.math'), h('span', { class: 'pl-sep', 'aria-hidden': 'true' }, ' / '), h('span', {}, mundo)),
+    contador);
+  const corpo = h('div', { class: 'pl-corpo' });
+  const rodape = h('div', { class: 'pl-rodape' });
+  const el = h('div', { class: 'player' }, topo, barra, corpo, rodape);
+  return {
+    el, corpo, rodape,
+    progresso(a, b, rotulo) {
+      const pc = Math.round(Math.max(0, Math.min(1, a / b)) * 100);
+      fill.style.width = pc + '%';
+      barra.setAttribute('aria-valuenow', String(pc));
+      contador.textContent = rotulo;
+    },
+  };
+}
+export const chip = (texto, classe = '') => h('p', { class: `chip ${classe}` }, texto);
+
 // Escolha acessível: um grupo de botões; cada um mostra o retorno da alternativa.
 export function escolha(opcoes, aoEscolher) {
   const grupo = h('div', { class: 'opcoes', role: 'group' });

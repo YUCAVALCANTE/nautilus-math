@@ -6,8 +6,9 @@ import { telaDiagnostico } from './diagnostico.js';
 import * as E from './estado.js';
 import { mostrarLicao, abrirMissao } from './motor.js';
 import { nivel, xp } from './logica.js';
-import { cartaoRevisao, telaRevisao } from './revisao.js';
-import { secaoConquistas } from './conquistas.js';
+import { cartaoRevisao, telaRevisao, itensDevidos } from './revisao.js';
+import { telaInicio, xpTotal, sequencia } from './inicio.js';
+import { secaoConquistas, calcularConquistas } from './conquistas.js';
 import { iniciarConta, botaoConta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
@@ -21,7 +22,8 @@ async function carregarConteudo() {
   const labs = await (await fetch(new URL('laboratorios.json', base))).json();
   const ids = labs.laboratorios.flatMap(l => l.missoes);
   const missoes = Object.fromEntries(await Promise.all(ids.map(async id => [id, await (await fetch(new URL(`missoes/${id}.json`, base))).json()])));
-  return { labs: labs.laboratorios, missoes, ordem: ids };
+  const mundos = (await (await fetch(new URL('mundos.json', base))).json()).mundos;
+  return { labs: labs.laboratorios, missoes, ordem: ids, mundos };
 }
 
 function aplicarAjustes() {
@@ -51,14 +53,23 @@ function trocarIdioma(l) {
 }
 
 // ---------- topo ----------
+// Placar como no Coral e no Silk: sequência de dias e XP (atualiza a cada troca de tela)
+function hud() {
+  const st = E.estado();
+  const seq = sequencia(st), x = xpTotal(st);
+  return h('div', { class: 'hud', role: 'group', 'aria-label': L('Seu placar', 'Your score') },
+    h('span', { class: 'hud-item', title: L('Dias seguidos', 'Days in a row') }, h('span', { 'aria-hidden': 'true' }, '🔥 '), h('span', { class: 'visualmente-oculto' }, L('Dias seguidos: ', 'Days in a row: ')), String(seq)),
+    h('span', { class: 'hud-item', title: 'XP' }, h('span', { 'aria-hidden': 'true' }, '✦ '), String(x), ' XP'));
+}
 function montarTopo() {
   const topo = document.getElementById('topo');
   limpar(topo).append(h('div', { class: 'envelope topo-linha' },
     h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
-    h('a', { class: 'marca', href: '../' }, retrato('nautilus', 'marca-icone'), h('span', {}, 'Nautilus', h('b', {}, '.math'))),
+    h('a', { class: 'marca', href: '#/mapa' }, retrato('nautilus', 'marca-icone'), h('span', {}, 'Nautilus', h('b', {}, '.math'))),
     h('nav', { class: 'menu', 'aria-label': L('Jogo', 'Game') },
       h('a', { href: '#/mapa' }, L('Mapa', 'Map')), h('a', { href: '#/revisao' }, L('Revisão', 'Review')), h('a', { href: '#/antes' }, t('rever'))),
     h('div', { class: 'controles' },
+      hud(),
       botaoConta(),
       h('button', { class: 'botao-icone', type: 'button', onclick: abrirAjustes }, '⚙ ', t('ajustes')),
       h('div', { class: 'idioma', role: 'group', 'aria-label': 'Idioma / Language' },
@@ -125,55 +136,38 @@ function statusMissao(id) {
 
 function telaMapa() {
   const st = E.estado();
-  const ult = st.ultima && C.missoes[st.ultima] && !st.missoes[st.ultima]?.concluida ? st.ultima : null;
-  const totalXp = Object.values(st.missoes).reduce((s, r) => s + xp(r), 0);
-  limpar(raiz).append(h('article', { class: 'mapa-jogo envelope' },
-    h('div', { class: 'mapa-cab' },
-      h('div', {}, h('p', { class: 'sobre' }, L('Mapa do mar abstrato', 'Map of the abstract sea')), h('h1', { tabindex: '-1' }, L('Para onde vamos navegar?', 'Where shall we sail?'))),
-      totalXp ? h('p', { class: 'xp-total' }, t('xp', { n: totalXp })) : null),
-    ult ? h('a', { class: 'continuar', href: `#/missao/${ult}` }, retrato(C.missoes[ult].quem),
-      h('span', {}, h('b', {}, t('continuarDeOnde')), h('span', {}, `${tx(C.missoes[ult].titulo)} · ${t('etapaDe', { a: (st.missoes[ult].passo || 0) + 1, b: C.missoes[ult].etapas.length + 1 })}`))) : null,
-    cursoCompleto(C)
-      ? h('a', { class: 'continuar cert-cta', href: '#/certificado' }, retrato('nautilus', 'cert-cta-mascote'),
-          h('span', {}, h('b', {}, L('Você concluiu os três laboratórios!', 'You completed all three labs!')), h('span', {}, L('Ver e emitir o certificado', 'View and issue the certificate'))))
-      : null,
-    cartaoRevisao(C),
-    C.ordem.some(id => !E.liberada(C, id)) && !st.diagnostico
-      ? h('a', { class: 'continuar diag-cta', href: '#/diagnostico' }, retrato('delta'),
-          h('span', {}, h('b', {}, L('Já sei um pouco', 'I already know some')), h('span', {}, L('Seis perguntas rápidas liberam os laboratórios que você já domina', 'Six quick questions unlock the labs you already master'))))
-      : null,
-    h('ol', { class: 'labs' }, C.labs.map(lab => h('li', { class: `lab lab-${lab.id}` },
-      h('div', { class: 'lab-cab' },
-        retrato(GLIFO[lab.id], 'lab-glifo'),
-        h('div', {}, h('h2', {}, h('span', { class: 'visualmente-oculto' }, t('laboratorio', { n: lab.numero }), ': '), tx(lab.nome)),
-          h('p', { class: 'lab-mundos', lang: 'en' }, lab.mundos.join(' · ')))),
-      h('p', {}, tx(lab.resumo)),
-      h('ul', { class: 'lab-missoes' }, lab.missoes.map(id => {
-        if (!E.liberada(C, id)) {
-          const ant = C.missoes[C.ordem[C.ordem.indexOf(id) - 1]];
-          return h('li', {}, h('div', { class: 'missao-link bloqueada', 'aria-disabled': 'true' },
-            h('span', { class: 'cadeado', 'aria-hidden': 'true' }, cadeado()),
-            h('span', { class: 'ml-texto' }, h('b', {}, tx(C.missoes[id].titulo)),
-              h('span', { class: 'ml-status' }, L(`Bloqueada · conclua “${tx(ant.titulo)}” para liberar`, `Locked · finish “${tx(ant.titulo)}” to unlock`)))));
-        }
-        const s = statusMissao(id);
-        return h('li', {}, h('a', { class: `missao-link ${s.classe}`, href: `#/missao/${id}` }, retrato(C.missoes[id].quem),
-          h('span', { class: 'ml-texto' }, h('b', {}, tx(C.missoes[id].titulo)), h('span', { class: 'ml-status' }, s.texto))));
-      }))))),
-    secaoConquistas(C, st),
-    h('p', { class: 'rodape-jogo' }, t('rodape'), ' ', h('a', { href: '../' }, L('Ementa completa', 'Full syllabus')), ' · ',
-      h('a', { href: '/code-fauna/privacidade/' + L('', '#en') }, L('Privacidade', 'Privacy')), ' · ',
-      h('a', { href: '/code-fauna/termos/' + L('', '#en') }, L('Termos de uso', 'Terms of use')))));
+  const travadas = C.ordem.some(id => !E.liberada(C, id));
+  const devidas = itensDevidos(C).length;
+  const conq = calcularConquistas(C, st);
+  const extras = [
+    cursoCompleto(C) ? h('a', { class: 'btn alt mini cert-cta', href: '#/certificado' }, '🎓 ', L('Certificado', 'Certificate')) : null,
+    travadas && !st.diagnostico ? h('a', { class: 'btn alt mini diag-cta', href: '#/diagnostico' }, L('Já sei um pouco: teste rápido', 'I know some: quick test')) : null,
+    h('a', { class: 'btn alt mini', href: '#/revisao' }, L('Revisão do dia', 'Daily review'), devidas ? ` · ${devidas}` : ''),
+    h('button', { class: 'btn alt mini', type: 'button', onclick: () => document.getElementById('conq-t')?.scrollIntoView({ behavior: 'smooth' }) }, L('Conquistas', 'Achievements'), ` · ${conq.filter(c => c.ganha).length}/${conq.length}`),
+  ];
+  telaInicio(C, raiz, {
+    statusMissao,
+    extrasMapa: extras,
+    depois: {
+      before: [cartaoRevisao(C)],
+      after: [secaoConquistas(C, st),
+        h('p', { class: 'rodape-jogo' }, t('rodape'), ' ', h('a', { href: 'ementa/' }, L('Ementa completa', 'Full syllabus')), ' · ',
+          h('a', { href: '/code-fauna/privacidade/' + L('', '#en') }, L('Privacidade', 'Privacy')), ' · ',
+          h('a', { href: '/code-fauna/termos/' + L('', '#en') }, L('Termos de uso', 'Terms of use')))],
+    },
+  });
 }
 
 // ---------- rotas ----------
 function rota() {
   encerrarTela?.(); encerrarTela = null;
+  document.body.classList.remove('em-player');
+  const hudVelho = document.querySelector('#topo .hud');
+  if (hudVelho && C) hudVelho.replaceWith(hud());
   const [, tela, id] = (location.hash || '').match(/^#\/([\w-]+)(?:\/([\w-]+))?/) || [];
   const st = E.estado();
-  const temProgresso = Object.keys(st.missoes).length > 0;
   document.title = t('titulo');
-  if (tela === 'antes' || (!tela && !st.antesVisto && !temProgresso)) telaAntes();
+  if (tela === 'antes') telaAntes();
   else if ((tela === 'licao' || tela === 'missao') && C.missoes[id] && !E.liberada(C, id)) {
     location.replace('#/mapa');
     anunciar(L('Essa missão ainda está bloqueada. Conclua a anterior para liberar.', 'That mission is still locked. Finish the previous one to unlock it.'));
