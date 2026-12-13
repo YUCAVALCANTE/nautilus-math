@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Matemática para programação grátis · Nautilus.math</title>
+<meta name="description" content="Matemática para programação grátis e jogando: conjuntos, vetores e matrizes com laboratórios interativos. Nautilus.math, jogo open source e bilíngue da Code Fauna.">
+<meta name="theme-color" content="#14233A">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://yucavalcante.com/nautilus-math/ementa/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/nautilus-math/ementa/">
+<link rel="alternate" hreflang="en" href="https://yucavalcante.com/nautilus-math/ementa/?lang=en">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Nautilus.math · Discover the patterns of nature.">
+<meta property="og:description" content="Matemática computacional em dez mundos, de conjuntos a métodos numéricos. Gratuito, open source e bilíngue.">
+<meta property="og:url" content="https://yucavalcante.com/nautilus-math/ementa/">
+<meta property="og:image" content="https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Concha de náutilo desenhada como espiral logarítmica dourada sobre grade cartesiana azul profunda, com o nome Nautilus.math.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fontes/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fontes/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/nautilus.css">
+<link rel="stylesheet" href="../css/mascotes.css">
+
+</head>
+<body>
+<a class="pular" href="#principal" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+
+<header class="topo" id="topo">
+  <div class="topo-int">
+    <a class="voltar-cf" href="/code-fauna/"><span aria-hidden="true">&lt;</span> Code Fauna<span class="so-leitor" data-pt=" (voltar ao ecossistema)" data-en=" (back to the ecosystem)"> (voltar ao ecossistema)</span></a>
+    <a class="marca" href="#inicio">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="../img/icone.svg#i"/></svg>
+      <span>Nautilus<em>.math</em></span>
+    </a>
+    <nav class="menu" aria-label="Seções" data-pt-aria-label="Seções" data-en-aria-label="Sections">
+      <a href="#ementa" data-pt="Ementa" data-en="Syllabus">Ementa</a>
+      <a href="#ciclo" data-pt="Como funciona" data-en="How it works">Como funciona</a>
+      <a href="#personagens" data-pt="Personagens" data-en="Characters">Personagens</a>
+      <a href="#projeto" data-pt="Projeto final" data-en="Final project">Projeto final</a>
+    </nav>
+    <div class="ajustes">
+      <button class="b-chip" type="button" id="b-idioma" aria-label="Switch to English">EN</button>
+      <button class="b-chip" type="button" id="b-movimento" aria-pressed="false">
+        <span class="ico-pausa" aria-hidden="true"></span><span class="so-leitor" id="movimento-rotulo">Pausar animações</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="principal" tabindex="-1">
+
+  <section class="heroi" id="inicio" aria-labelledby="titulo">
+    <canvas class="concha" id="concha" aria-hidden="true"></canvas>
+    <div class="heroi-mascote" aria-hidden="true"><span class="heroi-mascote-int" data-mascote="nautilus"></span></div>
+    <div class="heroi-int">
+      <p class="sobretitulo"><span>Code Fauna</span><span>Nº 10</span><span data-pt="Matemática computacional" data-en="Computational mathematics">Matemática computacional</span></p>
+      <h1 id="titulo">Nautilus<em>.math</em></h1>
+      <p class="slogan" lang="en">Discover the patterns of nature.</p>
+      <p class="lead" data-pt="Um mundo abstrato que muda de forma à medida que você descobre relações matemáticas. Dez mundos, de conjuntos a métodos numéricos, para construir intuição e transformá-la em definição, cálculo e justificativa." data-en="An abstract world that changes shape as you discover mathematical relations. Ten worlds, from sets to numerical methods, to build intuition and turn it into definition, calculation and justification.">Um mundo abstrato que muda de forma à medida que você descobre relações matemáticas. Dez mundos, de conjuntos a métodos numéricos, para construir intuição e transformá-la em definição, cálculo e justificativa.</p>
+
+      <div class="parametro" role="group" aria-labelledby="param-tit">
+        <p class="param-tit" id="param-tit" data-pt="Mude a concha" data-en="Reshape the shell">Mude a concha</p>
+        <p class="formula" aria-hidden="true"><i>r</i> = <i>a</i>·e<sup><i>b</i>θ</sup></p>
+        <label class="param-linha" for="param-b">
+          <span><i>b</i> = <output id="param-b-saida" for="param-b">0.170</output></span>
+          <input type="range" id="param-b" min="0.08" max="0.30" step="0.005" value="0.17">
+        </label>
+        <p class="param-nota" id="param-nota" aria-live="polite" data-pt="Cada volta fica 2,91 vezes maior que a anterior." data-en="Each turn is 2.91 times larger than the one before.">Cada volta fica 2,91 vezes maior que a anterior.</p>
+      </div>
+
+      <div class="heroi-acoes">
+        <a class="cta" href="../"><span data-pt="Jogar agora" data-en="Play now">Jogar agora</span> <span class="cta-seta" aria-hidden="true">→</span></a>
+        <a class="cta-alt" href="#ementa"><span data-pt="Ver a ementa" data-en="See the syllabus">Ver a ementa</span> <span aria-hidden="true">↓</span></a>
+        <span class="selo"><span class="ponto" aria-hidden="true"></span><span data-pt="Versão jogável: conjuntos, vetores e matrizes · grátis e open source" data-en="Playable version: sets, vectors and matrices · free and open source">Versão jogável: conjuntos, vetores e matrizes · grátis e open source</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa-numeros" aria-label="O jogo em números" data-pt-aria-label="O jogo em números" data-en-aria-label="The game in numbers">
+    <ul>
+      <li class="revela"><strong>10</strong><span data-pt="mundos" data-en="worlds">mundos</span></li>
+      <li class="revela"><strong>4</strong><span data-pt="atos" data-en="acts">atos</span></li>
+      <li class="revela"><strong>5</strong><span data-pt="etapas por missão" data-en="steps per mission">etapas por missão</span></li>
+      <li class="revela"><strong>2</strong><span data-pt="idiomas" data-en="languages">idiomas</span></li>
+      <li class="revela"><strong>0</strong><span data-pt="custo" data-en="cost">custo</span></li>
+    </ul>
+  </section>
+
+  <section class="ementa papel" id="ementa" aria-labelledby="ementa-tit">
+    <div class="cabeca revela">
+      <p class="rotulo" data-pt="Ementa" data-en="Syllabus">Ementa</p>
+      <h2 id="ementa-tit" data-pt="A jornada em quatro atos" data-en="The journey in four acts">A jornada em quatro atos</h2>
+      <p data-pt="Cada mundo começa com um diagnóstico opcional, segue com um exemplo guiado e termina com uma tarefa autônoma e uma variante de transferência. O selo vem da competência demonstrada, não da velocidade." data-en="Each world starts with an optional diagnostic, continues with a guided example and ends with an independent task and a transfer variant. The badge comes from demonstrated competence, not speed.">Cada mundo começa com um diagnóstico opcional, segue com um exemplo guiado e termina com uma tarefa autônoma e uma variante de transferência. O selo vem da competência demonstrada, não da velocidade.</p>
+    </div>
+
+    <ol class="atos">
+      <li class="ato" id="ato-1">
+        <header class="ato-cab revela">
+          <span class="ato-no" data-pt="Ato I" data-en="Act I">Ato I</span>
+          <h3 data-pt="Relações" data-en="Relations">Relações</h3>
+          <p data-pt="Descobrir conjuntos, lógica e combinações." data-en="Discover sets, logic and combinations.">Descobrir conjuntos, lógica e combinações.</p>
+        </header>
+        <ol class="mundos">
+          <li class="mundo revela" id="mundo-01" data-mvp>
+            <div class="mundo-topo"><span class="mundo-no">01</span><span class="mvp" data-pt="MVP" data-en="MVP">MVP</span></div>
+            <canvas class="glifo" data-glifo="sets" aria-hidden="true"></canvas>
+            <h4 lang="en">Sets</h4>
+            <p class="comp" data-pt="Conjuntos, relações e operações" data-en="Sets, relations and operations">Conjuntos, relações e operações</p>
+            <dl>
+              <div><dt data-pt="Missão" data-en="Mission">Missão</dt><dd data-pt="Construir interseções e uniões de grupos de objetos." data-en="Build intersections and unions of groups of objects.">Construir interseções e uniões de grupos de objetos.</dd></div>
+              <div><dt data-pt="Domínio" data-en="Mastery">Domínio</dt><dd data-pt="Calcular a cardinalidade sem contar elementos repetidos." data-en="Compute cardinality without counting repeated elements.">Calcular a cardinalidade sem contar elementos repetidos.</dd></div>
+            </dl>
+          </li>
+          <li class="mundo revela" id="mundo-02">
+            <div class="mundo-topo"><span class="mundo-no">02</span></div>
+            <canvas class="glifo" data-glifo="logic" aria-hidden="true"></canvas>
+            <h4 lang="en">Logic</h4>
+            <p class="comp" data-pt="Proposições, lógica e combinatória" data-en="Propositions, logic and combinatorics">Proposições, lógica e combinatória</p>
+            <dl>
+              <div><dt data-pt="Missão" data-en="Mission">Missão</dt><dd data-pt="Construir tabelas-verdade e contar arranjos com restrições." data-en="Build truth tables and count arrangements under constraints.">Construir tabelas-verdade e contar arranjos com restrições.</dd></div>
+              <div><dt data-pt="Domínio" data-en="Mastery">Domínio</dt><dd data-pt="Justificar a validade de proposições e distinguir ordem de escolha." data-en="Justify the validity of propositions and tell ordering from choosing.">Justificar a validade de proposições e distinguir ordem de escolha.</dd></div>
+            </dl>
+          </li>
+        </ol>
+      </li>
+
+      <li class="ato" id="ato-2">
+        <header class="ato-cab revela">
+          <span class="ato-no" data-pt="Ato II" data-en="Act II">Ato II</span>
+          <h3 data-pt="Transformações" data-en="Transformations">Transformações</h3>
+          <p data-pt="Manipular vetores, matrizes e espaços." data-en="Manipulate vectors, matrices and spaces.">Manipular vetores, matrizes e espaços.</p>
+        </header>
+        <ol class="mundos">
+          <li class="mundo revela" id="mundo-03" data-mvp>
+            <div class="mundo-topo"><span class="mundo-no">03</span><span class="mvp">MVP</span></div>
+            <canvas class="glifo" data-glifo="vectors" aria-hidden="true"></canvas>
+            <h4 lang="en">Vectors</h4>
+            <p class="comp" data-pt="Vetores, norma e produtos" data-en="Vectors, norm and products">Vetores, norma e produtos</p>
+            <dl>
+              <div><dt data-pt="Missão" data-en="Mission">Missão</dt><dd data-pt="Modificar direção e magnitude de dois vetores." data-en="Change the direction and magnitude of two vectors.">Modificar direção e magnitude de dois vetores.</dd></div>
+              <div><dt data-pt="Domínio" data-en="Mastery">Domínio</dt><dd data-pt="Calcular norma e produto escalar e interpretar o resultado." data-en="Compute norm and dot product and interpret the result.">Calcular norma e produto escalar e interpretar o resultado.</dd></div>
+            </dl>
+          </li>
+          <li class="mundo revela" id="mundo-04" data-mvp>
+            <div class="mundo-topo"><span class="mundo-no">04</span><span class="mvp">MVP</span></div>
+            <canvas class="glifo" data-glifo="matrices" aria-hidden="true"></canvas>
+            <h4 lang="en">Matrices</h4>
+            <p class="comp" data-pt="Matrizes e transformações" data-en="Matrices and transformations">Matrizes e transformações</p>
+            <dl>
+              <div><dt data-pt="Missão" data-en="Mission">Missão</dt><dd data-pt="Aplicar transformações a uma forma em duas dimensões." data-en="Apply transformations to a two-dimensional shape.">Aplicar transformações a uma forma em duas dimensões.</dd></div>
+              <div><dt data-pt="Domínio" data-en="Mastery">Domínio</dt><dd data-pt="Prever efeitos e explicar por que a ordem da composição pode importar." data-en="Predict effects and explain why the order of composition can matter.">Prever efeitos e explicar por que a ordem da composição pode importar.</dd></div>
+            </dl>
+          </li>
+          <li class="mundo revela" id="mundo-05">
+            <div class="mundo-topo"><span class="mundo-no">05</span></div>
+            <canvas class="glifo" data-glifo="spaces" aria-hidden="true"></canvas>
+            <h4 lang="en">Spaces</h4>
+            <p class="comp" data-pt="Bases, dimensão e métricas" data-en="Bases, dimension and metrics">Bases, dimensão e métricas</p>
+            <dl>
+              <div><dt data-pt="Missão" data-en="Mission">Missão</dt><dd data-pt="Comparar pontos e direções em espaços de duas ou mais dimensões." data-en="Compare points and directions in spaces of two or more dimensions.">Comparar pontos e direções em espaços de duas ou mais dimensões.</dd></div>
+              <div><dt data-pt="Domínio" data-en="Mastery">Domínio</dt><dd data-pt="Distinguir distância, similaridade, dimensão e representação." data-en="Tell apart distance, similarity, dimension and representation.">Distinguir distância, similaridade, dimensão e representação.</dd></div>
+            </dl>
+          </li>
+        </ol>
+      </li>
+
+      <li class="ato" id="ato-3">
+        <header class="ato-cab revela">
+          <span class="ato-no" data-pt="Ato III" data-en="Act III">Ato III</span>
+          <h3 data-pt="Estruturas" data-en="Structures">Estruturas</h3>
+          <p data-pt="Explorar geometria, grafos e variação." data-en="Explore geometry, graphs and change.">Explorar geometria, grafos e variação.</p>
+        </header>
+        <ol class="mundos">
+          <li class="mundo revela" id="mundo-06">
+            <div class="mundo-topo"><span class="mundo-no">06</span></div>
+            <canvas class="glifo" data-glifo="geometry" aria-hidden="true"></canvas>
+            <h4 lang="en">Geometry</h4>
+            <p class="comp" data-pt="Geometria computacional" data-en="Computational geometry">Geometria computacional</p>
+            <dl>
+              <div><dt data-pt="Missão" data-en="Mission">Missão</dt><dd data-pt="Determinar interseções, posições e distâncias de objetos." data-en="Find intersections, positions and distances between objects.">Determinar interseções, posições e distâncias de objetos.</dd></div>
+              <div><dt data-pt="Domínio" data-en="Mastery">Domínio</dt><dd data-pt="Validar o resultado em casos típicos e casos de fronteira." data-en="Validate the result on typical and boundary cases.">Validar o resultado em casos típicos e casos de fronteira.</dd></div>
+            </dl>
+          </li>
+          <li class="mundo revela" id="mundo-07">
+            <div class="mundo-topo"><span class="mundo-no">07</span></div>
+            <canvas class="glifo" data-glifo="graphs" aria-hidden="true"></canvas>
+            <h4 lang="en">Graphs</h4>
+            <p class="comp" data-pt="Teoria dos grafos" data-en="Graph theory">Teoria dos grafos</p>
+            <dl>
+              <div><dt data-pt="Missão" data-en="Mission">Missão</dt><dd data-pt="Construir rotas entre vértices com pesos." data-en="Build routes between weighted vertices.">Construir rotas entre vértices com pesos.</dd></div>
+              <div><dt data-pt="Domínio" data-en="Mastery">Domínio</dt><dd data-pt="Justificar um caminho de menor custo segundo pesos definidos." data-en="Justify a lowest-cost path under given weights.">Justificar um caminho de menor custo segundo pesos definidos.</dd></div>
+            </dl>
+          </li>
+          <li class="mundo revela" id="mundo-08">
+            <div class="mundo-topo"><span class="mundo-no">08</span></div>
+            <canvas class="glifo" data-glifo="change" aria-hidden="true"></canvas>
+            <h4 lang="en">Change</h4>
+            <p class="comp" data-pt="Derivadas e gradientes" data-en="Derivatives and gradients">Derivadas e gradientes</p>
+            <dl>
+              <div><dt data-pt="Missão" data-en="Mission">Missão</dt><dd data-pt="Observar a variação de uma função e sua inclinação local." data-en="Watch how a function varies and its local slope.">Observar a variação de uma função e sua inclinação local.</dd></div>
+              <div><dt data-pt="Domínio" data-en="Mastery">Domínio</dt><dd data-pt="Relacionar derivada ou gradiente à mudança, distinguindo valor e taxa." data-en="Relate derivative or gradient to change, telling value from rate.">Relacionar derivada ou gradiente à mudança, distinguindo valor e taxa.</dd></div>
+            </dl>
+          </li>
+        </ol>
+      </li>
+
+      <li class="ato" id="ato-4">
+        <header class="ato-cab revela">
+          <span class="ato-no" data-pt="Ato IV" data-en="Act IV">Ato IV</span>
+          <h3 data-pt="Otimização" data-en="Optimization">Otimização</h3>
+          <p data-pt="Aproximar soluções, avaliar erros e justificar métodos." data-en="Approximate solutions, assess errors and justify methods.">Aproximar soluções, avaliar erros e justificar métodos.</p>
+        </header>
+        <ol class="mundos">
+          <li class="mundo revela" id="mundo-09">
+            <div class="mundo-topo"><span class="mundo-no">09</span></div>
+            <canvas class="glifo" data-glifo="optimize" aria-hidden="true"></canvas>
+            <h4 lang="en">Optimize</h4>
+            <p class="comp" data-pt="Funções objetivo e restrições" data-en="Objective functions and constraints">Funções objetivo e restrições</p>
+            <dl>
+              <div><dt data-pt="Missão" data-en="Mission">Missão</dt><dd data-pt="Explorar candidatos em um problema com região viável." data-en="Explore candidates in a problem with a feasible region.">Explorar candidatos em um problema com região viável.</dd></div>
+              <div><dt data-pt="Domínio" data-en="Mastery">Domínio</dt><dd data-pt="Escolher uma solução admissível e justificar o valor da função objetivo." data-en="Choose an admissible solution and justify the objective value.">Escolher uma solução admissível e justificar o valor da função objetivo.</dd></div>
+            </dl>
+          </li>
+          <li class="mundo revela" id="mundo-10">
+            <div class="mundo-topo"><span class="mundo-no">10</span></div>
+            <canvas class="glifo" data-glifo="approximate" aria-hidden="true"></canvas>
+            <h4 lang="en">Approximate</h4>
+            <p class="comp" data-pt="Métodos numéricos e erros" data-en="Numerical methods and errors">Métodos numéricos e erros</p>
+            <dl>
+              <div><dt data-pt="Missão" data-en="Mission">Missão</dt><dd data-pt="Comparar aproximações sob diferentes tolerâncias." data-en="Compare approximations under different tolerances.">Comparar aproximações sob diferentes tolerâncias.</dd></div>
+              <div><dt data-pt="Domínio" data-en="Mastery">Domínio</dt><dd data-pt="Explicar erro, critério de parada e limites da solução aproximada." data-en="Explain error, stopping criterion and the limits of an approximate solution.">Explicar erro, critério de parada e limites da solução aproximada.</dd></div>
+            </dl>
+          </li>
+        </ol>
+      </li>
+    </ol>
+    <p class="nota-mvp revela"><span class="mvp">MVP</span> <span data-pt="Primeira versão jogável: conjuntos, vetores e transformações em 2D. Espaços de alta dimensão e métodos numéricos avançados chegam depois de validar a compreensão." data-en="First playable version: sets, vectors and 2D transformations. High-dimensional spaces and advanced numerical methods come after understanding is validated.">Primeira versão jogável: conjuntos, vetores e transformações em 2D. Espaços de alta dimensão e métodos numéricos avançados chegam depois de validar a compreensão.</span></p>
+    <div class="aulas revela">
+      <h3 data-pt="Aulas jogáveis do MVP" data-en="Playable lessons in the MVP">Aulas jogáveis do MVP</h3>
+      <ul class="aulas-lista">
+<!-- seo:aulas -->
+        <li><b data-pt="Conjuntos" data-en="Sets">Conjuntos</b><span class="aulas-lab"><a href="../aulas/uniao-e-intersecao-de-conjuntos/" data-pt="União e interseção de conjuntos" data-en="Union and intersection of sets">União e interseção de conjuntos</a><a href="../aulas/diferenca-complemento-e-leis-de-de-morgan/" data-pt="Diferença, complemento e Leis de De Morgan com diagramas de Venn" data-en="Difference, complement and De Morgan&#39;s laws with Venn diagrams">Diferença, complemento e Leis de De Morgan com diagramas de Venn</a></span></li>
+        <li><b data-pt="Vetores" data-en="Vectors">Vetores</b><span class="aulas-lab"><a href="../aulas/soma-de-vetores-e-norma/" data-pt="Soma de vetores e norma" data-en="Vector addition and norm">Soma de vetores e norma</a><a href="../aulas/distancia-euclidiana-e-similaridade-de-cosseno/" data-pt="Distância euclidiana e similaridade de cosseno" data-en="Euclidean distance and cosine similarity">Distância euclidiana e similaridade de cosseno</a></span></li>
+        <li><b data-pt="Matrizes" data-en="Matrices">Matrizes</b><span class="aulas-lab"><a href="../aulas/matrizes-como-transformacoes-lineares/" data-pt="Matrizes 2×2 como transformações lineares do plano" data-en="2×2 matrices as linear transformations of the plane">Matrizes 2×2 como transformações lineares do plano</a><a href="../aulas/composicao-de-transformacoes-e-produto-de-matrizes/" data-pt="Composição de transformações" data-en="Composing transformations">Composição de transformações</a></span></li>
+<!-- /seo:aulas -->
+      </ul>
+      <a class="cta" href="../"><span data-pt="Jogar de graça" data-en="Play for free">Jogar de graça</span> <span class="cta-seta" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="ciclo" id="ciclo" aria-labelledby="ciclo-tit">
+    <div class="cabeca revela">
+      <p class="rotulo" data-pt="Como funciona" data-en="How it works">Como funciona</p>
+      <h2 id="ciclo-tit" data-pt="Cada missão gira em cinco etapas" data-en="Every mission turns in five steps">Cada missão gira em cinco etapas</h2>
+      <p data-pt="Você prevê antes de ver o resultado. A visualização apoia o raciocínio, mas não é demonstração: no fim, é preciso justificar e testar um caso novo." data-en="You predict before seeing the result. Visualization supports reasoning but is not proof: in the end you justify and test a new case.">Você prevê antes de ver o resultado. A visualização apoia o raciocínio, mas não é demonstração: no fim, é preciso justificar e testar um caso novo.</p>
+    </div>
+    <div class="ciclo-corpo">
+      <canvas class="orbita" id="orbita" aria-hidden="true"></canvas>
+      <ol class="etapas">
+        <li class="revela" data-etapa="0"><span class="etapa-no">1</span><div><h3 data-pt="Observar" data-en="Observe">Observar</h3><p data-pt="Um problema ou padrão aparece no laboratório." data-en="A problem or pattern appears in the lab.">Um problema ou padrão aparece no laboratório.</p></div></li>
+        <li class="revela" data-etapa="1"><span class="etapa-no">2</span><div><h3 data-pt="Prever" data-en="Predict">Prever</h3><p data-pt="Você registra uma hipótese antes de revelar o resultado." data-en="You record a hypothesis before the result is revealed.">Você registra uma hipótese antes de revelar o resultado.</p></div></li>
+        <li class="revela" data-etapa="2"><span class="etapa-no">3</span><div><h3 data-pt="Manipular" data-en="Manipulate">Manipular</h3><p data-pt="Arraste ou digite parâmetros e calcule." data-en="Drag or type parameters and calculate.">Arraste ou digite parâmetros e calcule.</p></div></li>
+        <li class="revela" data-etapa="3"><span class="etapa-no">4</span><div><h3 data-pt="Comparar" data-en="Compare">Comparar</h3><p data-pt="Confronte a representação com a definição formal." data-en="Check the representation against the formal definition.">Confronte a representação com a definição formal.</p></div></li>
+        <li class="revela" data-etapa="4"><span class="etapa-no">5</span><div><h3 data-pt="Justificar" data-en="Justify">Justificar</h3><p data-pt="Explique o porquê e teste um caso que você ainda não viu." data-en="Explain why and test a case you have not seen yet.">Explique o porquê e teste um caso que você ainda não viu.</p></div></li>
+      </ol>
+    </div>
+    <ul class="principios">
+      <li class="revela"><h3 data-pt="Pistas graduais" data-en="Graduated hints">Pistas graduais</h3><p data-pt="Primeiro uma pergunta, depois onde investigar e, se preciso, um exemplo comentado." data-en="First a question, then where to look and, if needed, a worked example.">Primeiro uma pergunta, depois onde investigar e, se preciso, um exemplo comentado.</p></li>
+      <li class="revela"><h3 data-pt="Erro que ensina" data-en="Errors that teach">Erro que ensina</h3><p data-pt="O feedback mostra em que etapa o raciocínio se desviou, não só uma nota." data-en="Feedback shows where the reasoning went off track, not just a score.">O feedback mostra em que etapa o raciocínio se desviou, não só uma nota.</p></li>
+      <li class="revela"><h3 data-pt="Mais de um caminho" data-en="More than one path">Mais de um caminho</h3><p data-pt="Soluções alternativas válidas são aceitas, e refazer não apaga o progresso." data-en="Valid alternative solutions are accepted, and retrying never erases progress.">Soluções alternativas válidas são aceitas, e refazer não apaga o progresso.</p></li>
+    </ul>
+  </section>
+
+  <section class="personagens papel" id="personagens" aria-labelledby="pers-tit">
+    <div class="cabeca revela">
+      <p class="rotulo" data-pt="Personagens" data-en="Characters">Personagens</p>
+      <h2 id="pers-tit" data-pt="Quem acompanha você" data-en="Who travels with you">Quem acompanha você</h2>
+    </div>
+    <ul class="cartas">
+      <li class="carta revela">
+        <span class="emblema-mascote" data-compacto data-mascote="nautilus" aria-hidden="true"></span>
+        <h3>Nautilus</h3>
+        <p class="papel-pers" data-pt="O explorador" data-en="The explorer">O explorador</p>
+        <p data-pt="Convida você a prever relações e comparar resultados. Cresce câmara por câmara, como a concha." data-en="Invites you to predict relations and compare results. Grows chamber by chamber, like the shell.">Convida você a prever relações e comparar resultados. Cresce câmara por câmara, como a concha.</p>
+      </li>
+      <li class="carta revela">
+        <span class="emblema-mascote" data-compacto data-mascote="axiom" aria-hidden="true"></span>
+        <h3>Axiom</h3>
+        <p class="papel-pers" data-pt="O guardião das definições" data-en="The keeper of definitions">O guardião das definições</p>
+        <p data-pt="Exige que a intuição vire definição. Para ele, um desenho bonito ainda não é prova." data-en="Demands that intuition become definition. To Axiom, a nice drawing is not yet a proof.">Exige que a intuição vire definição. Para ele, um desenho bonito ainda não é prova.</p>
+      </li>
+      <li class="carta revela">
+        <span class="emblema-mascote" data-compacto data-mascote="delta" aria-hidden="true"></span>
+        <h3>Delta</h3>
+        <p class="papel-pers" data-pt="O observador" data-en="The observer">O observador</p>
+        <p data-pt="Traz casos-limite, contraexemplos e verificações numéricas. E se o vetor for nulo?" data-en="Brings edge cases, counterexamples and numerical checks. What if the vector is zero?">Traz casos-limite, contraexemplos e verificações numéricas. E se o vetor for nulo?</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="missoes" id="missoes" aria-labelledby="missoes-tit">
+    <div class="cabeca revela">
+      <p class="rotulo" data-pt="Missões de referência" data-en="Reference missions">Missões de referência</p>
+      <h2 id="missoes-tit" data-pt="Um gostinho do laboratório" data-en="A taste of the lab">Um gostinho do laboratório</h2>
+    </div>
+    <div class="missoes-grade">
+      <article class="missao revela">
+        <canvas class="ilustra" data-glifo="similaridade" aria-hidden="true"></canvas>
+        <h3 data-pt="O mapa de similaridades" data-en="The similarity map">O mapa de similaridades</h3>
+        <p data-pt="Três vetores no plano. O observatório precisa achar vizinhos, mas a ordem muda conforme a medida. Você compara distância euclidiana e similaridade de cosseno, varia magnitudes e direções e explica qual medida responde à pergunta." data-en="Three vectors on the plane. The observatory needs to find neighbours, but the order changes with the measure. You compare Euclidean distance and cosine similarity, vary magnitudes and directions, and explain which measure answers the question.">Três vetores no plano. O observatório precisa achar vizinhos, mas a ordem muda conforme a medida. Você compara distância euclidiana e similaridade de cosseno, varia magnitudes e direções e explica qual medida responde à pergunta.</p>
+        <p class="transfer"><strong data-pt="Transferência" data-en="Transfer">Transferência</strong> <span data-pt="Um vetor nulo entra em cena. A similaridade de cosseno usual fica indefinida: como o laboratório deve avisar?" data-en="A zero vector enters. The usual cosine similarity is undefined: how should the lab flag it?">Um vetor nulo entra em cena. A similaridade de cosseno usual fica indefinida: como o laboratório deve avisar?</span></p>
+      </article>
+      <article class="missao revela">
+        <canvas class="ilustra" data-glifo="rota" aria-hidden="true"></canvas>
+        <h3 data-pt="A rota de menor custo" data-en="The lowest-cost route">A rota de menor custo</h3>
+        <p data-pt="Dois caminhos ligam os mesmos pontos de um grafo. O que tem menos arestas custa mais. Você soma os pesos, compara alternativas e mostra que menos etapas não significa menor custo." data-en="Two paths connect the same points of a graph. The one with fewer edges costs more. You add up the weights, compare alternatives and show that fewer steps does not mean lower cost.">Dois caminhos ligam os mesmos pontos de um grafo. O que tem menos arestas custa mais. Você soma os pesos, compara alternativas e mostra que menos etapas não significa menor custo.</p>
+        <p class="transfer"><strong data-pt="Avaliação" data-en="Assessment">Avaliação</strong> <span data-pt="A primeira tentativa registra sua previsão antes do resultado aparecer." data-en="The first attempt records your prediction before the result appears.">A primeira tentativa registra sua previsão antes do resultado aparecer.</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="projeto papel" id="projeto" aria-labelledby="projeto-tit">
+    <div class="projeto-grade">
+      <div class="revela">
+        <p class="rotulo" data-pt="Projeto final" data-en="Final project">Projeto final</p>
+        <h2 id="projeto-tit" data-pt="Do padrão à prova" data-en="From pattern to proof">Do padrão à prova</h2>
+        <p data-pt="Escolha um problema computacional de geometria, grafos ou otimização e apresente representação formal, cálculo, visualização, hipótese, validação por casos-limite e discussão de erros. Depois, conecte o resultado a um uso no Sepia.lab, no Tern.net ou no Mole.sql." data-en="Choose a computational problem in geometry, graphs or optimization and present a formal representation, calculation, visualization, hypothesis, edge-case validation and a discussion of errors. Then connect the result to a use in Sepia.lab, Tern.net or Mole.sql.">Escolha um problema computacional de geometria, grafos ou otimização e apresente representação formal, cálculo, visualização, hipótese, validação por casos-limite e discussão de erros. Depois, conecte o resultado a um uso no Sepia.lab, no Tern.net ou no Mole.sql.</p>
+      </div>
+      <div class="revela">
+        <p class="rotulo" data-pt="Para quem é" data-en="Who it is for">Para quem é</p>
+        <p data-pt="Quem tem aritmética escolar básica, estuda programação ou quer entender a matemática por trás de dados e algoritmos. Cada mundo traz revisão de pré-requisitos." data-en="Anyone with basic school arithmetic, programming students, or anyone who wants to understand the mathematics behind data and algorithms. Every world includes a prerequisite review.">Quem tem aritmética escolar básica, estuda programação ou quer entender a matemática por trás de dados e algoritmos. Cada mundo traz revisão de pré-requisitos.</p>
+        <p class="rotulo" data-pt="Acessível por princípio" data-en="Accessible by design">Acessível por princípio</p>
+        <ul class="lista">
+          <li data-pt="Coordenadas, expressões e descrições também em texto" data-en="Coordinates, expressions and descriptions also as text">Coordenadas, expressões e descrições também em texto</li>
+          <li data-pt="Controles numéricos além de arrastar" data-en="Numeric controls besides dragging">Controles numéricos além de arrastar</li>
+          <li data-pt="Animações pausáveis e alternativas estáticas" data-en="Pausable animations and static alternatives">Animações pausáveis e alternativas estáticas</li>
+          <li data-pt="Navegação completa por teclado" data-en="Full keyboard navigation">Navegação completa por teclado</li>
+        </ul>
+      </div>
+    </div>
+    <p class="aviso revela" data-pt="Uma concha de náutilo inspira os padrões deste jogo, mas ela não segue exatamente a proporção áurea. Aqui, padrão sugere; prova demonstra." data-en="A nautilus shell inspires the patterns in this game, but it does not follow the golden ratio exactly. Here, patterns suggest; proofs demonstrate.">Uma concha de náutilo inspira os padrões deste jogo, mas ela não segue exatamente a proporção áurea. Aqui, padrão sugere; prova demonstra.</p>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="rodape-int">
+    <div class="rodape-marca">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="../img/icone.svg#i"/></svg>
+      <p><strong>Nautilus.math</strong><br><span lang="en">Discover the patterns of nature.</span></p>
+    </div>
+    <p class="rodape-texto"><span data-pt="Parte da" data-en="Part of">Parte da</span> <a href="/code-fauna/">Code Fauna</a>. <span data-pt="Código AGPL-3.0, conteúdo CC BY-NC-SA 4.0. Sem cookies, sem rastreamento." data-en="Code AGPL-3.0, content CC BY-NC-SA 4.0. No cookies, no tracking.">Código AGPL-3.0, conteúdo CC BY-NC-SA 4.0. Sem cookies, sem rastreamento.</span></p>
+    <nav class="rodape-nav" aria-label="Rodapé" data-pt-aria-label="Rodapé" data-en-aria-label="Footer">
+      <a href="https://github.com/YUCAVALCANTE/nautilus-math">GitHub</a>
+      <a href="/code-fauna/" data-pt="Todos os jogos" data-en="All games">Todos os jogos</a>
+      <a href="/code-fauna/privacidade/" data-pt="Privacidade" data-en="Privacy">Privacidade</a>
+      <a href="/code-fauna/termos/" data-pt="Termos de uso" data-en="Terms of use">Termos de uso</a>
+      <a href="#inicio" data-pt="Voltar ao topo" data-en="Back to top">Voltar ao topo</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../js/arte.js"></script>
+<script src="../js/mascotes.js"></script>
+<script src="../js/nautilus.js"></script>
+</body>
+</html>

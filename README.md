@@ -3,7 +3,7 @@
 **Discover the patterns of nature.**
 Jogo educacional gratuito e open source da [Code Fauna](https://yucavalcante.com/code-fauna/): matemática computacional, em português e inglês.
 
-Ementa: **https://yucavalcante.com/nautilus-math/** · Jogar: **https://yucavalcante.com/nautilus-math/jogar/**
+Jogar: **https://yucavalcante.com/nautilus-math/** · Ementa: **https://yucavalcante.com/nautilus-math/ementa/**
 
 ## O jogo
 
@@ -37,13 +37,15 @@ A referência oficial é o GDD v1.0 e o documento mestre v2.0, no [hub da Code F
 ## Estrutura
 
 ```
-index.html                 a ementa (CSP sem scripts nem estilos inline; JSON-LD é só dado)
+index.html                 o jogo, que abre direto no endereço como no Coral e no Silk (módulos em js/jogo/, estilo em css/jogo.css)
+ementa/index.html          a ementa (CSP sem scripts nem estilos inline)
+conteudo/mundos.json       os dez mundos do GDD (os que têm "lab" são jogáveis)
 404.html                   página de erro do GitHub Pages
 manifest.webmanifest       nome, cores e ícones para instalar no celular
 css/nautilus.css           identidade visual (azul profundo, dourado, bruma, verde-mar, marfim)
 js/arte.js                 arte generativa: concha, glifos dos 10 mundos, personagens, missões
 js/nautilus.js             idioma PT/EN, animações pausáveis, controle da concha, revelação ao rolar
-jogar/index.html           o jogo (módulos em js/jogo/, estilo em css/jogo.css)
+jogar/index.html           redireciona os links antigos para o jogo
 js/jogo/logica.js          regras puras: conjuntos, vetores, matrizes, leitura de números, níveis
 js/jogo/interativos.js     laboratórios: diagrama de Venn, grade de vetores, concha com matrizes e cartas
 js/jogo/motor.js           lição e fluxo da missão (palpite, manipulação, conferência, pistas, transferência)

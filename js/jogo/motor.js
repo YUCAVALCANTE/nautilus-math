@@ -1,7 +1,7 @@
 // Nautilus.math: a lição (ideia, exemplo resolvido passo a passo, confira) e o fluxo de uma missão:
 // contexto → etapas (observar, prever, manipular, comparar) → transferência → resultado.
 import { t, tx, L, getLang } from './i18n.js';
-import { h, anunciar, limpar, fala, retorno, escolha, retrato } from './ui.js';
+import { h, anunciar, limpar, fala, retorno, escolha, retrato, player, chip } from './ui.js';
 import { som } from './audio.js';
 import * as E from './estado.js';
 import { LABS, figura } from './interativos.js';
@@ -39,37 +39,66 @@ const textoPrevisao = (pv, valor) => pv.opcoes ? tx(pv.opcoes[valor]) : f(valor)
 const previsaoCerta = (pv, valor) => pv.opcoes ? valor === pv.resposta : perto(valor, pv.resposta, pv.tolerancia ?? 0);
 
 // ---------- lição ----------
+// Em tela focada, um passo por vez (abertura → nova ideia → exemplo resolvido → confira), como no Silk.
+export function mundoDe(C, id) {
+  const lab = C.labs.find(l => l.missoes.includes(id));
+  const m = (C.mundos || []).find(w => w.lab === lab?.id);
+  return m ? `${L('Mundo', 'World')} ${m.numero} · ${tx(m.nome)}` : tx(lab?.nome || { pt: '', en: '' });
+}
 export function mostrarLicao(C, id, raiz, { aoComecar }) {
   const def = C.missoes[id];
   const L0 = def.licao;
   const passos = L0.exemplo.passos;
-  let vistos = 1;
-  const lista = h('ol', { class: 'passos-exemplo' });
-  const mais = h('button', { class: 'btn alt mini', type: 'button' }, t('proximoPasso'));
-  const pintarPassos = () => {
-    limpar(lista).append(...passos.slice(0, vistos).map(p => h('li', {}, tx(p))));
-    mais.hidden = vistos >= passos.length;
-  };
-  mais.addEventListener('click', () => { vistos++; pintarPassos(); anunciar(tx(passos[vistos - 1])); if (mais.hidden) lista.lastChild.setAttribute('tabindex', '-1'), lista.lastChild.focus(); });
-  pintarPassos();
-  const confRet = h('div', { 'aria-live': 'polite' });
+  const P = player({ mundo: mundoDe(C, id), titulo: tx(def.titulo) });
+  const telas = ['abertura', 'ideia', 'exemplo', 'confira'];
+  let k = 0;
   const sair = () => { E.marcarLicao(id); aoComecar(); };
-  limpar(raiz).append(h('article', { class: 'licao envelope' },
-    h('a', { class: 'voltar', href: '#/mapa' }, '← ', t('voltarMapa')),
-    h('p', { class: 'sobre' }, t('licaoTitulo')),
-    h('h1', { tabindex: '-1' }, tx(def.titulo)),
-    h('section', { class: 'cartao' }, h('h2', {}, t('licaoIdeia')), fala(def.quem, h('p', {}, tx(L0.ideia)))),
-    h('section', { class: 'cartao exemplo-cartao' }, h('h2', {}, t('exemploResolvido')),
-      h('div', { class: 'exemplo-grade' }, figura(L0.exemplo.figura), h('div', {}, lista, mais))),
-    h('section', { class: 'cartao' }, h('h2', {}, t('confira')), h('p', {}, tx(L0.confira.pergunta)),
-      escolha(L0.confira.opcoes, (o, i, b) => {
-        b.classList.add(o.ok ? 'certa' : 'errada');
-        limpar(confRet).append(retorno(o.ok ? 'ok' : 'nao', o.ok ? t('ok') : t('nao'), tx(o.fb)));
-      }), confRet),
-    h('div', { class: 'acoes' },
-      h('button', { class: 'btn primario', type: 'button', onclick: sair }, t('comecarMissao')),
-      h('button', { class: 'btn alt', type: 'button', onclick: sair }, t('pularLicao')))));
-  raiz.querySelector('h1').focus();
+  limpar(raiz).append(h('article', { class: 'licao' }, P.el));
+
+  function mostrar() {
+    const tela = telas[k];
+    P.progresso(k + 1, telas.length + 1, L(`Lição · ${k + 1}/${telas.length}`, `Lesson · ${k + 1}/${telas.length}`));
+    const botao = h('button', { class: 'btn primario largo', type: 'button' });
+    const avancar = () => { if (k + 1 < telas.length) { k++; mostrar(); } else sair(); };
+    botao.addEventListener('click', avancar);
+    const partes = [];
+    if (tela === 'abertura') {
+      partes.push(chip(`${mundoDe(C, id)} · ${L('Abertura', 'Opening')}`),
+        h('h1', { tabindex: '-1' }, tx(def.titulo)),
+        fala(def.quem, h('p', {}, tx(def.abertura))),
+        h('p', { class: 'pl-nota' }, h('button', { class: 'link', type: 'button', onclick: sair }, t('pularLicao'))));
+      botao.textContent = L('Continuar', 'Continue');
+    } else if (tela === 'ideia') {
+      partes.push(chip('💡 ' + L('Nova ideia', 'New idea')), h('h1', { tabindex: '-1' }, t('licaoIdeia')), fala(def.quem, h('p', {}, tx(L0.ideia))));
+      botao.textContent = L('Entendi', 'Got it');
+    } else if (tela === 'exemplo') {
+      let vistos = 1;
+      const lista = h('ol', { class: 'passos-exemplo' });
+      const pintar = () => limpar(lista).append(...passos.slice(0, vistos).map(p => h('li', {}, tx(p))));
+      pintar();
+      partes.push(chip(L('Exemplo resolvido', 'Worked example')), h('h1', { tabindex: '-1' }, t('exemploResolvido')),
+        h('div', { class: 'exemplo-grade' }, figura(L0.exemplo.figura), lista));
+      const rotulo = () => { botao.textContent = vistos < passos.length ? t('proximoPasso') : L('Continuar', 'Continue'); };
+      botao.removeEventListener('click', avancar);
+      botao.addEventListener('click', () => {
+        if (vistos < passos.length) { vistos++; pintar(); anunciar(tx(passos[vistos - 1])); rotulo(); }
+        else avancar();
+      });
+      rotulo();
+    } else {
+      const confRet = h('div', { 'aria-live': 'polite' });
+      partes.push(chip(L('Confira', 'Check')), h('h1', { tabindex: '-1' }, t('confira')), h('p', { class: 'pl-pergunta' }, tx(L0.confira.pergunta)),
+        escolha(L0.confira.opcoes, (o, i, b) => {
+          b.classList.add(o.ok ? 'certa' : 'errada');
+          limpar(confRet).append(retorno(o.ok ? 'ok' : 'nao', o.ok ? t('ok') : t('nao'), tx(o.fb)));
+        }), confRet);
+      botao.textContent = t('comecarMissao');
+    }
+    limpar(P.corpo).append(...partes);
+    limpar(P.rodape).append(botao);
+    if (k > 0) P.corpo.querySelector('h1').focus();
+  }
+  mostrar();
   return () => {};
 }
 
@@ -85,16 +114,14 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
   const exercicio = i => `${id}.${i < total ? i + 1 : 'T'}`;
   ev('licao_inicio', { licao: id, detalhe: retomou ? 'retomou' : '' });
 
+  const P = player({ mundo: mundoDe(C, id), titulo: tx(def.titulo) });
   const progresso = h('ol', { class: 'passos', 'aria-label': L('Etapas da missão', 'Mission steps') });
   const area = h('section', { class: 'bancada' });
-  limpar(raiz).append(h('div', { class: 'missao envelope' },
-    h('header', { class: 'missao-topo' },
-      h('a', { class: 'voltar', href: '#/mapa' }, '← ', t('voltarMapa')),
-      h('h1', { tabindex: '-1' }, tx(def.titulo)),
-      progresso),
-    area));
+  P.corpo.append(h('header', { class: 'missao-topo' }, h('h1', { tabindex: '-1' }, tx(def.titulo)), progresso), area);
+  limpar(raiz).append(h('div', { class: 'missao' }, P.el));
 
   const atualizarPassos = () => {
+    P.progresso(passo, etapas.length, passo >= etapas.length ? L('Missão concluída', 'Mission complete') : etapas[passo].transferencia ? t('transferencia') : L(`Etapa ${passo + 1}/${etapas.length}`, `Step ${passo + 1}/${etapas.length}`));
     limpar(progresso).append(...etapas.map((e, i) => h('li', {
       class: i < passo ? 'feito' : i === passo ? 'atual' : '', 'aria-current': i === passo ? 'step' : null,
     }, h('span', { class: 'visualmente-oculto' }, e.transferencia ? t('transferencia') : t('etapa', { a: i + 1, b: total })),
@@ -108,7 +135,7 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
     const et = etapas[i];
     let pistaMax = 0, demo = false, resolvida = false;
     const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' });
-    const seguir = h('button', { class: 'btn primario', type: 'button', hidden: true, onclick: () => (i + 1 < etapas.length ? mostrar(i + 1) : terminar()) }, t('seguir'), ' →');
+    const seguir = h('button', { class: 'btn primario largo', type: 'button', disabled: true, onclick: () => (i + 1 < etapas.length ? mostrar(i + 1) : terminar()) }, t('seguir'), ' →');
     const falhou = detalhe => ev('resposta', { licao: id, exercicio: exercicio(i), acertou: false, detalhe });
     const errou = (msg, detalhe, quase = false) => {
       E.registrarErro(id, JSON.stringify({ pt: msg, en: msg }));
@@ -122,13 +149,12 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
       ev('resposta', { licao: id, exercicio: exercicio(i), acertou: true, detalhe: demo ? 'exemplo' : `pistas:${pistaMax}` });
       const comp = blocoPrev?.comparar();
       limpar(ret).append(retorno('ok', t('ok'), ...extra, comp, et.concluir ? tx(et.concluir) : ''));
-      seguir.hidden = false;
+      seguir.disabled = false;
       seguir.focus();
     };
     const pistas = blocoPistas(et.pistas || [], { aoAbrir: (n, ultimo) => { pistaMax = n; if (ultimo) demo = true; } });
 
     const cabeca = [];
-    if (i === 0) cabeca.push(h('p', { class: 'abertura' }, tx(def.abertura)));
     if (et.transferencia) cabeca.push(h('div', { class: 'transf-aviso' }, h('h2', {}, t('transfTitulo')), h('p', {}, t('transfTx'))));
     const rotulo = h('p', { class: 'etapa-rotulo' }, et.transferencia ? t('transferencia') : t('etapa', { a: i + 1, b: total }));
     const pedido = fala(et.quem || def.quem, h('p', {}, tx(et.pedido)));
@@ -214,7 +240,8 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
     }
     if (blocoPrev && !blocoPrev.feita()) { corpo.setAttribute('inert', ''); corpo.classList.add('travado'); }
 
-    limpar(area).append(...[...cabeca, rotulo, pedido, blocoPrev?.el, corpo, ret, pistas, h('div', { class: 'acoes' }, seguir)].filter(Boolean));
+    limpar(area).append(...[...cabeca, rotulo, pedido, blocoPrev?.el, corpo, ret, pistas].filter(Boolean));
+    limpar(P.rodape).append(seguir);
     if (blocoPrev?.feita()) blocoPrev.liberar();
     if (blocoPrev && !blocoPrev.feita()) blocoPrev.el.querySelector('input, button')?.focus();
     else if (i > 0 || !retomou) focarCorpo();
@@ -230,6 +257,7 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
     try { erro = r.erros?.length ? JSON.parse(r.erros[0]) : null; } catch { erro = null; }
     passo = etapas.length;
     atualizarPassos();
+    limpar(P.rodape);
     const novas = novasDesde(C, E.estado(), conquistasAntes);
     const festa = retrato(def.quem || 'nautilus', 'festa-mascote');
     const bolhas = h('div', { class: 'festa-bolhas', 'aria-hidden': 'true' }, ...Array.from({ length: 14 }, (_, k) => h('span', { class: `fb fb${k % 7}` })));
@@ -253,7 +281,7 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
     window.NMMascotes?.reagir(festa, 'feliz', 2600);
   }
 
-  raiz.querySelector('h1').focus();
+  P.corpo.querySelector('h1').focus();
   mostrar(passo);
   if (retomou) anunciar(t('retomando'));
   return () => {};

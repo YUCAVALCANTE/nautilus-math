@@ -1,0 +1,257 @@
+{
+ "mundos": [
+  {
+   "numero": 1,
+   "glifo": "sets",
+   "ato": 1,
+   "ato_nome": {
+    "pt": "Relações",
+    "en": "Relations"
+   },
+   "competencia": {
+    "pt": "Conjuntos, relações e operações",
+    "en": "Sets, relations and operations"
+   },
+   "missao": {
+    "pt": "Construir interseções e uniões de grupos de objetos.",
+    "en": "Build intersections and unions of groups of objects."
+   },
+   "dominio": {
+    "pt": "Calcular a cardinalidade sem contar elementos repetidos.",
+    "en": "Compute cardinality without counting repeated elements."
+   },
+   "nome": {
+    "pt": "Conjuntos",
+    "en": "Sets"
+   },
+   "lab": "conjuntos"
+  },
+  {
+   "numero": 2,
+   "glifo": "logic",
+   "ato": 1,
+   "ato_nome": {
+    "pt": "Relações",
+    "en": "Relations"
+   },
+   "competencia": {
+    "pt": "Proposições, lógica e combinatória",
+    "en": "Propositions, logic and combinatorics"
+   },
+   "missao": {
+    "pt": "Construir tabelas-verdade e contar arranjos com restrições.",
+    "en": "Build truth tables and count arrangements under constraints."
+   },
+   "dominio": {
+    "pt": "Justificar a validade de proposições e distinguir ordem de escolha.",
+    "en": "Justify the validity of propositions and tell ordering from choosing."
+   },
+   "nome": {
+    "pt": "Lógica",
+    "en": "Logic"
+   }
+  },
+  {
+   "numero": 3,
+   "glifo": "vectors",
+   "ato": 2,
+   "ato_nome": {
+    "pt": "Transformações",
+    "en": "Transformations"
+   },
+   "competencia": {
+    "pt": "Vetores, norma e produtos",
+    "en": "Vectors, norm and products"
+   },
+   "missao": {
+    "pt": "Modificar direção e magnitude de dois vetores.",
+    "en": "Change the direction and magnitude of two vectors."
+   },
+   "dominio": {
+    "pt": "Calcular norma e produto escalar e interpretar o resultado.",
+    "en": "Compute norm and dot product and interpret the result."
+   },
+   "nome": {
+    "pt": "Vetores",
+    "en": "Vectors"
+   },
+   "lab": "vetores"
+  },
+  {
+   "numero": 4,
+   "glifo": "matrices",
+   "ato": 2,
+   "ato_nome": {
+    "pt": "Transformações",
+    "en": "Transformations"
+   },
+   "competencia": {
+    "pt": "Matrizes e transformações",
+    "en": "Matrices and transformations"
+   },
+   "missao": {
+    "pt": "Aplicar transformações a uma forma em duas dimensões.",
+    "en": "Apply transformations to a two-dimensional shape."
+   },
+   "dominio": {
+    "pt": "Prever efeitos e explicar por que a ordem da composição pode importar.",
+    "en": "Predict effects and explain why the order of composition can matter."
+   },
+   "nome": {
+    "pt": "Matrizes",
+    "en": "Matrices"
+   },
+   "lab": "matrizes"
+  },
+  {
+   "numero": 5,
+   "glifo": "spaces",
+   "ato": 2,
+   "ato_nome": {
+    "pt": "Transformações",
+    "en": "Transformations"
+   },
+   "competencia": {
+    "pt": "Bases, dimensão e métricas",
+    "en": "Bases, dimension and metrics"
+   },
+   "missao": {
+    "pt": "Comparar pontos e direções em espaços de duas ou mais dimensões.",
+    "en": "Compare points and directions in spaces of two or more dimensions."
+   },
+   "dominio": {
+    "pt": "Distinguir distância, similaridade, dimensão e representação.",
+    "en": "Tell apart distance, similarity, dimension and representation."
+   },
+   "nome": {
+    "pt": "Espaços",
+    "en": "Spaces"
+   }
+  },
+  {
+   "numero": 6,
+   "glifo": "geometry",
+   "ato": 3,
+   "ato_nome": {
+    "pt": "Estruturas",
+    "en": "Structures"
+   },
+   "competencia": {
+    "pt": "Geometria computacional",
+    "en": "Computational geometry"
+   },
+   "missao": {
+    "pt": "Determinar interseções, posições e distâncias de objetos.",
+    "en": "Find intersections, positions and distances between objects."
+   },
+   "dominio": {
+    "pt": "Validar o resultado em casos típicos e casos de fronteira.",
+    "en": "Validate the result on typical and boundary cases."
+   },
+   "nome": {
+    "pt": "Geometria",
+    "en": "Geometry"
+   }
+  },
+  {
+   "numero": 7,
+   "glifo": "graphs",
+   "ato": 3,
+   "ato_nome": {
+    "pt": "Estruturas",
+    "en": "Structures"
+   },
+   "competencia": {
+    "pt": "Teoria dos grafos",
+    "en": "Graph theory"
+   },
+   "missao": {
+    "pt": "Construir rotas entre vértices com pesos.",
+    "en": "Build routes between weighted vertices."
+   },
+   "dominio": {
+    "pt": "Justificar um caminho de menor custo segundo pesos definidos.",
+    "en": "Justify a lowest-cost path under given weights."
+   },
+   "nome": {
+    "pt": "Grafos",
+    "en": "Graphs"
+   }
+  },
+  {
+   "numero": 8,
+   "glifo": "change",
+   "ato": 3,
+   "ato_nome": {
+    "pt": "Estruturas",
+    "en": "Structures"
+   },
+   "competencia": {
+    "pt": "Derivadas e gradientes",
+    "en": "Derivatives and gradients"
+   },
+   "missao": {
+    "pt": "Observar a variação de uma função e sua inclinação local.",
+    "en": "Watch how a function varies and its local slope."
+   },
+   "dominio": {
+    "pt": "Relacionar derivada ou gradiente à mudança, distinguindo valor e taxa.",
+    "en": "Relate derivative or gradient to change, telling value from rate."
+   },
+   "nome": {
+    "pt": "Mudança",
+    "en": "Change"
+   }
+  },
+  {
+   "numero": 9,
+   "glifo": "optimize",
+   "ato": 4,
+   "ato_nome": {
+    "pt": "Otimização",
+    "en": "Optimization"
+   },
+   "competencia": {
+    "pt": "Funções objetivo e restrições",
+    "en": "Objective functions and constraints"
+   },
+   "missao": {
+    "pt": "Explorar candidatos em um problema com região viável.",
+    "en": "Explore candidates in a problem with a feasible region."
+   },
+   "dominio": {
+    "pt": "Escolher uma solução admissível e justificar o valor da função objetivo.",
+    "en": "Choose an admissible solution and justify the objective value."
+   },
+   "nome": {
+    "pt": "Otimização",
+    "en": "Optimize"
+   }
+  },
+  {
+   "numero": 10,
+   "glifo": "approximate",
+   "ato": 4,
+   "ato_nome": {
+    "pt": "Otimização",
+    "en": "Optimization"
+   },
+   "competencia": {
+    "pt": "Métodos numéricos e erros",
+    "en": "Numerical methods and errors"
+   },
+   "missao": {
+    "pt": "Comparar aproximações sob diferentes tolerâncias.",
+    "en": "Compare approximations under different tolerances."
+   },
+   "dominio": {
+    "pt": "Explicar erro, critério de parada e limites da solução aproximada.",
+    "en": "Explain error, stopping criterion and the limits of an approximate solution."
+   },
+   "nome": {
+    "pt": "Aproximação",
+    "en": "Approximate"
+   }
+  }
+ ]
+}
