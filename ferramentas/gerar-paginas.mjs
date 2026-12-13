@@ -69,7 +69,7 @@ function paginaAula(id) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Gerado por ferramentas/gerar-paginas.mjs a partir de conteudo/missoes/${id}.json. Não edite à mão. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>${esc(s.titulo.pt)} · Nautilus.math</title>
 <meta name="description" content="${esc(s.descricao.pt)}">
 <meta name="theme-color" content="#14233A">
@@ -90,6 +90,7 @@ function paginaAula(id) {
 <script type="application/ld+json">
 ${JSON.stringify(ld, null, 2)}
 </script>
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
