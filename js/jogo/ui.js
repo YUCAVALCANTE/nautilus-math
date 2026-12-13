@@ -1,5 +1,6 @@
 // Nautilus.math: peças de tela (HTML e SVG) e os retratos dos personagens, desenhados pela arte da ementa (js/arte.js).
 import { t, tx, L } from './i18n.js';
+import { som } from './audio.js';
 
 export function h(tag, attrs = {}, ...filhos) {
   const el = document.createElement(tag);
@@ -66,7 +67,15 @@ function quadro() {
 }
 export function redesenharRetratos() { if (laco) cancelAnimationFrame(laco); laco = null; requestAnimationFrame(quadro); }
 
+// Os três personagens são SVG vetoriais animados por CSS (js/mascotes.js + css/mascotes.css);
+// os glifos dos laboratórios seguem no canvas.
+const PERSONAGENS = new Set(['nautilus', 'axiom', 'delta']);
 export function retrato(quem, classe = '') {
+  if (PERSONAGENS.has(quem) && window.NMMascotes) {
+    const el = h('span', { class: `retrato retrato-${quem} retrato-svg mascote m-${quem} ${classe}`, 'aria-hidden': 'true' });
+    el.innerHTML = window.NMMascotes.svg(quem, true);
+    return el;
+  }
   const c = h('canvas', { class: 'retrato-tela', 'aria-hidden': 'true' });
   const el = h('span', { class: `retrato retrato-${quem} ${classe}` }, c);
   telas.add({ c, quem });
@@ -80,7 +89,20 @@ export function fala(quem, ...conteudo) {
   return h('div', { class: `fala fala-${quem}` }, retrato(quem), h('div', { class: 'fala-balao' }, h('p', { class: 'fala-quem' }, nomeQuem(quem)), ...conteudo));
 }
 
+// O personagem da tela reage ao resultado: pulinho feliz no acerto, "hmm" no erro.
+export function reagir(tipo, perto) {
+  const humor = tipo === 'ok' ? 'feliz' : (tipo === 'nao' || tipo === 'quase') ? 'hmm' : null;
+  if (!humor || !window.NMMascotes) return;
+  const area = perto?.closest?.('.missao, .licao, .tela, main') || document;
+  area.querySelectorAll('.fala .retrato-svg').forEach(el => window.NMMascotes.reagir(el, humor));
+}
+
 export function retorno(tipo, titulo, ...texto) {
+  setTimeout(() => {
+    reagir(tipo);
+    const k = { ok: 'acerto', nao: 'erro', quase: 'quase' }[tipo];
+    if (k) som[k]();
+  }, 0);
   return h('div', { class: `retorno retorno-${tipo}`, role: tipo === 'nao' ? 'alert' : 'status' },
     h('p', { class: 'retorno-titulo' }, titulo), ...texto.filter(Boolean).map(x => typeof x === 'string' ? h('p', {}, x) : x));
 }

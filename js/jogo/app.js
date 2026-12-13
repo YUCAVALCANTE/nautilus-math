@@ -2,6 +2,7 @@
 // #/antes, #/mapa, #/revisao, #/certificado, #/licao/<missao>, #/missao/<missao>.
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, anunciar, limpar, retrato, redesenharRetratos } from './ui.js';
+import { telaDiagnostico } from './diagnostico.js';
 import * as E from './estado.js';
 import { mostrarLicao, abrirMissao } from './motor.js';
 import { nivel, xp } from './logica.js';
@@ -80,12 +81,22 @@ function abrirAjustes() {
     caixa('textoMaior', t('textoMaior'), !!a.textoMaior, v => E.ajustar('textoMaior', v)),
     caixa('contraste', t('contraste'), !!a.contraste, v => E.ajustar('contraste', v)),
     caixa('animacoes', t('animacoes'), !document.documentElement.classList.contains('sem-movimento'), v => E.ajustar('animacoes', v)),
+    caixa('sons', t('sons'), a.sons !== false, v => E.ajustar('sons', v)),
     caixa('metricas', L('Métricas anônimas', 'Anonymous metrics'), a.metricas !== false, v => E.ajustar('metricas', v)),
     h('p', { class: 'small aj-nota' }, L('Contam, sem nome nem conta, em que etapa as pessoas param e que erro mais confunde, para melhorar as missões. Nada do que você digita é enviado. Com “Não rastrear” ligado no navegador, nada sai.', 'They count, with no name or account, where people stop and which mistake confuses most, to improve the missions. Nothing you type is sent. With “Do Not Track” on in your browser, nothing is sent.')),
     h('hr'), apagar);
   dlg.addEventListener('cancel', e => { e.preventDefault(); fechar(); });
   document.body.append(dlg);
   dlg.showModal();
+}
+
+// cadeado desenhado (SVG) para as missões bloqueadas
+function cadeado() {
+  const NS = 'http://www.w3.org/2000/svg';
+  const sv = document.createElementNS(NS, 'svg');
+  sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('focusable', 'false');
+  sv.innerHTML = '<rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="15.4" r="1.6" fill="#14233A"/>';
+  return sv;
 }
 
 // ---------- telas ----------
@@ -100,6 +111,7 @@ function telaAntes() {
       h('ul', { class: 'dicas-lista' }, ['antesD1', 'antesD2', 'antesD3', 'antesD4'].map(k => h('li', {}, t(k))))),
     h('div', { class: 'acoes' },
       h('a', { class: 'btn primario', href: `#/licao/${C.ordem[0]}`, onclick: () => E.marcarAntes() }, t('comecarZero')),
+      h('a', { class: 'btn alt', href: '#/diagnostico', onclick: () => E.marcarAntes() }, L('Já sei um pouco: teste rápido', 'I know some: quick test')),
       h('a', { class: 'btn alt', href: '#/mapa', onclick: () => E.marcarAntes() }, t('jaJoguei')))));
 }
 
@@ -126,6 +138,10 @@ function telaMapa() {
           h('span', {}, h('b', {}, L('Você concluiu os três laboratórios!', 'You completed all three labs!')), h('span', {}, L('Ver e emitir o certificado', 'View and issue the certificate'))))
       : null,
     cartaoRevisao(C),
+    C.ordem.some(id => !E.liberada(C, id)) && !st.diagnostico
+      ? h('a', { class: 'continuar diag-cta', href: '#/diagnostico' }, retrato('delta'),
+          h('span', {}, h('b', {}, L('Já sei um pouco', 'I already know some')), h('span', {}, L('Seis perguntas rápidas liberam os laboratórios que você já domina', 'Six quick questions unlock the labs you already master'))))
+      : null,
     h('ol', { class: 'labs' }, C.labs.map(lab => h('li', { class: `lab lab-${lab.id}` },
       h('div', { class: 'lab-cab' },
         retrato(GLIFO[lab.id], 'lab-glifo'),
@@ -133,6 +149,13 @@ function telaMapa() {
           h('p', { class: 'lab-mundos', lang: 'en' }, lab.mundos.join(' · ')))),
       h('p', {}, tx(lab.resumo)),
       h('ul', { class: 'lab-missoes' }, lab.missoes.map(id => {
+        if (!E.liberada(C, id)) {
+          const ant = C.missoes[C.ordem[C.ordem.indexOf(id) - 1]];
+          return h('li', {}, h('div', { class: 'missao-link bloqueada', 'aria-disabled': 'true' },
+            h('span', { class: 'cadeado', 'aria-hidden': 'true' }, cadeado()),
+            h('span', { class: 'ml-texto' }, h('b', {}, tx(C.missoes[id].titulo)),
+              h('span', { class: 'ml-status' }, L(`Bloqueada · conclua “${tx(ant.titulo)}” para liberar`, `Locked · finish “${tx(ant.titulo)}” to unlock`)))));
+        }
         const s = statusMissao(id);
         return h('li', {}, h('a', { class: `missao-link ${s.classe}`, href: `#/missao/${id}` }, retrato(C.missoes[id].quem),
           h('span', { class: 'ml-texto' }, h('b', {}, tx(C.missoes[id].titulo)), h('span', { class: 'ml-status' }, s.texto))));
@@ -151,7 +174,14 @@ function rota() {
   const temProgresso = Object.keys(st.missoes).length > 0;
   document.title = t('titulo');
   if (tela === 'antes' || (!tela && !st.antesVisto && !temProgresso)) telaAntes();
-  else if (tela === 'licao' && C.missoes[id]) {
+  else if ((tela === 'licao' || tela === 'missao') && C.missoes[id] && !E.liberada(C, id)) {
+    location.replace('#/mapa');
+    anunciar(L('Essa missão ainda está bloqueada. Conclua a anterior para liberar.', 'That mission is still locked. Finish the previous one to unlock it.'));
+    return;
+  } else if (tela === 'diagnostico') {
+    document.title = `${L('Já sei um pouco', 'I already know some')} · Nautilus.math`;
+    encerrarTela = telaDiagnostico(C, raiz);
+  } else if (tela === 'licao' && C.missoes[id]) {
     document.title = `${tx(C.missoes[id].titulo)} · Nautilus.math`;
     encerrarTela = mostrarLicao(C, id, raiz, { aoComecar: () => { location.hash = `#/missao/${id}`; } });
   } else if (tela === 'missao' && C.missoes[id]) {

@@ -99,8 +99,31 @@ async function resolverEtapa(p, et) {
   ok(await p.textContent('.antes h1') === 'Antes de começar', 'primeira visita abre "Antes de começar"');
   await p.keyboard.press('Tab');
   ok(await p.evaluate(() => document.activeElement.className) === 'pular', 'primeiro Tab vai para "Pular para o conteúdo"');
-  const desenhou = await p.evaluate(() => { const c = document.querySelector('.antes-mascote canvas'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 400) if (d[i]) n++; return n; });
-  ok(desenhou > 20, 'o mascote Nautilus é desenhado no retrato');
+  ok(await p.locator('.antes-mascote svg .m-olhos').count() === 1, 'o mascote Nautilus aparece em SVG, com olhos');
+
+  console.log('Ordem das missões');
+  await p.goto(BASE + '#/mapa'); await p.waitForSelector('.mapa-jogo');
+  ok(await p.locator('.missao-link.bloqueada').count() === ordem.length - 1, 'só a primeira missão começa liberada');
+  await p.goto(BASE + '#/missao/' + ordem[1]); await p.waitForSelector('.mapa-jogo');
+  ok(/#\/mapa$/.test(p.url()), 'missão bloqueada pelo endereço volta para o mapa');
+  ok(await p.locator('.diag-cta').count() === 1, 'o mapa oferece o teste "Já sei um pouco"');
+
+  {
+    const cd = await b.newContext({ locale: 'pt-BR' });
+    const pd = await cd.newPage();
+    await pd.goto(BASE + '#/diagnostico'); await pd.waitForSelector('.diag-corpo h2');
+    // acerta as 4 primeiras (conjuntos e vetores) e erra as de matrizes
+    const certas = [0, 0, 0, 1, 0, 0];
+    for (const k of certas) {
+      await pd.locator('.diag-corpo .opcao').nth(k).click();
+      await pd.locator('.diag-corpo .acoes .btn').click();
+    }
+    await pd.waitForSelector('.diag-lista');
+    ok(await pd.locator('.diag-lista li').count() === 2, 'teste rápido libera os 2 laboratórios acertados');
+    await pd.goto(BASE + '#/mapa'); await pd.waitForSelector('.mapa-jogo');
+    ok(await pd.locator('.missao-link.bloqueada').count() === 2, 'depois do teste só as missões de matrizes seguem bloqueadas');
+    await cd.close();
+  }
 
   for (const id of ordem) {
     const def = missoes[id];
