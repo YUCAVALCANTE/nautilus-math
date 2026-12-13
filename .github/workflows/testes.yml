@@ -29,6 +29,10 @@ jobs:
           python3 -m json.tool manifest.webmanifest > /dev/null
           python3 -m json.tool docs/github/ruleset-nautilus-math.json > /dev/null
           for f in conteudo/*.json conteudo/missoes/*.json; do python3 -m json.tool "$f" > /dev/null; done
+      - name: Contador comum da Code Fauna (cópia vazia para os testes locais)
+        # As páginas carregam /code-fauna/js/medicao.js, servido pelo hub em produção.
+        # Aqui o servidor local serve só este repositório, então criamos um arquivo vazio no mesmo caminho.
+        run: mkdir -p code-fauna/js && printf '// vazio nos testes\n' > code-fauna/js/medicao.js
       - name: Página no navegador
         run: |
           npm install --no-save --no-audit --no-fund playwright@1.66.0 axe-core@4
