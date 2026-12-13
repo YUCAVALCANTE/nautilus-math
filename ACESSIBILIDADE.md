@@ -1,0 +1,63 @@
+# Acessibilidade e UI/UX do Nautilus.math
+
+A meta, como nos outros jogos da Code Fauna, é **avaliar a aderência à WCAG 2.2 nível AA, sem alegar conformidade antes de uma auditoria com pessoas**. Este arquivo registra o que foi conferido, o que foi corrigido e o que ainda falta. Ele não é uma declaração de conformidade.
+
+## Auditoria automática de 13/12/2026
+
+**Como foi feita:** axe-core 4 no Chromium (Playwright), com as regras WCAG 2.0, 2.1 e 2.2 A/AA e as boas práticas do axe, no mesmo molde da auditoria do Silk.web. Rodou em três tamanhos: computador (1280 × 900), celular emulado (iPhone 13) e tela de 320 px. Além do axe, o script confere a rolagem horizontal (reflow, 1.4.10) e os alvos de toque menores que 24 px (2.5.8). Ele está em `testes/acessibilidade.mjs` e roda no GitHub a cada envio.
+
+**Telas auditadas (24 por tamanho):** início na primeira visita e com progresso, os dez mundos abertos, "Antes de começar", o teste "Já sei um pouco" (antes e depois de responder), as quatro telas da lição, uma etapa de cada tipo de laboratório (diagrama de Venn para classificar e para pintar, vetores, matriz para construir e em sequência, escolha e cálculo), revisão do dia, certificado, ajustes, início e missão com alto contraste e texto maior, ementa, duas páginas de aula e a página 404.
+
+### O que foi encontrado e corrigido
+
+| Problema | Critério | Correção |
+|---|---|---|
+| As grades de vetores e de matrizes eram imagens (`role="img"`) com alças focáveis dentro | 4.1.2 | Viraram grupos com nome. As figuras só de leitura continuam como imagem descrita. |
+| As alças î e ĵ da matriz não tinham nome nem valor até a primeira mexida | 4.1.2 | Nome ("Ponta de î. Setas movem."), valor e texto de valor desde o início. |
+| No celular, o link da marca ficava sem nome quando o texto some (jogo e ementa) | 2.4.4, 4.1.2 | `aria-label` no link. |
+| O botão de idioma da ementa dizia "EN", mas o nome acessível era "Switch to English" | 2.5.3 | O nome passa a começar pelo texto visível: "EN · Switch to English". |
+| Links do rodapé da ementa, da trilha das aulas e o ✕ da lição em 320 px com menos de 24 px | 2.5.8 | Altura mínima de 24 px, e o ✕ não encolhe. |
+| Rolagem horizontal no celular: cartões dos mundos (320 px) e topo das aulas | 1.4.10 | A barra de progresso do mundo se ajusta à largura, e o topo das aulas quebra a linha. |
+| Contraste do selo de nível (4,28:1) | 1.4.3 | Texto mais escuro (acima de 4,5:1). |
+
+**Resultado depois das correções:** 0 problemas nas 24 telas, nos três tamanhos.
+
+### Conferido à mão
+
+- **Teclado:** tudo o que se arrasta também anda pelas setas (alças de vetor e matriz são `role="slider"`) ou se resolve digitando números. As fichas do diagrama de Venn têm botões de região. O primeiro Tab leva a "Pular para o conteúdo". Ao trocar de tela, o foco vai para o título.
+- **Laboratório travado até o palpite:** usa `inert`, então nem o mouse nem o teclado mexem antes da previsão.
+- **Movimento:** mascotes, bolhas, câmaras que pulsam e transições respeitam "reduzir movimento" do sistema e o ajuste "Animações". A ementa tem o botão de pausar.
+- **Texto maior e alto contraste:** os ajustes do jogo funcionam nas telas novas (auditados acima).
+- **Leitor de tela:** os resultados ("Isso!", "Quase", "Ainda não") são anunciados por regiões `aria-live`, e cada diagrama tem uma descrição em texto que muda quando você mexe.
+- **Idiomas:** todos os textos novos existem em PT e EN, e o idioma vale para a Code Fauna inteira (chave `code-fauna-idioma`).
+
+## Revisão de UI/UX (heurísticas de Nielsen e padrões da Code Fauna)
+
+| Heurística ou regra | Como está no Nautilus.math |
+|---|---|
+| 1. Visibilidade do estado | Placar de dias seguidos e XP no topo, nível e barra de XP no início, barra de progresso e contador ("Etapa 2/5") na lição e na missão, câmaras da concha que acendem por mundo. |
+| 2. Linguagem do mundo real | Cardumes viram conjuntos, correntes viram vetores e a concha muda de forma com matrizes. Os termos formais aparecem depois da intuição. |
+| 3. Controle e liberdade | O ✕ volta ao mapa a qualquer momento e o progresso fica salvo na etapa. Os laboratórios têm "desfazer" e "recomeçar". Dá para pular a lição ("Já sei isso"). |
+| 4. Consistência e padrões | Mesmo formato do Coral e do Silk: o jogo abre direto no endereço, cena viva com o mascote, "Começar a jornada", mundos com trilha, lição em tela focada com botão fixo embaixo, "< Code Fauna" no topo e links de privacidade e termos no rodapé. |
+| 5. Prevenção de erros | Palpite antes de mexer, campos que aceitam vírgula, fração e raiz, e aviso quando o que foi digitado não é número. |
+| 6. Reconhecer em vez de lembrar | Definições e exemplo resolvido logo antes da missão, pistas em três degraus, revisão espaçada com as perguntas já vistas. |
+| 7. Flexibilidade | Teste "Já sei um pouco" para pular laboratórios, teclado ou mouse, texto maior. |
+| 8. Estética e minimalismo | Uma ação principal por tela (botão dourado), paleta do GDD e mascotes em vetor. |
+| 9. Ajudar a reconhecer e corrigir erros | Erros comuns diagnosticados ("você somou sem tirar a interseção") e a ordem invertida apontada nas matrizes. |
+| 10. Ajuda | "Antes de começar" explica o ciclo da missão. A ementa e as aulas explicam o conteúdo fora do jogo. |
+| Estados vazios e de erro | Revisão sem perguntas explica quando elas voltam. Falha ao carregar o conteúdo mostra uma mensagem. Missão bloqueada pelo endereço volta ao mapa com aviso. |
+
+## O que ainda falta
+
+1. **Leitor de tela de verdade:** NVDA, VoiceOver (macOS e iOS) e TalkBack, principalmente nos laboratórios arrastáveis e nas descrições que mudam ao vivo.
+2. **Teste com pessoas**, incluindo quem usa só teclado, ampliação de tela ou leitor de tela, e revisão por professores de matemática.
+3. **Celular real:** o teste foi feito com emulação. Faltam aparelhos de verdade, com zoom do navegador.
+4. **Uso sem internet:** o Coral e o Silk funcionam offline (service worker). O Nautilus ainda não.
+
+## Como rodar
+
+```
+python3 -m http.server 8000
+npm i --no-save playwright axe-core
+node testes/acessibilidade.mjs http://localhost:8000/
+```

@@ -22,7 +22,8 @@ a { color: inherit; text-underline-offset: 3px; }
 .topo-linha .marca { margin-right: auto; }
 .voltar-cf { font-weight: 700; font-size: .85rem; line-height: 1; text-decoration: none; white-space: nowrap; color: var(--marfim); opacity: .85; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(245,240,222,.25); }
 .voltar-cf:hover { opacity: 1; border-color: var(--ouro); }
-.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 1.4rem var(--serifa); }
+.marca { display: flex; align-items: center; gap: 10px; min-height: 34px; text-decoration: none; font: 600 1.4rem var(--serifa); }
+@media (max-width: 480px) { .topo-linha { flex-wrap: wrap; gap: 10px; padding: 10px 14px; } .marca { font-size: 1.15rem; } }
 .marca em { color: var(--ouro); }
 .idioma { display: flex; border: 1px solid rgba(245,240,222,.3); border-radius: 999px; padding: 3px; }
 .idioma button { font: 700 .8rem var(--fonte); background: none; color: var(--marfim); border: 0; border-radius: 999px; padding: 6px 10px; cursor: pointer; }
@@ -45,3 +46,4 @@ h2 { font-size: 1.75rem; margin: 34px 0 10px; }
 .vizinhas { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--linha); font-size: .95rem; }
 .rodape { border-top: 1px solid var(--linha); font-size: .9rem; color: var(--suave); padding: 14px 0 30px; }
 @media (prefers-reduced-motion: reduce) { .botao:hover { transform: none; } }
+.trilha a { display: inline-flex; align-items: center; min-height: 24px; }

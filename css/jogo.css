@@ -525,10 +525,10 @@ html.sem-movimento .cm-s, html.sem-movimento .cm-camara.atual { animation: none;
 .mundo-num { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; font: 700 1rem var(--mono); background: rgba(122,169,162,.25); color: var(--mar-claro); }
 .mundo-item.aceso .mundo-num { background: var(--ouro); color: var(--abismo); }
 .mundo-item.futuro .mundo-num { background: rgba(163,181,200,.12); color: var(--suave); }
-.mundo-tit { display: grid; gap: 3px; min-width: 0; }
+.mundo-tit { display: grid; gap: 3px; min-width: 0; flex: 1; }
 .mundo-nome { font: 600 1.45rem/1.1 var(--serifa); }
 .mundo-sub { font-size: .88rem; color: var(--suave); }
-.mundo-barra { display: block; width: min(260px, 60vw); height: 6px; border-radius: 999px; background: rgba(245,240,222,.12); overflow: hidden; }
+.mundo-barra { display: block; width: 100%; max-width: 260px; height: 6px; border-radius: 999px; background: rgba(245,240,222,.12); overflow: hidden; }
 .mundo-barra span { display: block; height: 100%; background: var(--ouro); }
 .mundo-selo { flex: none; font: 700 .75rem var(--fonte); padding: 4px 10px; border-radius: 999px; }
 .mundo-selo.ok { background: var(--ouro); color: var(--abismo); }
@@ -551,7 +551,7 @@ body.em-player #topo { display: none; }
 body.em-player main { padding-bottom: 0; }
 .player { min-height: 100vh; display: flex; flex-direction: column; }
 .pl-topo { position: sticky; top: 0; z-index: 15; display: flex; align-items: center; gap: 14px; padding: 10px max(16px, calc((100vw - 1100px) / 2)); background: #1d3557; color: var(--texto); }
-.pl-fechar { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(245,240,222,.12); text-decoration: none; font-size: 1.1rem; font-weight: 700; }
+.pl-fechar { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(245,240,222,.12); text-decoration: none; font-size: 1.1rem; font-weight: 700; }
 .pl-fechar:hover { background: rgba(245,240,222,.22); }
 .pl-titulo { margin: 0; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pl-marca { color: var(--ouro-claro); }
