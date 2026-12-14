@@ -9,6 +9,7 @@ import { lerNumero, perto } from './logica.js';
 import { blocoPistas } from './motor.js';
 import { ev } from './metricas.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
+import { instrumento, conchaRevisao, diarioBordo } from './mar.js';
 
 export const INTERV = [1, 1, 3, 7, 16, 35];
 const POR_SESSAO = 5;
@@ -66,38 +67,39 @@ const textoMeta = (meta, feitos) => meta
   ? L(`Esta semana: ${Math.min(feitos, meta)} de ${meta} dias`, `This week: ${Math.min(feitos, meta)} of ${meta} days`) + (feitos >= meta ? L(' · meta batida!', ' · goal reached!') : '')
   : L('Sem meta. Se quiser, escolha quantos dias por semana pretende explorar; ninguém cobra.', 'No goal. If you like, pick how many days a week you plan to explore; nobody keeps score.');
 
-export function cartaoRevisao(C) {
+// No painel de bordo, a revisão é uma concha aberta com as pérolas de hoje, e a meta semanal é o diário de bordo.
+export function instrumentoRevisao(C) {
   const disp = itensDisponiveis(C);
   const dev = itensDevidos(C);
+  let valor, acao;
+  const n = Math.min(dev.length, POR_SESSAO);
+  if (dev.length) {
+    valor = h('span', {}, h('b', {}, L(`${n} ${n === 1 ? 'pergunta' : 'perguntas'} para hoje.`, `${n} ${n === 1 ? 'question' : 'questions'} for today.`)), ' ', L('Lembrar depois de alguns dias é o que faz a matemática ficar.', 'Remembering after a few days is what makes the maths stick.'));
+    acao = h('a', { class: 'btn primario mini', href: '#/revisao' }, L('Começar a revisão', 'Start the review'));
+  } else if (disp.length) {
+    const em = proximaRevisaoEm(C);
+    valor = em > 0 ? L(`Nada vence hoje. A próxima volta em ${em} ${em === 1 ? 'dia' : 'dias'}.`, `Nothing is due today. The next comes back in ${em} ${em === 1 ? 'day' : 'days'}.`) : L('Nada vence hoje.', 'Nothing is due today.');
+    acao = h('a', { class: 'btn alt mini', href: '#/revisao' }, L('Treinar mesmo assim', 'Practise anyway'));
+  } else {
+    valor = L('Conclua uma missão: as perguntas dela voltam aqui em intervalos cada vez maiores.', 'Complete a mission: its questions come back here at growing intervals.');
+  }
+  return instrumento({ classe: 'instr-rev revisao-cartao', desenho: conchaRevisao(n), titulo: h('span', { id: 'rev-t' }, L('Revisão do dia', 'Daily review')), valor, extra: [acao] });
+}
+
+export function instrumentoMeta() {
   const meta = E.estado().meta?.porSemana || 0;
   const feitos = E.diasNaSemana();
-  const pontos = h('span', { class: 'meta-pontos', 'aria-hidden': 'true' });
   const txt = h('span', { class: 'meta-txt' });
+  const moldura = h('span', {});
   const desenharMeta = m => {
     txt.textContent = textoMeta(m, feitos);
-    limpar(pontos).append(...Array.from({ length: m }, (_, i) => h('i', { class: i < feitos ? 'on' : '' })));
+    moldura.replaceChildren(diarioBordo(m, feitos));
   };
   const sel = h('select', { id: 'meta-semana' },
     [0, 1, 2, 3, 5].map(n => h('option', { value: n, selected: n === meta }, n ? L(`${n} ${n === 1 ? 'dia' : 'dias'} por semana`, `${n} ${n === 1 ? 'day' : 'days'} a week`) : L('Sem meta', 'No goal'))));
   sel.addEventListener('change', () => { const m = Number(sel.value); E.definirMeta(m); desenharMeta(m); anunciar(txt.textContent); });
   desenharMeta(meta);
-
-  let corpo;
-  if (dev.length) {
-    const n = Math.min(dev.length, POR_SESSAO);
-    corpo = [h('p', {}, h('b', {}, L(`${n} ${n === 1 ? 'pergunta' : 'perguntas'} para hoje.`, `${n} ${n === 1 ? 'question' : 'questions'} for today.`)), ' ',
-      L('Lembrar depois de alguns dias é o que faz a matemática ficar.', 'Remembering after a few days is what makes the maths stick.')),
-    h('a', { class: 'btn primario', href: '#/revisao' }, '▶ ', L('Começar a revisão', 'Start the review'))];
-  } else if (disp.length) {
-    const em = proximaRevisaoEm(C);
-    corpo = [h('p', {}, em > 0 ? L(`Nada vence hoje. A próxima pergunta volta em ${em} ${em === 1 ? 'dia' : 'dias'}.`, `Nothing is due today. The next question comes back in ${em} ${em === 1 ? 'day' : 'days'}.`) : L('Nada vence hoje.', 'Nothing is due today.')),
-      h('a', { class: 'btn alt mini', href: '#/revisao' }, L('Treinar mesmo assim', 'Practise anyway'))];
-  } else {
-    corpo = [h('p', {}, L('Conclua uma missão: as perguntas dela voltam aqui a partir de amanhã, em intervalos cada vez maiores.', 'Complete a mission: its questions come back here from tomorrow, at growing intervals.'))];
-  }
-  return h('section', { class: 'revisao-cartao', 'aria-labelledby': 'rev-t' },
-    h('div', { class: 'rev-corpo' }, h('h2', { id: 'rev-t' }, L('Revisão do dia', 'Daily review')), ...corpo),
-    h('div', { class: 'meta-semana' }, h('label', { for: 'meta-semana' }, L('Meta semanal (opcional)', 'Weekly goal (optional)')), sel, pontos, txt));
+  return instrumento({ classe: 'instr-meta meta-semana', desenho: moldura, titulo: h('label', { for: 'meta-semana' }, L('Diário de bordo: meta semanal', 'Logbook: weekly goal')), valor: txt, extra: [sel] });
 }
 
 export function telaRevisao(C, raiz) {

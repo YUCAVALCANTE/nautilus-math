@@ -47,6 +47,11 @@ A meta, como nos outros jogos da Code Fauna, é **avaliar a aderência à WCAG 2
 | 10. Ajuda | "Antes de começar" explica o ciclo da missão. A ementa e as aulas explicam o conteúdo fora do jogo. |
 | Estados vazios e de erro | Revisão sem perguntas explica quando elas voltam. Falha ao carregar o conteúdo mostra uma mensagem. Missão bloqueada pelo endereço volta ao mapa com aviso. |
 
+## Redesenho "o mar abstrato" (14/12/2026)
+- O mapa virou a descida pela concha (câmaras, pérolas, sifão) e o placar virou instrumentos de latão. Todo desenho tem `aria-hidden`; o que ele diz está no texto ao lado (nível, XP, dias seguidos, perguntas de hoje, meta, missões e estado de cada uma). O profundímetro continua sendo uma barra de progresso para leitores de tela.
+- O oceano de fundo (raios, neve marinha, náutilos distantes) é decorativo, fica parado com "Animações" desligado ou com "reduzir movimento", e some no alto contraste.
+- A auditoria automática segue com 0 problemas nas 24 telas, no computador, no celular e em 320 px.
+
 ## O que ainda falta
 
 1. **Leitor de tela de verdade:** NVDA, VoiceOver (macOS e iOS) e TalkBack, principalmente nos laboratórios arrastáveis e nas descrições que mudam ao vivo.
