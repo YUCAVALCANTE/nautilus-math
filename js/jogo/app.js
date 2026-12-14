@@ -6,12 +6,13 @@ import { telaDiagnostico } from './diagnostico.js';
 import * as E from './estado.js';
 import { mostrarLicao, abrirMissao } from './motor.js';
 import { nivel, xp } from './logica.js';
-import { cartaoRevisao, telaRevisao, itensDevidos } from './revisao.js';
+import { instrumentoRevisao, instrumentoMeta, telaRevisao } from './revisao.js';
 import { telaInicio, xpTotal, sequencia } from './inicio.js';
 import { secaoConquistas, calcularConquistas } from './conquistas.js';
 import { iniciarConta, botaoConta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
+import { montarOceano, instrumento, medalhao } from './mar.js';
 
 const raiz = document.getElementById('app');
 const GLIFO = { conjuntos: 'sets', vetores: 'vectors', matrizes: 'matrices' };
@@ -137,26 +138,29 @@ function statusMissao(id) {
 function telaMapa() {
   const st = E.estado();
   const travadas = C.ordem.some(id => !E.liberada(C, id));
-  const devidas = itensDevidos(C).length;
   const conq = calcularConquistas(C, st);
-  const extras = [
+  const ganhas = conq.filter(c => c.ganha).length;
+  const atalhos = [
     cursoCompleto(C) ? h('a', { class: 'btn alt mini cert-cta', href: '#/certificado' }, '🎓 ', L('Certificado', 'Certificate')) : null,
     travadas && !st.diagnostico ? h('a', { class: 'btn alt mini diag-cta', href: '#/diagnostico' }, L('Já sei um pouco: teste rápido', 'I know some: quick test')) : null,
-    h('a', { class: 'btn alt mini', href: '#/revisao' }, L('Revisão do dia', 'Daily review'), devidas ? ` · ${devidas}` : ''),
-    h('button', { class: 'btn alt mini', type: 'button', onclick: () => document.getElementById('conq-t')?.scrollIntoView({ behavior: 'smooth' }) }, L('Conquistas', 'Achievements'), ` · ${conq.filter(c => c.ganha).length}/${conq.length}`),
   ];
-  telaInicio(C, raiz, {
+  const conquistas = instrumento({
+    classe: 'instr-conq', desenho: medalhao(ganhas, conq.length),
+    titulo: L('Conquistas', 'Achievements'), valor: L(`${ganhas} de ${conq.length}`, `${ganhas} of ${conq.length}`),
+    extra: [h('a', { class: 'btn alt mini', href: '#conq-t', onclick: e => { e.preventDefault(); document.getElementById('conq-t')?.scrollIntoView({ behavior: semMov() ? 'auto' : 'smooth' }); } }, L('Ver o gabinete', 'See the cabinet'))],
+  });
+  return telaInicio(C, raiz, {
     statusMissao,
-    extrasMapa: extras,
-    depois: {
-      before: [cartaoRevisao(C)],
-      after: [secaoConquistas(C, st),
+    atalhos,
+    instrumentos: [instrumentoRevisao(C), instrumentoMeta(), conquistas],
+    depois: [secaoConquistas(C, st),
+      h('footer', { class: 'fundo-mar' },
         h('p', { class: 'rodape-jogo' }, t('rodape'), ' ', h('a', { href: 'ementa/' }, L('Ementa completa', 'Full syllabus')), ' · ',
           h('a', { href: '/code-fauna/privacidade/' + L('', '#en') }, L('Privacidade', 'Privacy')), ' · ',
-          h('a', { href: '/code-fauna/termos/' + L('', '#en') }, L('Termos de uso', 'Terms of use')))],
-    },
+          h('a', { href: '/code-fauna/termos/' + L('', '#en') }, L('Termos de uso', 'Terms of use'))))],
   });
 }
+const semMov = () => document.documentElement.classList.contains('sem-movimento');
 
 // ---------- rotas ----------
 function rota() {
@@ -192,7 +196,7 @@ function rota() {
   } else if (tela === 'revisao') {
     document.title = `${L('Revisão', 'Review')} · Nautilus.math`;
     encerrarTela = telaRevisao(C, raiz);
-  } else telaMapa();
+  } else encerrarTela = telaMapa();
   const h1 = raiz.querySelector('h1');
   // na abertura da página o foco fica no começo (o primeiro Tab leva ao "Pular para o conteúdo"); nas trocas de tela, vai ao título
   if (h1 && !primeiraTela && document.activeElement === document.body) h1.focus();
@@ -202,6 +206,7 @@ function rota() {
 
 async function iniciar() {
   E.carregar();
+  montarOceano();
   setLang(idiomaInicial());
   aplicarAjustes();
   montarTopo();
