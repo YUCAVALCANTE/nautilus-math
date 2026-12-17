@@ -173,7 +173,7 @@ function blocoTexto() {
 
 function sitemap() {
   const urls = [
-    `  <url>\n    <loc>${SITE}</loc>\n    <xhtml:link rel="alternate" hreflang="pt-BR" href="${SITE}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${SITE}?lang=en"/>\n    <lastmod>${HOJE}</lastmod>\n  </url>`,
+    `  <url>\n    <loc>${SITE}</loc>\n    <xhtml:link rel="alternate" hreflang="pt-BR" href="${SITE}"/>\n    <lastmod>${HOJE}</lastmod>\n  </url>`,
     `  <url>\n    <loc>${SITE}ementa/</loc>\n    <lastmod>${HOJE}</lastmod>\n  </url>`,
     ...ordem.map(id => `  <url>\n    <loc>${SITE}aulas/${missoes[id].seo.slug}/</loc>\n    <lastmod>${HOJE}</lastmod>\n  </url>`),
   ];
