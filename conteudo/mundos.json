@@ -49,7 +49,8 @@
    "nome": {
     "pt": "Lógica",
     "en": "Logic"
-   }
+   },
+   "lab": "logica"
   },
   {
    "numero": 3,
@@ -126,7 +127,8 @@
    "nome": {
     "pt": "Espaços",
     "en": "Spaces"
-   }
+   },
+   "lab": "espacos"
   },
   {
    "numero": 6,
@@ -151,7 +153,8 @@
    "nome": {
     "pt": "Geometria",
     "en": "Geometry"
-   }
+   },
+   "lab": "geometria"
   },
   {
    "numero": 7,
@@ -176,7 +179,8 @@
    "nome": {
     "pt": "Grafos",
     "en": "Graphs"
-   }
+   },
+   "lab": "grafos"
   },
   {
    "numero": 8,
@@ -201,7 +205,8 @@
    "nome": {
     "pt": "Mudança",
     "en": "Change"
-   }
+   },
+   "lab": "mudanca"
   },
   {
    "numero": 9,
@@ -226,7 +231,8 @@
    "nome": {
     "pt": "Otimização",
     "en": "Optimize"
-   }
+   },
+   "lab": "otimizacao"
   },
   {
    "numero": 10,
@@ -251,7 +257,8 @@
    "nome": {
     "pt": "Aproximação",
     "en": "Approximate"
-   }
+   },
+   "lab": "aproximacao"
   }
  ]
 }

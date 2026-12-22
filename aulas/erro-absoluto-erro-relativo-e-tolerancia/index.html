@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Gerado por ferramentas/gerar-paginas.mjs a partir de conteudo/missoes/erros.json. Não edite à mão. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Erro absoluto, erro relativo e tolerância: os limites de uma aproximação · Nautilus.math</title>
+<meta name="description" content="Calcule erro absoluto e relativo, entenda por que 0,1 + 0,2 não dá 0,3 no computador e escolha tolerâncias e critérios de parada. Grátis.">
+<meta name="theme-color" content="#14233A">
+<link rel="canonical" href="https://yucavalcante.com/nautilus-math/aulas/erro-absoluto-erro-relativo-e-tolerancia/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Erro absoluto, erro relativo e tolerância: os limites de uma aproximação · Nautilus.math">
+<meta property="og:description" content="Calcule erro absoluto e relativo, entenda por que 0,1 + 0,2 não dá 0,3 no computador e escolha tolerâncias e critérios de parada. Grátis.">
+<meta property="og:url" content="https://yucavalcante.com/nautilus-math/aulas/erro-absoluto-erro-relativo-e-tolerancia/">
+<meta property="og:image" content="https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Erro absoluto, erro relativo e tolerância: os limites de uma aproximação",
+  "description": "Calcule erro absoluto e relativo, entenda por que 0,1 + 0,2 não dá 0,3 no computador e escolha tolerâncias e critérios de parada. Grátis.",
+  "url": "https://yucavalcante.com/nautilus-math/aulas/erro-absoluto-erro-relativo-e-tolerancia/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Iniciante",
+  "learningResourceType": "Exercício interativo",
+  "teaches": "Erro absoluto, erro relativo e tolerância",
+  "image": "https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Matemática para programação grátis · Nautilus.math",
+    "url": "https://yucavalcante.com/nautilus-math/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="envelope topo-linha">
+    <a class="voltar-cf" href="/code-fauna/"><span aria-hidden="true">&lt;</span> Code Fauna</a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span>Nautilus<em>.math</em></span></a>
+    <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+<main id="conteudo" class="envelope aula">
+  <nav class="trilha" aria-label="Trilha"><a href="../../">Nautilus.math</a> › <span data-pt="Laboratório 10" data-en="Lab 10">Laboratório 10</span>: <span data-pt="Aproximação" data-en="Approximation">Aproximação</span></nav>
+  <h1 data-pt="Erro absoluto, erro relativo e tolerância: os limites de uma aproximação" data-en="Absolute error, relative error and tolerance: the limits of an approximation">Erro absoluto, erro relativo e tolerância: os limites de uma aproximação</h1>
+  <p class="lead" data-pt="Calcule erro absoluto e relativo, entenda por que 0,1 + 0,2 não dá 0,3 no computador e escolha tolerâncias e critérios de parada. Grátis." data-en="Compute absolute and relative error, understand why 0.1 + 0.2 isn&#39;t 0.3 on a computer and choose tolerances and stopping criteria. Free.">Calcule erro absoluto e relativo, entenda por que 0,1 + 0,2 não dá 0,3 no computador e escolha tolerâncias e critérios de parada. Grátis.</p>
+  <p class="cta"><a class="botao" href="../../#/licao/erros">▶ <span data-pt="Jogar a missão “Quanto erramos?”" data-en="Play the mission “How wrong are we?”">Jogar a missão “Quanto erramos?”</span></a></p>
+  <p class="nota"><span data-pt="Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado." data-en="Free, nothing to install and no account. Everything you can drag also works from the keyboard.">Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado.</span></p>
+
+  <section aria-labelledby="t-ideia">
+    <h2 id="t-ideia"><span data-pt="A ideia" data-en="The idea">A ideia</span></h2>
+    <p><span data-pt="O erro absoluto é |aproximação − valor real|. O erro relativo divide pelo tamanho do real: |aproximação − real| ÷ |real|, muitas vezes em porcentagem. A tolerância é o erro que aceitamos, e define quando parar. Computadores guardam números com um número finito de casas binárias, então 0,1 + 0,2 vira 0,30000000000000004. Por isso, em código, compara-se com tolerância (|a − b| &lt; 1e−9), não com igualdade exata." data-en="Absolute error is |approximation − true value|. Relative error divides by the size of the true value: |approximation − true| ÷ |true|, often as a percentage. Tolerance is the error we accept, and it decides when to stop. Computers store numbers with a finite number of binary digits, so 0.1 + 0.2 becomes 0.30000000000000004. That&#39;s why, in code, you compare with a tolerance (|a − b| &lt; 1e−9), not with exact equality.">O erro absoluto é |aproximação − valor real|. O erro relativo divide pelo tamanho do real: |aproximação − real| ÷ |real|, muitas vezes em porcentagem. A tolerância é o erro que aceitamos, e define quando parar. Computadores guardam números com um número finito de casas binárias, então 0,1 + 0,2 vira 0,30000000000000004. Por isso, em código, compara-se com tolerância (|a − b| &lt; 1e−9), não com igualdade exata.</span></p>
+  </section>
+  <section aria-labelledby="t-exemplo">
+    <h2 id="t-exemplo"><span data-pt="Exemplo resolvido" data-en="Worked example">Exemplo resolvido</span></h2>
+    <ol class="passos">
+      <li><span data-pt="π ≈ 3,14. Real: 3,14159…" data-en="π ≈ 3.14. True: 3.14159…">π ≈ 3,14. Real: 3,14159…</span></li>
+      <li><span data-pt="Erro absoluto: |3,14 − 3,14159| ≈ 0,0016." data-en="Absolute error: |3.14 − 3.14159| ≈ 0.0016.">Erro absoluto: |3,14 − 3,14159| ≈ 0,0016.</span></li>
+      <li><span data-pt="Erro relativo: 0,0016 ÷ 3,14159 ≈ 0,0005, ou 0,05%." data-en="Relative error: 0.0016 ÷ 3.14159 ≈ 0.0005, or 0.05%.">Erro relativo: 0,0016 ÷ 3,14159 ≈ 0,0005, ou 0,05%.</span></li>
+      <li><span data-pt="O mesmo erro de 0,0016 num valor perto de 0,01 seria um erro relativo de 16%: o tamanho importa." data-en="The same 0.0016 error on a value near 0.01 would be a 16% relative error: size matters.">O mesmo erro de 0,0016 num valor perto de 0,01 seria um erro relativo de 16%: o tamanho importa.</span></li>
+    </ol>
+  </section>
+  <section aria-labelledby="t-pratica">
+    <h2 id="t-pratica"><span data-pt="O que você pratica na missão" data-en="What you practise in the mission">O que você pratica na missão</span></h2>
+    <p><span data-pt="Axiom guarda a última regra da concha: toda aproximação deve dizer quanto pode estar errada. Errar 1 metro numa ponte é diferente de errar 1 metro na distância até a Lua." data-en="Axiom keeps the shell&#39;s last rule: every approximation must say how wrong it might be. Being 1 metre off on a bridge is different from being 1 metre off on the distance to the Moon.">Axiom guarda a última regra da concha: toda aproximação deve dizer quanto pode estar errada. Errar 1 metro numa ponte é diferente de errar 1 metro na distância até a Lua.</span></p>
+    <ol class="etapas">
+        <li><b data-pt="Etapa 1" data-en="Step 1">Etapa 1</b> <span class="tipo">(<span data-pt="cálculo" data-en="calculation">cálculo</span>)</span> <span data-pt="Um sensor mediu 49 m numa profundidade real de 50 m. Qual o erro relativo, em porcentagem?" data-en="A sensor measured 49 m at a true depth of 50 m. What is the relative error, as a percentage?">Um sensor mediu 49 m numa profundidade real de 50 m. Qual o erro relativo, em porcentagem?</span></li>
+        <li><b data-pt="Etapa 2" data-en="Step 2">Etapa 2</b> <span class="tipo">(<span data-pt="escolha justificada" data-en="justified choice">escolha justificada</span>)</span> <span data-pt="Delta escreveu no código: se (0,1 + 0,2 == 0,3) abre a escotilha. A escotilha não abriu. Qual é o jeito certo de comparar?" data-en="Delta wrote in the code: if (0.1 + 0.2 == 0.3) open the hatch. The hatch didn&#39;t open. What is the right way to compare?">Delta escreveu no código: se (0,1 + 0,2 == 0,3) abre a escotilha. A escotilha não abriu. Qual é o jeito certo de comparar?</span></li>
+        <li><b data-pt="Etapa 3" data-en="Step 3">Etapa 3</b> <span class="tipo">(<span data-pt="bissecção passo a passo" data-en="step-by-step bisection">bissecção passo a passo</span>)</span> <span data-pt="Aproxime √3 (a raiz de g(x) = x² − 3) em [1, 2] com tolerância 0,0625." data-en="Approximate √3 (the root of g(x) = x² − 3) on [1, 2] with tolerance 0.0625.">Aproxime √3 (a raiz de g(x) = x² − 3) em [1, 2] com tolerância 0,0625.</span></li>
+        <li><b data-pt="Transferência" data-en="Transfer">Transferência</b> <span class="tipo">(<span data-pt="cálculo" data-en="calculation">cálculo</span>)</span> <span data-pt="Uma bissecção começa em [0, 8]. Quantos passos, no mínimo, para o erro máximo (metade da largura) ficar ≤ 0,5?" data-en="A bisection starts at [0, 8]. How many steps, at least, for the maximum error (half the width) to be ≤ 0.5?">Uma bissecção começa em [0, 8]. Quantos passos, no mínimo, para o erro máximo (metade da largura) ficar ≤ 0,5?</span></li>
+    </ol>
+    <p><span data-pt="Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus." data-en="Before manipulating, you record a guess, then compare it with the result. Answers like √20 or 4.47 both count, different solutions that meet the request are accepted and hints come in three steps.">Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus.</span></p>
+  </section>
+  <p class="cta"><a class="botao" href="../../#/licao/erros">▶ <span data-pt="Jogar agora" data-en="Play now">Jogar agora</span></a></p>
+  <nav class="vizinhas" aria-label="Outras aulas">
+    <a href="../metodo-da-bisseccao-raiz-aproximada/">← <span data-pt="Método da bissecção" data-en="The bisection method">Método da bissecção</span></a>
+    <a href="../../ementa/#ementa"><span data-pt="Ver a ementa completa →" data-en="See the full syllabus →">Ver a ementa completa →</span></a>
+  </nav>
+</main>
+<footer class="rodape">
+  <div class="envelope"><p><a href="/code-fauna/">Code Fauna</a> · <span data-pt="Nautilus.math é gratuito e open source." data-en="Nautilus.math is free and open source.">Nautilus.math é gratuito e open source.</span> <a href="https://github.com/YUCAVALCANTE/nautilus-math">GitHub</a></p>
+  <p><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p></div>
+</footer>
+<script src="../../js/aula.js?v=1"></script>
+</body>
+</html>

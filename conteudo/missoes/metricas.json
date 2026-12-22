@@ -1,0 +1,374 @@
+{
+ "id": "metricas",
+ "quem": "delta",
+ "titulo": {
+  "pt": "Régua ou táxi?",
+  "en": "Ruler or taxi?"
+ },
+ "seo": {
+  "slug": "distancia-euclidiana-e-manhattan",
+  "titulo": {
+   "pt": "Distância euclidiana e distância de Manhattan (táxi), comparadas",
+   "en": "Euclidean distance and Manhattan (taxi) distance, compared"
+  },
+  "descricao": {
+   "pt": "Compare a distância em linha reta com a distância de táxi, calcule distâncias em 3 dimensões e veja quando a medida muda quem é o vizinho mais perto.",
+   "en": "Compare straight-line distance with taxi distance, compute distances in 3 dimensions and see when the measure changes who the nearest neighbour is."
+  }
+ },
+ "abertura": {
+  "pt": "Na cidade submersa, os túneis correm em grade: para o lado ou para cima, nunca na diagonal. Delta desconfia que \"o mais perto\" depende de quem mede.",
+  "en": "In the sunken city, tunnels run in a grid: sideways or up, never diagonally. Delta suspects that \"the closest\" depends on who measures."
+ },
+ "licao": {
+  "ideia": {
+   "pt": "A distância euclidiana é a da régua: d(P, Q) = √(Δx² + Δy²). A distância de táxi (ou de Manhattan) soma os desvios: |Δx| + |Δy|, como quem anda por ruas em grade. As duas são distâncias de verdade, mas medem coisas diferentes, e podem discordar sobre quem está mais perto. Em mais dimensões a ideia é a mesma, com mais termos: em 3D, √(Δx² + Δy² + Δz²).",
+   "en": "Euclidean distance is the ruler's: d(P, Q) = √(Δx² + Δy²). Taxi (or Manhattan) distance adds the gaps: |Δx| + |Δy|, like walking along grid streets. Both are real distances, but they measure different things, and they can disagree on who is closer. In more dimensions the idea is the same, with more terms: in 3D, √(Δx² + Δy² + Δz²)."
+  },
+  "exemplo": {
+   "figura": {
+    "tipo": "vetores",
+    "vetores": [
+     {
+      "nome": "3",
+      "v": [
+       3,
+       0
+      ]
+     },
+     {
+      "nome": "4",
+      "v": [
+       0,
+       4
+      ],
+      "de": [
+       3,
+       0
+      ]
+     },
+     {
+      "nome": "5",
+      "v": [
+       3,
+       4
+      ],
+      "destaque": true
+     }
+    ]
+   },
+   "passos": [
+    {
+     "pt": "A = (0, 0), B = (3, 4). Δx = 3 e Δy = 4.",
+     "en": "A = (0, 0), B = (3, 4). Δx = 3 and Δy = 4."
+    },
+    {
+     "pt": "Régua: √(9 + 16) = √25 = 5.",
+     "en": "Ruler: √(9 + 16) = √25 = 5."
+    },
+    {
+     "pt": "Táxi: 3 + 4 = 7. Pelas ruas, o caminho é mais longo.",
+     "en": "Taxi: 3 + 4 = 7. Along the streets, the way is longer."
+    },
+    {
+     "pt": "Só dão igual quando o caminho é reto num eixo (Δx = 0 ou Δy = 0).",
+     "en": "They are only equal when the path is straight along an axis (Δx = 0 or Δy = 0)."
+    }
+   ]
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Qual a distância de táxi entre (1, 1) e (4, −1)?",
+    "en": "What is the taxi distance between (1, 1) and (4, −1)?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "5",
+      "en": "5"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: |4 − 1| + |−1 − 1| = 3 + 2 = 5.",
+      "en": "Right: |4 − 1| + |−1 − 1| = 3 + 2 = 5."
+     }
+    },
+    {
+     "texto": {
+      "pt": "√13",
+      "en": "√13"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "√13 é a distância da régua. O táxi soma os desvios sem raiz.",
+      "en": "√13 is the ruler distance. The taxi adds the gaps without a root."
+     }
+    },
+    {
+     "texto": {
+      "pt": "1",
+      "en": "1"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Os desvios entram em valor absoluto: −2 conta como 2.",
+      "en": "The gaps count as absolute values: −2 counts as 2."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "tipo": "vetor",
+   "condicao": "taxi",
+   "valor": 4,
+   "comoPonto": true,
+   "fixos": [
+    {
+     "nome": "A",
+     "v": [
+      2,
+      1
+     ],
+     "ponto": true
+    }
+   ],
+   "livres": [
+    {
+     "nome": "P",
+     "inicio": [
+      2,
+      1
+     ]
+    }
+   ],
+   "mostrar": [
+    "taxi"
+   ],
+   "pedido": {
+    "pt": "Ponha P a distância de táxi 4 do marco A = (2, 1), sem ir em linha reta por um eixo: ande para o lado e para cima (ou para baixo).",
+    "en": "Place P at taxi distance 4 from marker A = (2, 1), without going straight along an axis: move sideways and up (or down)."
+   },
+   "pistas": [
+    {
+     "pt": "Táxi = |Δx| + |Δy|. Que pares de desvios somam 4?",
+     "en": "Taxi = |Δx| + |Δy|. Which pairs of gaps add up to 4?"
+    },
+    {
+     "pt": "1 + 3, 2 + 2 ou 3 + 1. Os dois desvios precisam ser diferentes de zero.",
+     "en": "1 + 3, 2 + 2 or 3 + 1. Both gaps must be non-zero."
+    },
+    {
+     "pt": "Por exemplo P = (4, 3): Δx = 2, Δy = 2.",
+     "en": "For example P = (4, 3): Δx = 2, Δy = 2."
+    }
+   ],
+   "concluir": {
+    "pt": "Todos os pontos a táxi 4 de A formam um losango, não um círculo. A forma do \"círculo\" depende da medida.",
+    "en": "All points at taxi distance 4 from A form a diamond, not a circle. The shape of the \"circle\" depends on the measure."
+   }
+  },
+  {
+   "tipo": "numero",
+   "previsao": {
+    "pergunta": {
+     "pt": "Palpite: a distância em 3D entre (1, 2, 3) e (3, 5, 9) é…",
+     "en": "Guess: the 3D distance between (1, 2, 3) and (3, 5, 9) is…"
+    },
+    "opcoes": [
+     {
+      "pt": "menor que 6",
+      "en": "less than 6"
+     },
+     {
+      "pt": "entre 6 e 10",
+      "en": "between 6 and 10"
+     },
+     {
+      "pt": "maior que 10",
+      "en": "more than 10"
+     }
+    ],
+    "resposta": 1
+   },
+   "pedido": {
+    "pt": "Em 3 dimensões: qual a distância euclidiana entre (1, 2, 3) e (3, 5, 9)?",
+    "en": "In 3 dimensions: what is the Euclidean distance between (1, 2, 3) and (3, 5, 9)?"
+   },
+   "resposta": 7,
+   "tolerancia": 0.01,
+   "erros": [
+    {
+     "valor": 11,
+     "fb": {
+      "pt": "2 + 3 + 6 = 11 é a distância de táxi. A da régua usa quadrados e raiz.",
+      "en": "2 + 3 + 6 = 11 is the taxi distance. The ruler one uses squares and a root."
+     }
+    },
+    {
+     "valor": 49,
+     "fb": {
+      "pt": "4 + 9 + 36 = 49 é o quadrado da distância. Falta a raiz.",
+      "en": "4 + 9 + 36 = 49 is the squared distance. The root is missing."
+     }
+    },
+    {
+     "valor": 3.606,
+     "fb": {
+      "pt": "Parece √13: você usou só x e y. Em 3D, z também entra.",
+      "en": "Looks like √13: you used only x and y. In 3D, z counts too."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quais são os três desvios Δx, Δy, Δz?",
+     "en": "What are the three gaps Δx, Δy, Δz?"
+    },
+    {
+     "pt": "Δ = (2, 3, 6). Eleve cada um ao quadrado e some.",
+     "en": "Δ = (2, 3, 6). Square each one and add."
+    },
+    {
+     "pt": "4 + 9 + 36 = 49; √49 = 7.",
+     "en": "4 + 9 + 36 = 49; √49 = 7."
+    }
+   ],
+   "concluir": {
+    "pt": "Mais uma dimensão, mais um termo. A fórmula cresce sem mudar de ideia.",
+    "en": "One more dimension, one more term. The formula grows without changing its idea."
+   }
+  },
+  {
+   "tipo": "vetor",
+   "condicao": "ordem_muda",
+   "comoPonto": true,
+   "quem": "nautilus",
+   "fixos": [
+    {
+     "nome": "A",
+     "v": [
+      2,
+      2
+     ],
+     "ponto": true
+    },
+    {
+     "nome": "B",
+     "v": [
+      3,
+      0
+     ],
+     "ponto": true
+    }
+   ],
+   "livres": [
+    {
+     "nome": "P",
+     "inicio": [
+      4,
+      4
+     ]
+    }
+   ],
+   "mostrar": [
+    "taxi"
+   ],
+   "pedido": {
+    "pt": "Ache um ponto P em que a régua diz \"A é o mais perto\", mas o táxi diz \"B é o mais perto\".",
+    "en": "Find a point P where the ruler says \"A is closer\", but the taxi says \"B is closer\"."
+   },
+   "pistas": [
+    {
+     "pt": "Onde a régua e o táxi mais discordam: perto dos eixos ou nas diagonais?",
+     "en": "Where do the ruler and the taxi disagree most: near the axes or on diagonals?"
+    },
+    {
+     "pt": "A está na diagonal de quem sai da origem; B está reto no eixo x. Experimente pontos perto da origem.",
+     "en": "A is diagonal from the origin; B is straight along the x axis. Try points near the origin."
+    },
+    {
+     "pt": "P = (0, 0): régua A ≈ 2,83 < B = 3; táxi A = 4 > B = 3.",
+     "en": "P = (0, 0): ruler A ≈ 2.83 < B = 3; taxi A = 4 > B = 3."
+    }
+   ],
+   "concluir": {
+    "pt": "O vizinho mais perto mudou só porque mudou a medida. Em dados, escolher a distância é uma decisão.",
+    "en": "The nearest neighbour changed only because the measure changed. With data, choosing the distance is a decision."
+   }
+  }
+ ],
+ "transferencia": {
+  "tipo": "escolha",
+  "quem": "axiom",
+  "pedido": {
+   "pt": "Um aplicativo estima quanto tempo um entregador leva a pé numa cidade de quarteirões em grade. Qual medida faz mais sentido para comparar as lojas mais próximas?",
+   "en": "An app estimates how long a courier takes on foot in a city of grid blocks. Which measure makes more sense to compare the nearest shops?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "Distância de táxi",
+     "en": "Taxi distance"
+    },
+    "ok": true,
+    "fb": {
+     "pt": "Isso: ninguém atravessa quarteirões na diagonal. O caminho real soma os desvios.",
+     "en": "Right: nobody cuts through blocks diagonally. The real path adds the gaps."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Distância euclidiana",
+     "en": "Euclidean distance"
+    },
+    "ok": false,
+    "fb": {
+     "pt": "A régua mede em linha reta, por cima dos prédios. Subestima o caminho a pé.",
+     "en": "The ruler measures in a straight line, over the buildings. It underestimates the walk."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Similaridade de cosseno",
+     "en": "Cosine similarity"
+    },
+    "ok": false,
+    "fb": {
+     "pt": "O cosseno compara direções, não separação. Duas lojas na mesma direção podem estar a distâncias bem diferentes.",
+     "en": "Cosine compares directions, not separation. Two shops in the same direction can be at very different distances."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Tanto faz: dão sempre a mesma ordem",
+     "en": "Doesn't matter: they always give the same order"
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Você acabou de achar um ponto em que a ordem muda.",
+     "en": "You just found a point where the order changes."
+    }
+   }
+  ],
+  "pistas": [
+   {
+    "pt": "Por onde o entregador anda, de fato?",
+    "en": "Where does the courier actually walk?"
+   },
+   {
+    "pt": "Pelas ruas, em grade: para o lado e para cima.",
+    "en": "Along the streets, in a grid: sideways and up."
+   },
+   {
+    "pt": "Isso é a distância de táxi: |Δx| + |Δy|.",
+    "en": "That's the taxi distance: |Δx| + |Δy|."
+   }
+  ],
+  "concluir": {
+   "pt": "A medida certa é a que descreve o fenômeno. Distância, similaridade e dimensão são escolhas de modelagem.",
+   "en": "The right measure is the one that describes the phenomenon. Distance, similarity and dimension are modelling choices."
+  }
+ }
+}

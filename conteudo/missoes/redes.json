@@ -1,0 +1,627 @@
+{
+ "id": "redes",
+ "quem": "axiom",
+ "titulo": {
+  "pt": "O método de Axiom",
+  "en": "Axiom's method"
+ },
+ "seo": {
+  "slug": "algoritmo-de-dijkstra-passo-a-passo",
+  "titulo": {
+   "pt": "Algoritmo de Dijkstra passo a passo, num grafo interativo",
+   "en": "Dijkstra's algorithm step by step, on an interactive graph"
+  },
+  "descricao": {
+   "pt": "Entenda o algoritmo de Dijkstra fixando o vértice mais barato a cada passo, veja por que ele falha com pesos negativos e recalcule rotas. Grátis.",
+   "en": "Understand Dijkstra's algorithm by fixing the cheapest vertex at each step, see why it fails with negative weights and recompute routes. Free."
+  }
+ },
+ "abertura": {
+  "pt": "Tentar todas as rotas funciona numa malha pequena. Numa rede de verdade, são bilhões. Axiom tem um método que nunca volta atrás e acha a mais barata.",
+  "en": "Trying every route works on a small web. On a real network there are billions. Axiom has a method that never backtracks and finds the cheapest one."
+ },
+ "licao": {
+  "ideia": {
+   "pt": "O algoritmo de Dijkstra guarda, para cada vértice, o menor custo conhecido até ele (começa com 0 na saída e ∞ nos outros). A cada passo, fixa o vértice não fixado de menor custo e atualiza os vizinhos: se chegar por ele for mais barato, troca o valor. Como os pesos não são negativos, um vértice fixado nunca melhora depois. Quando a chegada é fixada, o custo dela é o mínimo.",
+   "en": "Dijkstra's algorithm keeps, for each vertex, the lowest known cost to reach it (starting at 0 for the start and ∞ for the others). At each step it fixes the unfixed vertex with the lowest cost and updates its neighbours: if going through it is cheaper, it replaces the value. Since weights are not negative, a fixed vertex never improves later. When the finish is fixed, its cost is the minimum."
+  },
+  "exemplo": {
+   "figura": {
+    "tipo": "grafo",
+    "grafo": {
+     "nos": [
+      {
+       "id": "S",
+       "x": 50,
+       "y": 150,
+       "rotulo": {
+        "pt": "saída",
+        "en": "start"
+       }
+      },
+      {
+       "id": "A",
+       "x": 180,
+       "y": 55
+      },
+      {
+       "id": "B",
+       "x": 180,
+       "y": 245
+      },
+      {
+       "id": "C",
+       "x": 320,
+       "y": 55
+      },
+      {
+       "id": "D",
+       "x": 320,
+       "y": 245
+      },
+      {
+       "id": "T",
+       "x": 430,
+       "y": 150,
+       "rotulo": {
+        "pt": "chegada",
+        "en": "finish"
+       }
+      }
+     ],
+     "arestas": [
+      [
+       "S",
+       "A",
+       4
+      ],
+      [
+       "S",
+       "B",
+       1
+      ],
+      [
+       "B",
+       "A",
+       2
+      ],
+      [
+       "A",
+       "C",
+       5
+      ],
+      [
+       "B",
+       "D",
+       8
+      ],
+      [
+       "C",
+       "D",
+       1
+      ],
+      [
+       "C",
+       "T",
+       2
+      ],
+      [
+       "D",
+       "T",
+       2
+      ],
+      [
+       "A",
+       "D",
+       6
+      ]
+     ]
+    },
+    "destacar": [
+     "S",
+     "B",
+     "A"
+    ]
+   },
+   "passos": [
+    {
+     "pt": "Início: S = 0; todos os outros = ∞.",
+     "en": "Start: S = 0; all others = ∞."
+    },
+    {
+     "pt": "Fixa S. Vizinhos: A = 4, B = 1.",
+     "en": "Fix S. Neighbours: A = 4, B = 1."
+    },
+    {
+     "pt": "O menor não fixado é B (1). Fixa B. Por B: A = 1 + 2 = 3 (melhor que 4); D = 1 + 8 = 9.",
+     "en": "The lowest unfixed is B (1). Fix B. Via B: A = 1 + 2 = 3 (better than 4); D = 1 + 8 = 9."
+    },
+    {
+     "pt": "Fixa A (3). Por A: C = 3 + 5 = 8; D continua 9 (3 + 6 = 9). E assim por diante até T.",
+     "en": "Fix A (3). Via A: C = 3 + 5 = 8; D stays 9 (3 + 6 = 9). And so on until T."
+    }
+   ]
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Depois de fixar S, qual vértice o Dijkstra fixa em seguida?",
+    "en": "After fixing S, which vertex does Dijkstra fix next?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "B, com custo 1",
+      "en": "B, with cost 1"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: é o não fixado de menor custo conhecido.",
+      "en": "Right: it's the unfixed vertex with the lowest known cost."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A, que vem primeiro no alfabeto",
+      "en": "A, which comes first alphabetically"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A ordem do nome não importa: o critério é o menor custo.",
+      "en": "Name order doesn't matter: the criterion is the lowest cost."
+     }
+    },
+    {
+     "texto": {
+      "pt": "T, a chegada",
+      "en": "T, the finish"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "T ainda vale ∞: nenhuma aresta de S chega nele.",
+      "en": "T is still ∞: no edge from S reaches it."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "tipo": "numero",
+   "figura": {
+    "tipo": "grafo",
+    "grafo": {
+     "nos": [
+      {
+       "id": "S",
+       "x": 50,
+       "y": 150,
+       "rotulo": {
+        "pt": "saída",
+        "en": "start"
+       }
+      },
+      {
+       "id": "A",
+       "x": 180,
+       "y": 55
+      },
+      {
+       "id": "B",
+       "x": 180,
+       "y": 245
+      },
+      {
+       "id": "C",
+       "x": 320,
+       "y": 55
+      },
+      {
+       "id": "D",
+       "x": 320,
+       "y": 245
+      },
+      {
+       "id": "T",
+       "x": 430,
+       "y": 150,
+       "rotulo": {
+        "pt": "chegada",
+        "en": "finish"
+       }
+      }
+     ],
+     "arestas": [
+      [
+       "S",
+       "A",
+       4
+      ],
+      [
+       "S",
+       "B",
+       1
+      ],
+      [
+       "B",
+       "A",
+       2
+      ],
+      [
+       "A",
+       "C",
+       5
+      ],
+      [
+       "B",
+       "D",
+       8
+      ],
+      [
+       "C",
+       "D",
+       1
+      ],
+      [
+       "C",
+       "T",
+       2
+      ],
+      [
+       "D",
+       "T",
+       2
+      ],
+      [
+       "A",
+       "D",
+       6
+      ]
+     ]
+    }
+   },
+   "pedido": {
+    "pt": "Qual é o menor custo de S até A?",
+    "en": "What is the lowest cost from S to A?"
+   },
+   "resposta": 3,
+   "tolerancia": 0,
+   "erros": [
+    {
+     "valor": 4,
+     "fb": {
+      "pt": "4 é a aresta direta S–A. Mas S → B → A custa 1 + 2.",
+      "en": "4 is the direct edge S–A. But S → B → A costs 1 + 2."
+     }
+    },
+    {
+     "valor": 2,
+     "fb": {
+      "pt": "2 é só o peso de B–A. Falta chegar até B.",
+      "en": "2 is only the weight of B–A. You still need to reach B."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Há só uma rota de S até A?",
+     "en": "Is there only one route from S to A?"
+    },
+    {
+     "pt": "Compare S → A (4) com S → B → A.",
+     "en": "Compare S → A (4) with S → B → A."
+    },
+    {
+     "pt": "1 + 2 = 3 < 4.",
+     "en": "1 + 2 = 3 < 4."
+    }
+   ],
+   "concluir": {
+    "pt": "A = 3: foi exatamente a atualização que o Dijkstra fez ao fixar B.",
+    "en": "A = 3: exactly the update Dijkstra made when fixing B."
+   }
+  },
+  {
+   "tipo": "grafo",
+   "grafo": {
+    "nos": [
+     {
+      "id": "S",
+      "x": 50,
+      "y": 150,
+      "rotulo": {
+       "pt": "saída",
+       "en": "start"
+      }
+     },
+     {
+      "id": "A",
+      "x": 180,
+      "y": 55
+     },
+     {
+      "id": "B",
+      "x": 180,
+      "y": 245
+     },
+     {
+      "id": "C",
+      "x": 320,
+      "y": 55
+     },
+     {
+      "id": "D",
+      "x": 320,
+      "y": 245
+     },
+     {
+      "id": "T",
+      "x": 430,
+      "y": 150,
+      "rotulo": {
+       "pt": "chegada",
+       "en": "finish"
+      }
+     }
+    ],
+    "arestas": [
+     [
+      "S",
+      "A",
+      4
+     ],
+     [
+      "S",
+      "B",
+      1
+     ],
+     [
+      "B",
+      "A",
+      2
+     ],
+     [
+      "A",
+      "C",
+      5
+     ],
+     [
+      "B",
+      "D",
+      8
+     ],
+     [
+      "C",
+      "D",
+      1
+     ],
+     [
+      "C",
+      "T",
+      2
+     ],
+     [
+      "D",
+      "T",
+      2
+     ],
+     [
+      "A",
+      "D",
+      6
+     ]
+    ]
+   },
+   "origem": "S",
+   "destino": "T",
+   "previsao": {
+    "pergunta": {
+     "pt": "Palpite numérico: quanto custa a rota mais barata de S até T?",
+     "en": "Numeric guess: how much does the cheapest route from S to T cost?"
+    },
+    "resposta": 10
+   },
+   "pedido": {
+    "pt": "Monte a rota mais barata de S até T. Se quiser, faça a tabela do Dijkstra num papel antes.",
+    "en": "Build the cheapest route from S to T. If you like, do Dijkstra's table on paper first."
+   },
+   "pistas": [
+    {
+     "pt": "Use os custos que você já sabe: B = 1, A = 3.",
+     "en": "Use the costs you already know: B = 1, A = 3."
+    },
+    {
+     "pt": "De A: C = 8. De C, T fica a 2.",
+     "en": "From A: C = 8. From C, T is 2 away."
+    },
+    {
+     "pt": "S → B → A → C → T: 1 + 2 + 5 + 2 = 10.",
+     "en": "S → B → A → C → T: 1 + 2 + 5 + 2 = 10."
+    }
+   ],
+   "concluir": {
+    "pt": "Custo 10. O método fixou B, A, C e só então T, sempre pelo mais barato.",
+    "en": "Cost 10. The method fixed B, A, C and only then T, always by the cheapest."
+   }
+  },
+  {
+   "tipo": "escolha",
+   "quem": "delta",
+   "pedido": {
+    "pt": "Delta pergunta: e se um túnel tivesse peso −5 (uma corrente que devolve energia)?",
+    "en": "Delta asks: what if a tunnel had weight −5 (a current that gives energy back)?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O Dijkstra pode errar: ele fixa vértices achando que ninguém os barateia depois",
+      "en": "Dijkstra may fail: it fixes vertices assuming nothing makes them cheaper later"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: com peso negativo, um caminho que parecia caro pode virar o mais barato depois que o vértice já foi fixado. Outros algoritmos (como Bellman-Ford) tratam esse caso.",
+      "en": "Right: with a negative weight, a path that looked expensive can become the cheapest after the vertex was already fixed. Other algorithms (like Bellman-Ford) handle this case."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada muda: o método funciona com qualquer peso",
+      "en": "Nothing changes: the method works with any weight"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A garantia do Dijkstra depende de pesos não negativos.",
+      "en": "Dijkstra's guarantee depends on non-negative weights."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O algoritmo trava e não responde",
+      "en": "The algorithm freezes and gives no answer"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ele responde, mas pode responder errado. Isso é pior: parece certo.",
+      "en": "It answers, but it may answer wrong. That's worse: it looks right."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual é a suposição que permite fixar um vértice para sempre?",
+     "en": "What assumption allows fixing a vertex forever?"
+    },
+    {
+     "pt": "Que nenhum caminho que passa por outros vértices vai ficar mais barato depois.",
+     "en": "That no path through other vertices will become cheaper later."
+    },
+    {
+     "pt": "Com peso negativo isso pode acontecer: o fixado pode estar errado.",
+     "en": "With a negative weight that can happen: the fixed one may be wrong."
+    }
+   ],
+   "concluir": {
+    "pt": "Todo algoritmo tem condições de validade. Conhecer a do Dijkstra é saber quando não usá-lo.",
+    "en": "Every algorithm has validity conditions. Knowing Dijkstra's is knowing when not to use it."
+   }
+  }
+ ],
+ "transferencia": {
+  "tipo": "grafo",
+  "grafo": {
+   "nos": [
+    {
+     "id": "S",
+     "x": 50,
+     "y": 150,
+     "rotulo": {
+      "pt": "saída",
+      "en": "start"
+     }
+    },
+    {
+     "id": "A",
+     "x": 180,
+     "y": 55
+    },
+    {
+     "id": "B",
+     "x": 180,
+     "y": 245
+    },
+    {
+     "id": "C",
+     "x": 320,
+     "y": 55
+    },
+    {
+     "id": "D",
+     "x": 320,
+     "y": 245
+    },
+    {
+     "id": "T",
+     "x": 430,
+     "y": 150,
+     "rotulo": {
+      "pt": "chegada",
+      "en": "finish"
+     }
+    }
+   ],
+   "arestas": [
+    [
+     "S",
+     "A",
+     4
+    ],
+    [
+     "S",
+     "B",
+     1
+    ],
+    [
+     "B",
+     "A",
+     2
+    ],
+    [
+     "A",
+     "C",
+     5
+    ],
+    [
+     "B",
+     "D",
+     8
+    ],
+    [
+     "C",
+     "D",
+     1
+    ],
+    [
+     "C",
+     "T",
+     2
+    ],
+    [
+     "D",
+     "T",
+     2
+    ],
+    [
+     "A",
+     "D",
+     6
+    ]
+   ]
+  },
+  "origem": "S",
+  "destino": "T",
+  "evitar": [
+   "A"
+  ],
+  "pedido": {
+   "pt": "A estação A entrou em manutenção. Recalcule: qual a rota mais barata de S até T sem passar por A?",
+   "en": "Station A is under maintenance. Recompute: what is the cheapest route from S to T without going through A?"
+  },
+  "pistas": [
+   {
+    "pt": "Sem A, como se sai de B?",
+    "en": "Without A, how do you leave B?"
+   },
+   {
+    "pt": "Só por B–D (8). De D, compare ir direto a T (2) ou por C (1 + 2).",
+    "en": "Only via B–D (8). From D, compare going straight to T (2) or via C (1 + 2)."
+   },
+   {
+    "pt": "S → B → D → T: 1 + 8 + 2 = 11.",
+    "en": "S → B → D → T: 1 + 8 + 2 = 11."
+   }
+  ],
+  "concluir": {
+   "pt": "Custo 11. Rede mudou, tabela refeita, nova rota. É o que roteadores fazem.",
+   "en": "Cost 11. The network changed, the table was redone, a new route. That's what routers do."
+  }
+ }
+}

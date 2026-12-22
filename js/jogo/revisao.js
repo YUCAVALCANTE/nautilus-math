@@ -4,7 +4,7 @@
 import { t, tx, L, getLang } from './i18n.js';
 import { h, anunciar, limpar, fala, retorno, escolha } from './ui.js';
 import * as E from './estado.js';
-import { figura } from './interativos.js';
+import { figura } from './oficinas.js';
 import { lerNumero, perto } from './logica.js';
 import { blocoPistas } from './motor.js';
 import { ev } from './metricas.js';

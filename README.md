@@ -16,21 +16,30 @@ Um mundo abstrato que muda de forma à medida que relações matemáticas são d
 | III · Estruturas | 06 Geometry, 07 Graphs, 08 Change |
 | IV · Otimização | 09 Optimize, 10 Approximate |
 
-Cada missão segue cinco etapas: observar, prever, manipular, comparar com a definição e justificar com um caso novo. O MVP cobre 01 Sets, 03 Vectors e 04 Matrices (transformações em 2D).
+Cada missão segue cinco etapas: observar, prever, manipular, comparar com a definição e justificar com um caso novo. Os dez mundos estão jogáveis.
 
-## O MVP jogável
+## O jogo
 
-Três laboratórios, seis missões, cada uma com lição (ideia, exemplo resolvido passo a passo e uma pergunta para conferir), quatro ou cinco etapas e uma transferência sem cópia:
+Dez laboratórios (um por mundo), vinte missões, cada uma com lição (ideia, exemplo resolvido passo a passo e uma pergunta para conferir), etapas e uma transferência sem cópia, e um projeto final:
 
 | Laboratório | Missões |
 | --- | --- |
 | 1 · Conjuntos | Cardumes que se cruzam (união, interseção, inclusão e exclusão) · Regiões da concha (diferença, complemento, De Morgan) |
-| 2 · Vetores | Correntes (soma, norma, desigualdade triangular) · O mapa de similaridades (distância, produto escalar, cosseno, vetor nulo) |
-| 3 · Matrizes | A concha se transforma (î e ĵ, espelho, cisalhamento, giro, determinante) · A ordem importa (composição, AB ≠ BA) |
+| 2 · Lógica | Tabelas-verdade (conectivos, implicação, contraexemplo, equivalência) · Ordem importa? (princípio multiplicativo, arranjos, combinações) |
+| 3 · Vetores | Correntes (soma, norma, desigualdade triangular) · O mapa de similaridades (distância, produto escalar, cosseno, vetor nulo) |
+| 4 · Matrizes | A concha se transforma (î e ĵ, espelho, cisalhamento, giro, determinante) · A ordem importa (composição, AB ≠ BA) |
+| 5 · Espaços | Outras réguas (base, coordenadas, dimensão) · Régua ou táxi? (distância euclidiana × Manhattan, 3D, vizinho mais próximo) |
+| 6 · Geometria | Cabos que se cruzam (produto vetorial, orientação, interseção, casos-limite) · Entre duas antenas (mediatriz, distância ponto-reta, colineares) |
+| 7 · Grafos | A rota de menor custo (pesos, menos arestas ≠ menor custo) · O método de Axiom (Dijkstra, pesos negativos, recálculo) |
+| 8 · Mudança | Valor e taxa (taxa média, tangente, derivada) · Descer o vale (mínimo, f′ = 0, descida do gradiente, passo grande demais) |
+| 9 · Otimização | A região viável (restrições, viabilidade, objetivo, cantos) · O canto mais barato (minimizar, ≥ em ≤, restrições ativas) |
+| 10 · Aproximação | Cortar ao meio (bissecção, tolerância, critério de parada) · Quanto erramos? (erro absoluto e relativo, ponto flutuante) |
+
+Projeto final (GDD): escolher um problema de geometria (antenas, liga com Tern.net), grafos (rotas de pacotes, Tern.net) ou otimização (plano de coleta, Sepia.lab); passar por representação formal, cálculo, visualização com hipótese, caso-limite e limitações; e escrever um relatório que fica salvo e pode ser impresso.
 
 As escolhas de didática vêm de pesquisa: falha produtiva (prever antes de ver), integração intrínseca (a matemática é a própria mecânica), manipulação direta com alternativa numérica, exemplos resolvidos com revelação gradual, pistas em três degraus e revisão espaçada. Os laboratórios aceitam qualquer solução válida e explicam o erro mais comum de cada conta.
 
-Tem também: conta opcional da Code Fauna (Google, GitHub ou Microsoft) com progresso na nuvem, certificado com código e QR (sigla NMT) para quem conclui as seis missões, conquistas, meta semanal, PT/EN, texto maior, alto contraste, animações desligáveis e uma página de aula por missão para busca (`aulas/`).
+Tem também: conta opcional da Code Fauna (Google, GitHub ou Microsoft) com progresso na nuvem, certificado com código e QR (sigla NMT, 12 horas) para quem conclui as vinte missões e o projeto final, conquistas, meta semanal, PT/EN, texto maior, alto contraste, animações desligáveis e uma página de aula por missão para busca (`aulas/`).
 
 A referência oficial é o GDD v1.0 e o documento mestre v2.0, no [hub da Code Fauna](https://github.com/YUCAVALCANTE/code-fauna/tree/main/docs).
 
@@ -39,15 +48,18 @@ A referência oficial é o GDD v1.0 e o documento mestre v2.0, no [hub da Code F
 ```
 index.html                 o jogo, que abre direto no endereço como no Coral e no Silk (módulos em js/jogo/, estilo em css/jogo.css)
 ementa/index.html          a ementa (CSP sem scripts nem estilos inline)
-conteudo/mundos.json       os dez mundos do GDD (os que têm "lab" são jogáveis)
+conteudo/mundos.json       os dez mundos do GDD, cada um com o seu laboratório
+conteudo/projeto.json      os três problemas do projeto final e as perguntas do relatório
 404.html                   página de erro do GitHub Pages
 manifest.webmanifest       nome, cores e ícones para instalar no celular
 css/nautilus.css           identidade visual (azul profundo, dourado, bruma, verde-mar, marfim)
 js/arte.js                 arte generativa: concha, glifos dos 10 mundos, personagens, missões
 js/nautilus.js             idioma PT/EN, animações pausáveis, controle da concha, revelação ao rolar
 jogar/index.html           redireciona os links antigos para o jogo
-js/jogo/logica.js          regras puras: conjuntos, vetores, matrizes, leitura de números, níveis
-js/jogo/interativos.js     laboratórios: diagrama de Venn, grade de vetores, concha com matrizes e cartas
+js/jogo/logica.js          regras puras: conjuntos, lógica, contagem, vetores, matrizes, geometria, grafos, derivadas, otimização, bissecção
+js/jogo/interativos.js     laboratórios: diagrama de Venn, grade de vetores (e pontos/segmentos), concha com matrizes e cartas
+js/jogo/oficinas.js        laboratórios: tabela-verdade, grafo com pesos, curva com tangente, região viável, bissecção
+js/jogo/projeto.js         projeto final: escolha do problema, etapas no motor das missões e relatório
 js/jogo/motor.js           lição e fluxo da missão (palpite, manipulação, conferência, pistas, transferência)
 js/jogo/                   também: mapa (app), progresso (estado), revisão, conquistas, conta, certificado, métricas
 conteudo/                  laboratórios e missões em JSON, PT e EN
@@ -57,7 +69,7 @@ img/icone.svg              ícone (gerado por ferramentas/gerar_icone.py)
 img/*.png                  favicon, ícones do app e imagem de compartilhamento (ferramentas/gerar_imagens.js)
 fontes/                    Cormorant Garamond, Manrope e JetBrains Mono (SIL OFL, servidas localmente)
 testes/e2e.js              testes da ementa no Chromium: idioma, acessibilidade, celular, movimento reduzido, 404
-testes/jogo.e2e.cjs        joga as 6 missões de ponta a ponta, mais revisão, certificado, teclado, celular e axe
+testes/jogo.e2e.cjs        joga as 20 missões e os 3 projetos finais de ponta a ponta, mais revisão, certificado, teclado, celular e axe
 testes/*.test.mjs          regras de matemática e conferência do conteúdo (node --test)
 docs/github/               ruleset sugerido para proteger a main
 ```

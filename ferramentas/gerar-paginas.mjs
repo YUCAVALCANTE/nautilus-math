@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://yucavalcante.com/nautilus-math/';
-const HOJE = process.env.DATA_SITEMAP || '2026-12-12';
+const HOJE = process.env.DATA_SITEMAP || '2026-12-22';
 const verificar = process.argv.includes('--verificar');
 
 const ler = p => JSON.parse(fs.readFileSync(path.join(RAIZ, p), 'utf8'));
@@ -26,6 +26,9 @@ const TIPO = {
   escolha: { pt: 'escolha justificada', en: 'justified choice' }, numero: { pt: 'cálculo', en: 'calculation' },
   venn: { pt: 'diagrama de Venn interativo', en: 'interactive Venn diagram' }, vetor: { pt: 'vetores na grade', en: 'vectors on the grid' },
   matriz: { pt: 'transformação da concha', en: 'shell transformation' },
+  tabela: { pt: 'tabela-verdade interativa', en: 'interactive truth table' }, grafo: { pt: 'rota num grafo com pesos', en: 'route on a weighted graph' },
+  curva: { pt: 'ponto deslizante sobre a curva', en: 'point sliding along the curve' }, regiao: { pt: 'candidato na região viável', en: 'candidate in the feasible region' },
+  iteracao: { pt: 'bissecção passo a passo', en: 'step-by-step bisection' },
 };
 
 const pendencias = [];
@@ -148,7 +151,7 @@ function blocoLd() {
     '@context': 'https://schema.org', '@type': 'Course',
     name: 'Matemática para programação grátis · Nautilus.math',
     alternateName: 'Nautilus.math · Code Fauna',
-    description: 'Matemática computacional jogando: conjuntos, vetores e matrizes com laboratórios interativos, previsões antes de calcular e pistas em degraus. Três laboratórios e seis missões no ar; dez mundos planejados.',
+    description: 'Matemática computacional jogando: conjuntos, lógica, vetores, matrizes, espaços, geometria, grafos, derivadas, otimização e métodos numéricos, com laboratórios interativos, previsões antes de calcular e pistas em degraus. Dez mundos, vinte missões e um projeto final.',
     url: SITE, inLanguage: ['pt-BR', 'en'], isAccessibleForFree: true, educationalLevel: 'Iniciante',
     teaches: ['conjuntos', 'união e interseção', 'Leis de De Morgan', 'vetores', 'norma', 'produto escalar', 'similaridade de cosseno', 'matrizes', 'transformações lineares', 'determinante', 'composição de transformações'],
     image: `${SITE}img/og-nautilus-math.png`,

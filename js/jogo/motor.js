@@ -4,7 +4,7 @@ import { t, tx, L, getLang } from './i18n.js';
 import { h, anunciar, limpar, fala, retorno, escolha, retrato, player, chip } from './ui.js';
 import { som } from './audio.js';
 import * as E from './estado.js';
-import { LABS, figura } from './interativos.js';
+import { LABS, figura } from './oficinas.js';
 import { ev } from './metricas.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 import { lerNumero, perto, fmt, nivel, xp } from './logica.js';
@@ -41,6 +41,7 @@ const previsaoCerta = (pv, valor) => pv.opcoes ? valor === pv.resposta : perto(v
 // ---------- lição ----------
 // Em tela focada, um passo por vez (abertura → nova ideia → exemplo resolvido → confira), como no Silk.
 export function mundoDe(C, id) {
+  if (C.projeto?.problemas.some(p => p.id === id)) return L('Projeto final', 'Final project');
   const lab = C.labs.find(l => l.missoes.includes(id));
   const m = (C.mundos || []).find(w => w.lab === lab?.id);
   return m ? `${L('Mundo', 'World')} ${m.numero} · ${tx(m.nome)}` : tx(lab?.nome || { pt: '', en: '' });

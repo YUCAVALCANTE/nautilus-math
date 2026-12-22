@@ -1,0 +1,307 @@
+{
+ "id": "inclinacao",
+ "quem": "nautilus",
+ "titulo": {
+  "pt": "Valor e taxa",
+  "en": "Value and rate"
+ },
+ "seo": {
+  "slug": "derivada-inclinacao-e-taxa-de-variacao",
+  "titulo": {
+   "pt": "Derivada como inclinação: taxa média e taxa instantânea, jogando",
+   "en": "The derivative as slope: average and instantaneous rate, by playing"
+  },
+  "descricao": {
+   "pt": "Deslize um ponto sobre a curva, veja a reta tangente e entenda a diferença entre o valor de uma função e a sua taxa de variação. Cálculo grátis.",
+   "en": "Slide a point along a curve, watch the tangent line and understand the difference between a function's value and its rate of change. Free calculus."
+  }
+ },
+ "abertura": {
+  "pt": "Nautilus sobe da câmara 8 por uma rampa curva. Em cada ponto ele quer saber duas coisas diferentes: a que altura está, e quão íngreme está a subida ali.",
+  "en": "Nautilus climbs out of chamber 8 along a curved ramp. At each point he wants to know two different things: how high he is, and how steep the climb is right there."
+ },
+ "licao": {
+  "ideia": {
+   "pt": "O valor f(x) é a altura da curva. A taxa de variação diz quão rápido a altura muda. A taxa média entre a e b é (f(b) − f(a)) ÷ (b − a): a inclinação da reta secante que liga os dois pontos. Aproximando b de a, a secante vira a reta tangente, e sua inclinação é a derivada f′(a): a taxa naquele instante. Para potências, há um atalho: a derivada de c·xⁿ é n·c·xⁿ⁻¹ (de x²/4, por exemplo, é x/2). Valor alto não significa taxa alta, e vice-versa.",
+   "en": "The value f(x) is the curve's height. The rate of change says how fast the height changes. The average rate between a and b is (f(b) − f(a)) ÷ (b − a): the slope of the secant line joining the two points. As b approaches a, the secant becomes the tangent line, and its slope is the derivative f′(a): the rate at that instant. For powers there is a shortcut: the derivative of c·xⁿ is n·c·xⁿ⁻¹ (of x²/4, for example, it is x/2). A high value doesn't mean a high rate, and vice versa."
+  },
+  "exemplo": {
+   "figura": {
+    "tipo": "curva",
+    "coef": [
+     0,
+     0,
+     0.25
+    ],
+    "x": [
+     -4,
+     4
+    ],
+    "y": [
+     -1,
+     5
+    ],
+    "ponto": 2,
+    "de": 0
+   },
+   "passos": [
+    {
+     "pt": "f(x) = x²/4. Em x = 2, o valor é f(2) = 4/4 = 1.",
+     "en": "f(x) = x²/4. At x = 2, the value is f(2) = 4/4 = 1."
+    },
+    {
+     "pt": "Taxa média de 0 a 2: (f(2) − f(0)) ÷ (2 − 0) = (1 − 0) ÷ 2 = 0,5. É a inclinação da secante tracejada.",
+     "en": "Average rate from 0 to 2: (f(2) − f(0)) ÷ (2 − 0) = (1 − 0) ÷ 2 = 0.5. It's the slope of the dashed secant."
+    },
+    {
+     "pt": "Derivada: f′(x) = x/2, então f′(2) = 1. É a inclinação da tangente dourada.",
+     "en": "Derivative: f′(x) = x/2, so f′(2) = 1. It's the slope of the golden tangent."
+    },
+    {
+     "pt": "Valor 1, taxa média 0,5, taxa instantânea 1: três números, três perguntas diferentes.",
+     "en": "Value 1, average rate 0.5, instantaneous rate 1: three numbers, three different questions."
+    }
+   ]
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "f(3) = 2,25 e f′(3) = 1,5. O que o 1,5 diz?",
+    "en": "f(3) = 2.25 and f′(3) = 1.5. What does 1.5 say?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Que perto de x = 3 a curva sobe cerca de 1,5 para cada 1 em x",
+      "en": "That near x = 3 the curve rises about 1.5 for each 1 in x"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a derivada é a inclinação ali, uma taxa (altura por unidade de x).",
+      "en": "Right: the derivative is the slope there, a rate (height per unit of x)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Que a altura em x = 3 é 1,5",
+      "en": "That the height at x = 3 is 1.5"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A altura é f(3) = 2,25. O 1,5 é a taxa, não o valor.",
+      "en": "The height is f(3) = 2.25. The 1.5 is the rate, not the value."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Que a curva sobe 1,5 no total de 0 a 3",
+      "en": "That the curve rises 1.5 in total from 0 to 3"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "De 0 a 3 ela sobe 2,25. A derivada fala do instante, não do total.",
+      "en": "From 0 to 3 it rises 2.25. The derivative is about the instant, not the total."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "tipo": "curva",
+   "coef": [
+    0,
+    0,
+    0.25
+   ],
+   "x": [
+    -4,
+    4
+   ],
+   "y": [
+    -1,
+    5
+   ],
+   "condicao": "taxa_media",
+   "de": 0,
+   "valor": 0.5,
+   "inicio": 4,
+   "pedido": {
+    "pt": "O marco fixo está em x = 0. Leve o ponto até onde a taxa média entre o marco e o ponto (a inclinação da secante tracejada) vale 0,5.",
+    "en": "The fixed marker is at x = 0. Move the point to where the average rate between the marker and the point (the dashed secant's slope) is 0.5."
+   },
+   "pistas": [
+    {
+     "pt": "A taxa média é (f(x) − f(0)) ÷ (x − 0). Com f(x) = x²/4, a que isso se simplifica?",
+     "en": "The average rate is (f(x) − f(0)) ÷ (x − 0). With f(x) = x²/4, what does that simplify to?"
+    },
+    {
+     "pt": "(x²/4) ÷ x = x/4. Para dar 0,5…",
+     "en": "(x²/4) ÷ x = x/4. For it to be 0.5…"
+    },
+    {
+     "pt": "x/4 = 0,5, então x = 2.",
+     "en": "x/4 = 0.5, so x = 2."
+    }
+   ],
+   "concluir": {
+    "pt": "Em x = 2 a secante tem inclinação 0,5, mas a tangente ali tem 1. Média e instante são coisas diferentes.",
+    "en": "At x = 2 the secant has slope 0.5, but the tangent there has 1. Average and instant are different things."
+   }
+  },
+  {
+   "tipo": "curva",
+   "coef": [
+    0,
+    0,
+    0.25
+   ],
+   "x": [
+    -4,
+    4
+   ],
+   "y": [
+    -1,
+    5
+   ],
+   "condicao": "inclinacao",
+   "valor": -1.5,
+   "inicio": 1,
+   "previsao": {
+    "pergunta": {
+     "pt": "Onde a inclinação vale −1,5 (descendo)?",
+     "en": "Where is the slope −1.5 (going down)?"
+    },
+    "opcoes": [
+     {
+      "pt": "à esquerda de 0",
+      "en": "left of 0"
+     },
+     {
+      "pt": "em x = 0",
+      "en": "at x = 0"
+     },
+     {
+      "pt": "à direita de 0",
+      "en": "right of 0"
+     }
+    ],
+    "resposta": 0
+   },
+   "pedido": {
+    "pt": "Agora a taxa instantânea: leve o ponto até onde a tangente tem inclinação −1,5.",
+    "en": "Now the instantaneous rate: move the point to where the tangent has slope −1.5."
+   },
+   "pistas": [
+    {
+     "pt": "Inclinação negativa: a curva desce. De que lado ela desce?",
+     "en": "Negative slope: the curve goes down. On which side does it go down?"
+    },
+    {
+     "pt": "f′(x) = x/2. Resolva x/2 = −1,5.",
+     "en": "f′(x) = x/2. Solve x/2 = −1.5."
+    },
+    {
+     "pt": "x = −3.",
+     "en": "x = −3."
+    }
+   ],
+   "concluir": {
+    "pt": "Em x = −3 a curva está alta (f = 2,25) e descendo: valor positivo, taxa negativa.",
+    "en": "At x = −3 the curve is high (f = 2.25) and going down: positive value, negative rate."
+   }
+  },
+  {
+   "tipo": "curva",
+   "coef": [
+    0,
+    0,
+    0.25
+   ],
+   "x": [
+    -4,
+    4
+   ],
+   "y": [
+    -1,
+    5
+   ],
+   "condicao": "valor",
+   "valor": 4,
+   "inicio": 0,
+   "quem": "delta",
+   "pedido": {
+    "pt": "Delta testa a diferença: leve o ponto até onde a altura f(x) vale 4. Repare na inclinação lá.",
+    "en": "Delta tests the difference: move the point to where the height f(x) is 4. Notice the slope there."
+   },
+   "pistas": [
+    {
+     "pt": "Agora o pedido é o valor, não a taxa.",
+     "en": "Now the request is the value, not the rate."
+    },
+    {
+     "pt": "x²/4 = 4, então x² = 16.",
+     "en": "x²/4 = 4, so x² = 16."
+    },
+    {
+     "pt": "x = 4 ou x = −4.",
+     "en": "x = 4 or x = −4."
+    }
+   ],
+   "concluir": {
+    "pt": "Altura 4, inclinação ±2. O mesmo ponto tem um valor e uma taxa, e uma não diz a outra.",
+    "en": "Height 4, slope ±2. The same point has a value and a rate, and one doesn't tell you the other."
+   }
+  }
+ ],
+ "transferencia": {
+  "tipo": "numero",
+  "quem": "axiom",
+  "pedido": {
+   "pt": "g(x) = 3x². Use o atalho das potências: quanto vale a taxa instantânea g′(3)?",
+   "en": "g(x) = 3x². Use the power shortcut: what is the instantaneous rate g′(3)?"
+  },
+  "resposta": 18,
+  "tolerancia": 0,
+  "erros": [
+   {
+    "valor": 27,
+    "fb": {
+     "pt": "27 é g(3), o valor. O pedido é a taxa: g′(x) = 2·3·x.",
+     "en": "27 is g(3), the value. The request is the rate: g′(x) = 2·3·x."
+    }
+   },
+   {
+    "valor": 6,
+    "fb": {
+     "pt": "6 é o coeficiente de g′(x) = 6x. Falta pôr x = 3.",
+     "en": "6 is the coefficient of g′(x) = 6x. You still need to put x = 3."
+    }
+   },
+   {
+    "valor": 9,
+    "fb": {
+     "pt": "3·3 = 9 esquece de descer o expoente: a derivada de 3x² é 2·3·x.",
+     "en": "3·3 = 9 forgets to bring the exponent down: the derivative of 3x² is 2·3·x."
+    }
+   }
+  ],
+  "pistas": [
+   {
+    "pt": "Atalho: a derivada de c·xⁿ é n·c·xⁿ⁻¹. Quem são c e n?",
+    "en": "Shortcut: the derivative of c·xⁿ is n·c·xⁿ⁻¹. What are c and n?"
+   },
+   {
+    "pt": "c = 3, n = 2: g′(x) = 6x.",
+    "en": "c = 3, n = 2: g′(x) = 6x."
+   },
+   {
+    "pt": "g′(3) = 18.",
+    "en": "g′(3) = 18."
+   }
+  ],
+  "concluir": {
+   "pt": "g(3) = 27, g′(3) = 18. Valor e taxa, de novo diferentes.",
+   "en": "g(3) = 27, g′(3) = 18. Value and rate, different again."
+  }
+ }
+}

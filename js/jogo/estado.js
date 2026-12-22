@@ -5,7 +5,7 @@ const VERSAO = 1;
 const novo = () => ({
   v: VERSAO,
   ajustes: { idioma: null, textoMaior: false, contraste: false, animacoes: null, metricas: true },
-  missoes: {}, licoes: {}, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], antesVisto: false, liberadas: [], diagnostico: false,
+  missoes: {}, licoes: {}, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], antesVisto: false, liberadas: [], diagnostico: false, projeto: null,
 });
 
 let E = novo(), disponivel = true, aoSalvar = () => {};
@@ -34,8 +34,8 @@ export const hoje = () => Math.floor((Date.now() - new Date().getTimezoneOffset(
 
 // Só o que vai para a nuvem (ajustes ficam no aparelho)
 export function progresso() {
-  const { missoes, licoes, dias, meta, revisao, revisoes, antesVisto, liberadas, diagnostico } = E;
-  return { v: VERSAO, missoes, licoes, dias, meta, revisao, revisoes, antesVisto, liberadas, diagnostico };
+  const { missoes, licoes, dias, meta, revisao, revisoes, antesVisto, liberadas, diagnostico, projeto } = E;
+  return { v: VERSAO, missoes, licoes, dias, meta, revisao, revisoes, antesVisto, liberadas, diagnostico, projeto };
 }
 
 // Junta o progresso da conta com o deste aparelho sem perder nada dos dois lados.
@@ -64,6 +64,8 @@ export function juntarProgresso(nuvem) {
   E.antesVisto = E.antesVisto || nuvem.antesVisto;
   E.liberadas = [...new Set([...(nuvem.liberadas || []), ...(E.liberadas || [])])];
   E.diagnostico = E.diagnostico || !!nuvem.diagnostico;
+  // projeto final: fica o que já foi concluído; se nenhum foi, o deste aparelho (ou o da conta, se aqui não há)
+  if (nuvem.projeto && (!E.projeto || (!E.projeto.concluidoEm && nuvem.projeto.concluidoEm))) E.projeto = nuvem.projeto;
   salvar();
 }
 
@@ -135,4 +137,22 @@ export function inicioDaSemana(d = hoje()) { return d - ((d + 3) % 7); }
 export function diasNaSemana(d = hoje()) {
   const ini = inicioDaSemana(d);
   return E.dias.filter(x => x >= ini && x <= d).length;
+}
+
+// ---------- projeto final ----------
+export function escolherProjeto(id) {
+  if (E.projeto?.problema === id) return;
+  E.projeto = { problema: id, relatorio: E.projeto?.relatorio || {}, concluidoEm: null };
+  salvar();
+}
+export function salvarRelatorio(campo, texto) {
+  if (!E.projeto) return;
+  E.projeto.relatorio = { ...E.projeto.relatorio, [campo]: String(texto).slice(0, 1200) };
+  salvar();
+}
+export function concluirProjeto() {
+  if (!E.projeto) return;
+  if (!E.projeto.concluidoEm) E.projeto.concluidoEm = Date.now();
+  registrarAtividade();
+  salvar();
 }

@@ -1,0 +1,401 @@
+{
+ "id": "cruzamentos",
+ "quem": "nautilus",
+ "titulo": {
+  "pt": "Cabos que se cruzam",
+  "en": "Crossing cables"
+ },
+ "seo": {
+  "slug": "intersecao-de-segmentos-geometria-computacional",
+  "titulo": {
+   "pt": "Interseção de segmentos e produto vetorial: geometria computacional",
+   "en": "Segment intersection and the cross product: computational geometry"
+  },
+  "descricao": {
+   "pt": "Descubra de que lado de uma reta fica um ponto com o produto vetorial e ache onde dois segmentos se cruzam, inclusive nos casos-limite. Grátis.",
+   "en": "Find which side of a line a point is on with the cross product and locate where two segments cross, including the edge cases. Free."
+  }
+ },
+ "abertura": {
+  "pt": "Dois cabos de luz atravessam a câmara 6. Se eles se cruzarem, dá curto. Nautilus não quer \"parece que cruza\": quer uma conta que responda sim ou não.",
+  "en": "Two light cables cross chamber 6. If they cross, there's a short circuit. Nautilus doesn't want \"looks like it crosses\": he wants a calculation that answers yes or no."
+ },
+ "licao": {
+  "ideia": {
+   "pt": "Na geometria computacional, perguntas de desenho viram contas com coordenadas. O produto vetorial no plano, u × v = uₓ·v_y − u_y·vₓ, diz de que lado v está de u: positivo, à esquerda; negativo, à direita; zero, alinhados. Dois segmentos se cruzam quando as pontas de cada um ficam em lados opostos do outro. Os casos-limite pedem cuidado: um segmento pode só encostar a ponta no outro, ou os dois podem estar na mesma reta.",
+   "en": "In computational geometry, drawing questions become calculations with coordinates. The cross product in the plane, u × v = uₓ·v_y − u_y·vₓ, says which side of u v is on: positive, left; negative, right; zero, aligned. Two segments cross when the ends of each lie on opposite sides of the other. Edge cases need care: one segment may just touch the other with its end, or both may lie on the same line."
+  },
+  "exemplo": {
+   "figura": {
+    "tipo": "vetores",
+    "vetores": [
+     {
+      "nome": "s₁",
+      "v": [
+       4,
+       4
+      ]
+     },
+     {
+      "nome": "s₂",
+      "v": [
+       4,
+       -4
+      ],
+      "de": [
+       0,
+       4
+      ],
+      "destaque": true
+     }
+    ]
+   },
+   "passos": [
+    {
+     "pt": "s₁ vai de (0, 0) a (4, 4); s₂ vai de (0, 4) a (4, 0).",
+     "en": "s₁ goes from (0, 0) to (4, 4); s₂ goes from (0, 4) to (4, 0)."
+    },
+    {
+     "pt": "Lado de (0, 4) em relação a s₁: (4, 4) × (0, 4) = 16 − 0 = 16 > 0, esquerda.",
+     "en": "Side of (0, 4) relative to s₁: (4, 4) × (0, 4) = 16 − 0 = 16 > 0, left."
+    },
+    {
+     "pt": "Lado de (4, 0): (4, 4) × (4, 0) = 0 − 16 = −16 < 0, direita. Pontas de s₂ em lados opostos.",
+     "en": "Side of (4, 0): (4, 4) × (4, 0) = 0 − 16 = −16 < 0, right. Ends of s₂ on opposite sides."
+    },
+    {
+     "pt": "Fazendo o mesmo com as pontas de s₁ em relação a s₂, também dá lados opostos: eles se cruzam, em (2, 2).",
+     "en": "Doing the same with s₁'s ends relative to s₂ also gives opposite sides: they cross, at (2, 2)."
+    }
+   ]
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "u = (2, 0) e v = (0, 3). Quanto vale u × v, e o que isso diz?",
+    "en": "u = (2, 0) and v = (0, 3). What is u × v, and what does it say?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "6: v está à esquerda de u",
+      "en": "6: v is to the left of u"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: 2·3 − 0·0 = 6 > 0. Olhando na direção de u (para a direita), v aponta para cima, à esquerda.",
+      "en": "Right: 2·3 − 0·0 = 6 > 0. Looking along u (to the right), v points up, to the left."
+     }
+    },
+    {
+     "texto": {
+      "pt": "0: estão alinhados",
+      "en": "0: they are aligned"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "0 seria o produto escalar (são perpendiculares). O vetorial é 2·3 − 0·0.",
+      "en": "0 would be the dot product (they are perpendicular). The cross product is 2·3 − 0·0."
+     }
+    },
+    {
+     "texto": {
+      "pt": "−6: v está à direita de u",
+      "en": "−6: v is to the right of u"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Confira a ordem: uₓ·v_y − u_y·vₓ = 2·3 − 0·0 = +6.",
+      "en": "Check the order: uₓ·v_y − u_y·vₓ = 2·3 − 0·0 = +6."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "tipo": "vetor",
+   "condicao": "cruzamento",
+   "comoPonto": true,
+   "fixos": [
+    {
+     "nome": "c₁",
+     "v": [
+      8,
+      4
+     ],
+     "de": [
+      -4,
+      -2
+     ],
+     "segmento": true
+    },
+    {
+     "nome": "c₂",
+     "v": [
+      4,
+      -8
+     ],
+     "de": [
+      0,
+      5
+     ],
+     "segmento": true
+    }
+   ],
+   "livres": [
+    {
+     "nome": "P",
+     "inicio": [
+      -3,
+      3
+     ]
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Olhando o desenho: os cabos se cruzam?",
+     "en": "Looking at the drawing: do the cables cross?"
+    },
+    "opcoes": [
+     {
+      "pt": "sim",
+      "en": "yes"
+     },
+     {
+      "pt": "não",
+      "en": "no"
+     },
+     {
+      "pt": "só se esticarmos os cabos",
+      "en": "only if we extend the cables"
+     }
+    ],
+    "resposta": 0
+   },
+   "pedido": {
+    "pt": "c₁ vai de (−4, −2) a (4, 2); c₂ vai de (0, 5) a (4, −3). Leve o ponto P exatamente ao cruzamento.",
+    "en": "c₁ goes from (−4, −2) to (4, 2); c₂ goes from (0, 5) to (4, −3). Move point P exactly to the crossing."
+   },
+   "pistas": [
+    {
+     "pt": "Escreva cada cabo como uma reta: quanto y sobe a cada passo em x?",
+     "en": "Write each cable as a line: how much does y rise per step in x?"
+    },
+    {
+     "pt": "c₁: y = x/2. c₂: y = 5 − 2x. Iguale as duas.",
+     "en": "c₁: y = x/2. c₂: y = 5 − 2x. Set them equal."
+    },
+    {
+     "pt": "x/2 = 5 − 2x dá x = 2 e y = 1. Ponha P = (2, 1).",
+     "en": "x/2 = 5 − 2x gives x = 2 and y = 1. Set P = (2, 1)."
+    }
+   ],
+   "concluir": {
+    "pt": "(2, 1) está nos dois segmentos: dentro de cada um, não só nas retas que os prolongam.",
+    "en": "(2, 1) is on both segments: inside each one, not just on the lines that extend them."
+   }
+  },
+  {
+   "tipo": "numero",
+   "quem": "axiom",
+   "figura": {
+    "tipo": "vetores",
+    "vetores": [
+     {
+      "nome": "AB",
+      "v": [
+       4,
+       2
+      ],
+      "de": [
+       1,
+       1
+      ]
+     },
+     {
+      "nome": "AC",
+      "v": [
+       1,
+       3
+      ],
+      "de": [
+       1,
+       1
+      ],
+      "destaque": true
+     }
+    ]
+   },
+   "pedido": {
+    "pt": "A = (1, 1), B = (5, 3), C = (2, 4). Calcule (B − A) × (C − A). O sinal diz de que lado de AB fica C.",
+    "en": "A = (1, 1), B = (5, 3), C = (2, 4). Compute (B − A) × (C − A). The sign says which side of AB C is on."
+   },
+   "resposta": 10,
+   "tolerancia": 0,
+   "erros": [
+    {
+     "valor": -10,
+     "fb": {
+      "pt": "Ordem trocada: é uₓ·v_y − u_y·vₓ = 4·3 − 2·1.",
+      "en": "Order swapped: it's uₓ·v_y − u_y·vₓ = 4·3 − 2·1."
+     }
+    },
+    {
+     "valor": 14,
+     "fb": {
+      "pt": "4·3 + 2·1 é um produto parecido com o escalar. No vetorial, os termos cruzados se subtraem.",
+      "en": "4·3 + 2·1 looks like a dot product. In the cross product, the crossed terms are subtracted."
+     }
+    },
+    {
+     "valor": 17,
+     "fb": {
+      "pt": "Parece que você usou B e C direto, sem subtrair A. Primeiro: B − A = (4, 2) e C − A = (1, 3).",
+      "en": "Looks like you used B and C directly, without subtracting A. First: B − A = (4, 2) and C − A = (1, 3)."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Primeiro transforme em vetores que saem de A.",
+     "en": "First turn them into vectors starting at A."
+    },
+    {
+     "pt": "B − A = (4, 2); C − A = (1, 3). Agora uₓ·v_y − u_y·vₓ.",
+     "en": "B − A = (4, 2); C − A = (1, 3). Now uₓ·v_y − u_y·vₓ."
+    },
+    {
+     "pt": "4·3 − 2·1 = 12 − 2 = 10. Positivo: C está à esquerda de AB.",
+     "en": "4·3 − 2·1 = 12 − 2 = 10. Positive: C is to the left of AB."
+    }
+   ],
+   "concluir": {
+    "pt": "10 > 0: andando de A para B, C fica à esquerda. Esse teste de orientação é a peça básica de quase todo algoritmo de geometria.",
+    "en": "10 > 0: walking from A to B, C is on the left. This orientation test is the basic building block of almost every geometry algorithm."
+   }
+  },
+  {
+   "tipo": "escolha",
+   "quem": "delta",
+   "pedido": {
+    "pt": "Delta traz um caso-limite: o segmento de (0, 0) a (2, 2) e o de (2, 2) a (4, 0). Eles se intersectam?",
+    "en": "Delta brings an edge case: the segment from (0, 0) to (2, 2) and the one from (2, 2) to (4, 0). Do they intersect?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim: têm o ponto (2, 2) em comum",
+      "en": "Yes: they share the point (2, 2)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: as pontas contam como parte do segmento. Encostar já é intersectar. Um programa precisa decidir isso explicitamente (≤ em vez de <).",
+      "en": "Right: the ends are part of the segment. Touching already counts as intersecting. A program must decide this explicitly (≤ instead of <)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não: só se tocam, não se cruzam",
+      "en": "No: they only touch, they don't cross"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Tocar numa ponta é intersectar: (2, 2) pertence aos dois segmentos.",
+      "en": "Touching at an end is intersecting: (2, 2) belongs to both segments."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não dá para saber sem desenhar",
+      "en": "Can't tell without drawing"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Dá sim: o produto vetorial dá 0 para a ponta compartilhada, sinal de que ela está sobre o outro segmento.",
+      "en": "You can: the cross product gives 0 for the shared end, a sign that it lies on the other segment."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Os dois segmentos têm algum ponto em comum?",
+     "en": "Do the two segments have any point in common?"
+    },
+    {
+     "pt": "(2, 2) é ponta de um e ponta do outro.",
+     "en": "(2, 2) is an end of one and an end of the other."
+    },
+    {
+     "pt": "Pontas fazem parte do segmento: há interseção.",
+     "en": "Ends are part of the segment: there is an intersection."
+    }
+   ],
+   "concluir": {
+    "pt": "Caso-limite tratado: com produto vetorial zero, é preciso conferir se o ponto está entre as pontas.",
+    "en": "Edge case handled: with a zero cross product, you must check whether the point is between the ends."
+   }
+  }
+ ],
+ "transferencia": {
+  "tipo": "vetor",
+  "condicao": "cruzamento",
+  "comoPonto": true,
+  "fixos": [
+   {
+    "nome": "c₁",
+    "v": [
+     8,
+     0
+    ],
+    "de": [
+     -4,
+     -4
+    ],
+    "segmento": true
+   },
+   {
+    "nome": "c₂",
+    "v": [
+     0,
+     8
+    ],
+    "de": [
+     1,
+     -4
+    ],
+    "segmento": true
+   }
+  ],
+  "livres": [
+   {
+    "nome": "P",
+    "inicio": [
+     1,
+     1
+    ]
+   }
+  ],
+  "pedido": {
+   "pt": "Caso-limite na prática: c₁ é o piso, de (−4, −4) a (4, −4); c₂ é um poste, de (1, −4) a (1, 4). Leve P ao ponto comum aos dois.",
+   "en": "Edge case in practice: c₁ is the floor, from (−4, −4) to (4, −4); c₂ is a pole, from (1, −4) to (1, 4). Move P to the point both share."
+  },
+  "pistas": [
+   {
+    "pt": "O poste está na reta x = ?. O piso, na reta y = ?",
+    "en": "The pole is on the line x = ?. The floor, on the line y = ?"
+   },
+   {
+    "pt": "x = 1 e y = −4. Esse ponto está dentro dos dois segmentos?",
+    "en": "x = 1 and y = −4. Is that point inside both segments?"
+   },
+   {
+    "pt": "Sim: é a ponta de baixo do poste, no meio do piso. P = (1, −4).",
+    "en": "Yes: it's the pole's bottom end, in the middle of the floor. P = (1, −4)."
+   }
+  ],
+  "concluir": {
+   "pt": "Uma ponta encostada no meio do outro segmento: forma de T. Conta como interseção, e o teste precisa reconhecê-la.",
+   "en": "An end resting in the middle of the other segment: a T shape. It counts as an intersection, and the test must recognise it."
+  }
+ }
+}

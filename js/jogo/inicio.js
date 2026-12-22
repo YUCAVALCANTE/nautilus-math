@@ -145,8 +145,12 @@ function jornada(C, st, atalhos) {
         : restam === 1 ? L(`Falta só esta missão para acender ${tx(mundo.nome)}.`, `Just this mission left to light up ${tx(mundo.nome)}.`)
           : L(`Faltam ${restam} missões para acender ${tx(mundo.nome)}.`, `${restam} missions left to light up ${tx(mundo.nome)}.`))];
     botao = h('a', { class: 'btn primario largo jornada-btn', href: `#/missao/${prox}` }, h('span', { class: 'jb-icone', 'aria-hidden': 'true' }, '▶'), emAndamento ? L('Continuar de onde parei', 'Continue where I left off') : comecou ? L('Próxima missão', 'Next mission') : L('Começar a jornada', 'Start the journey'));
+  } else if (!st.projeto?.concluidoEm) {
+    const andamento = !!st.projeto?.problema;
+    balao = [h('p', { class: 'jr-sobre' }, L('A câmara mais funda', 'The deepest chamber')), h('p', { class: 'jr-titulo' }, L('As dez câmaras estão acesas!', 'All ten chambers are lit!')), h('p', { class: 'jr-falta' }, L('Falta o projeto final: escolha um problema de geometria, grafos ou otimização e trate-o como um profissional.', 'The final project is left: pick a geometry, graphs or optimisation problem and treat it like a professional.'))];
+    botao = h('a', { class: 'btn primario largo jornada-btn', href: '#/projeto' }, h('span', { class: 'jb-icone', 'aria-hidden': 'true' }, '✦'), andamento ? L('Continuar o projeto final', 'Continue the final project') : L('Começar o projeto final', 'Start the final project'));
   } else {
-    balao = [h('p', { class: 'jr-titulo' }, L('Os três laboratórios estão acesos!', 'All three labs are lit!')), h('p', { class: 'jr-falta' }, L('Os próximos mundos chegam aos poucos. Enquanto isso, a revisão mantém tudo fresco.', 'The next worlds arrive gradually. Meanwhile, the review keeps it all fresh.'))];
+    balao = [h('p', { class: 'jr-titulo' }, L('A concha inteira está acesa!', 'The whole shell is lit!')), h('p', { class: 'jr-falta' }, L('Dez mundos e o projeto final. A revisão do dia mantém tudo fresco.', 'Ten worlds and the final project. The daily review keeps it all fresh.'))];
     botao = h('a', { class: 'btn primario largo jornada-btn', href: '#/certificado' }, h('span', { class: 'jb-icone', 'aria-hidden': 'true' }, '🎓'), L('Ver o certificado', 'See the certificate'));
   }
   const mascote = retrato('nautilus', 'jr-mascote');
@@ -235,13 +239,30 @@ function descida(C, st, statusMissao, bloqueada) {
     return li;
   }));
   corpo.append(lista);
+  // a câmara mais funda: o projeto final
+  {
+    const todas = C.ordem.every(id => st.missoes[id]?.concluida), feito = !!st.projeto?.concluidoEm;
+    const est = feito ? 'acesa' : todas ? 'atual' : 'selada';
+    const arte = h('div', { class: 'cam-arte' }, camaraSVG(est, '✦'), h('span', { class: 'cam-prof', 'aria-hidden': 'true' }, '−440 m'));
+    const texto = h('div', { class: 'cam-texto' },
+      h('h3', { class: 'mundo-nome' }, L('Projeto final', 'Final project')),
+      h('p', { class: 'mundo-sub' }, L('Geometria, grafos ou otimização, com relatório', 'Geometry, graphs or optimisation, with a report'),
+        feito ? h('span', { class: 'mundo-selo ok' }, ' · ✓ ', L('Concluído', 'Complete')) : null),
+      todas || feito
+        ? h('a', { class: `missao-link ${feito ? 'concluida' : 'nova'} projeto-link`, href: '#/projeto' }, perolaSVG(feito ? 'concluida' : 'nova'),
+          h('span', { class: 'no-texto' }, h('b', {}, feito ? L('Ver o relatório', 'See the report') : st.projeto?.problema ? L('Continuar o projeto', 'Continue the project') : L('Escolher o problema', 'Choose the problem')), h('span', { class: 'ml-status' }, L('a câmara mais funda', 'the deepest chamber'))))
+        : h('p', { class: 'cam-futuro' }, L('Abre quando as 20 missões estiverem concluídas.', 'Opens once all 20 missions are complete.')));
+    const li = h('div', { class: `projeto-camara mundo-item ${est} ${lista.children.length % 2 ? 'par' : 'impar'}`, id: 'projeto-final' }, arte, texto);
+    li.style.setProperty('--k', String(lista.children.length));
+    corpo.append(li);
+  }
   if (areaMascote) reagirAoRedor(areaMascote, mascote);
   const parar = vigiarSifao(corpo);
   return { el: h('section', { class: 'descida', 'aria-labelledby': 'desc-h' },
     h('div', { class: 'descida-cab' },
       h('p', { class: 'sobre' }, L(`${feitos.size} de 10 câmaras acesas`, `${feitos.size} of 10 chambers lit`)),
       h('h2', { id: 'desc-h', class: 'mundos-h' }, L('A descida pela concha', 'The dive through the shell')),
-      h('p', { class: 'lead' }, L('Cada mundo é uma câmara da concha, e a espiral cresce a cada um. As missões são as pérolas do caminho; as câmaras escuras ainda estão seladas.', 'Each world is a chamber of the shell, and the spiral grows with each one. Missions are the pearls along the way; the dark chambers are still sealed.'))),
+      h('p', { class: 'lead' }, L('Cada mundo é uma câmara da concha, e a espiral cresce a cada um. As missões são as pérolas do caminho; no fundo, a câmara do projeto final.', 'Each world is a chamber of the shell, and the spiral grows with each one. Missions are the pearls along the way; at the bottom, the final project chamber.'))),
     corpo), parar };
 }
 

@@ -24,8 +24,15 @@ function solucaoVetor(et) {
   if (et.condicao === 'soma_alvo') { const r = soma(f); return et.livres.map((_, k) => k ? [0, 0] : [et.alvo[0] - r[0], et.alvo[1] - r[1]]); }
   if (et.condicao === 'mesma_direcao_longe') return [[f[0][0] * 2, f[0][1] * 2]];
   if (et.condicao === 'ortogonal') return [[-f[0][1], f[0][0]]];
+  // condições de espaços e geometria: procura um ponto inteiro que atenda, pela própria regra do jogo
+  const lim = et.limite || 6;
+  for (let x = -lim; x <= lim; x++) for (let y = -lim; y <= lim; y++) {
+    if (M.CONDICOES[et.condicao]({ livres: [[x, y]], fixos: (et.fixos || []).map(f => f.v), segs: et.fixos || [], alvo: et.alvo, valor: et.valor })) return [[x, y]];
+  }
   throw new Error('condição sem solução no teste: ' + et.condicao);
 }
+let M = null;
+const grafoSem = et => (et.evitar ? { nos: et.grafo.nos.filter(n => !et.evitar.includes(n.id)), arestas: et.grafo.arestas.filter(([a, b]) => !et.evitar.includes(a) && !et.evitar.includes(b)) } : et.grafo);
 
 const carta = (p, k) => p.locator('.carta').filter({ has: p.locator('b', { hasText: new RegExp(`^${k}$`) }) });
 
@@ -55,14 +62,70 @@ async function resolverEtapa(p, et) {
   } else if (et.tipo === 'venn') {
     await p.click('.lab-bloco > .acoes button');
     ok((await p.textContent('.retorno-area')).length > 0, 'conferir sem pintar avisa');
-    const { regioesDe } = await import(path.join(RAIZ, 'js/jogo/logica.js'));
-    for (const r of regioesDe(et.alvo)) await p.click(`.regiao-btn.rb-${r}`);
+    for (const r of M.regioesDe(et.alvo)) await p.click(`.regiao-btn.rb-${r}`);
     await p.click('.lab-bloco > .acoes button');
   } else if (et.tipo === 'vetor') {
     const sol = solucaoVetor(et);
     const coords = p.locator('.coord');
     for (let k = 0; k < sol.length; k++) {
       for (const j of [0, 1]) { const inp = coords.nth(k).locator('input').nth(j); await inp.fill(String(sol[k][j])); await inp.press('Tab'); }
+    }
+    await p.click('.lab-bloco > .acoes button');
+  } else if (et.tipo === 'tabela') {
+    const col = M.tabelaVerdade(et.expr);
+    const cel = p.locator('.celula-vf');
+    await cel.nth(0).click(); // marca V na primeira
+    if (!col[0]) await cel.nth(0).click();
+    if (col.length > 1) { await cel.nth(1).click(); if (!col[1]) await cel.nth(1).click(); }
+    await p.click('.lab-bloco > .acoes button');
+    if (col.length > 2) ok((await p.textContent('.retorno-area')).includes('Falta'), 'tabela incompleta avisa quantas linhas faltam');
+    for (let k = 2; k < col.length; k++) { await cel.nth(k).click(); if (!col[k]) await cel.nth(k).click(); }
+    await p.click('.lab-bloco > .acoes button');
+  } else if (et.tipo === 'grafo') {
+    const best = M.menorCaminho(grafoSem(et), et.origem, et.destino).caminho;
+    const curto = M.menosArestas(et.grafo, et.origem, et.destino);
+    const custoCurto = M.custoCaminho(et.grafo, curto);
+    if (!et.evitar && curto.length < best.length && custoCurto > M.custoCaminho(et.grafo, best)) {
+      for (const v of curto.slice(1)) await p.locator('.grafo-vizinhos button').filter({ hasText: `→ ${v} ` }).click();
+      await p.click('.lab-bloco > .acoes button');
+      ok((await p.textContent('.retorno-area')).includes('Poucas etapas'), 'rota com menos arestas e custo maior: avisa que poucas etapas não garantem custo baixo');
+      await p.click('.grafo-lab button:has-text("Recomeçar")');
+    }
+    for (const v of best.slice(1)) await p.locator('.grafo-vizinhos button').filter({ hasText: `→ ${v} ` }).click();
+    await p.click('.lab-bloco > .acoes button');
+  } else if (et.tipo === 'curva') {
+    const C = M.CONDICOES_CURVA[et.condicao], passo = et.passo || 0.5;
+    let sol = null;
+    for (let x = et.x[0]; x <= et.x[1] + 1e-9 && sol == null; x += passo) { const xr = Math.round(x / passo) * passo; if (C({ coef: et.coef, x: xr, valor: et.valor, de: et.de })) sol = xr; }
+    await p.click('.lab-bloco > .acoes button');
+    ok((await p.textContent('.retorno-area')).length > 0, 'curva: conferir fora do lugar explica o que falta');
+    const inp = p.locator('.curva-lab .coord input');
+    await inp.fill(String(sol)); await inp.press('Tab');
+    await p.click('.lab-bloco > .acoes button');
+  } else if (et.tipo === 'regiao') {
+    const alvo = M.otimoInteiro(et.restricoes, et.objetivo, et.lim, et.min).p;
+    const ins = p.locator('.regiao-lab .coord input');
+    // primeiro um candidato fora da região (se houver um canto fora dela)
+    const fora = [[et.lim, et.lim], [0, 0], [et.lim, 0]].find(q => !M.viavel(et.restricoes, q));
+    if (fora) {
+      for (const j of [0, 1]) { await ins.nth(j).fill(String(fora[j])); await ins.nth(j).press('Tab'); }
+      await p.click('.lab-bloco > .acoes button');
+      ok((await p.textContent('.retorno-area')).includes('fura'), 'região: candidato fora da região é recusado e diz qual restrição fura');
+    }
+    for (const j of [0, 1]) { await ins.nth(j).fill(String(alvo[j])); await ins.nth(j).press('Tab'); }
+    await p.click('.lab-bloco > .acoes button');
+  } else if (et.tipo === 'iteracao') {
+    let I = [...et.intervalo], errouUma = false;
+    while (I[1] - I[0] > et.tolerancia + 1e-12) {
+      const lado = M.ladoCerto(et.coef, I);
+      const btn = p.locator('.bis-botoes button');
+      if (!errouUma) {
+        await btn.nth(lado === 'esq' ? 1 : 0).click();
+        ok((await p.textContent('.lab-status')).includes('sinal'), 'bissecção: metade errada é recusada pelo sinal');
+        errouUma = true;
+      }
+      await btn.nth(lado === 'esq' ? 0 : 1).click();
+      I = M.passoBisseccao(et.coef, I, lado);
     }
     await p.click('.lab-bloco > .acoes button');
   } else if (et.tipo === 'matriz' && et.modo === 'construir') {
@@ -87,6 +150,7 @@ async function resolverEtapa(p, et) {
 }
 
 (async () => {
+  M = await import(path.join(RAIZ, 'js/jogo/logica.js'));
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1280, height: 900 }, locale: 'pt-BR' });
   const erros = [];
@@ -97,8 +161,9 @@ async function resolverEtapa(p, et) {
   await p.goto(BASE);
   await p.waitForSelector('.jornada');
   ok(await p.locator('.jornada-btn').textContent().then(x => x.includes('Começar a jornada')), 'primeira visita abre direto o jogo com "Começar a jornada"');
-  ok(await p.locator('.mundo-item').count() === 10, 'os dez mundos aparecem no mapa');
-  ok(await p.locator('.mundo-item.futuro').count() === 7, 'os sete mundos futuros aparecem como "em breve"');
+  ok(await p.locator('.camaras .mundo-item').count() === 10, 'os dez mundos aparecem no mapa');
+  ok(await p.locator('.mundo-item.futuro').count() === 0, 'nenhum mundo fica "em breve": os dez são jogáveis');
+  ok(await p.locator('#projeto-final').count() === 1, 'a câmara do projeto final aparece no fundo da descida');
   ok(await p.locator('.cena-mar .cm-camara').count() === 10, 'a cena tem as dez câmaras da concha');
   await p.keyboard.press('Tab');
   ok(await p.evaluate(() => document.activeElement.className) === 'pular', 'primeiro Tab vai para "Pular para o conteúdo"');
@@ -117,8 +182,8 @@ async function resolverEtapa(p, et) {
     const cd = await b.newContext({ locale: 'pt-BR' });
     const pd = await cd.newPage();
     await pd.goto(BASE + '#/diagnostico'); await pd.waitForSelector('.diag-corpo h2');
-    // acerta as 4 primeiras (conjuntos e vetores) e erra as de matrizes
-    const certas = [0, 0, 0, 1, 0, 0];
+    // acerta conjuntos e vetores e erra pelo menos uma de cada outro mundo
+    const certas = [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0];
     for (const k of certas) {
       await pd.locator('.diag-corpo .opcao').nth(k).click();
       await pd.locator('.diag-corpo .acoes .btn').click();
@@ -126,7 +191,7 @@ async function resolverEtapa(p, et) {
     await pd.waitForSelector('.diag-lista');
     ok(await pd.locator('.diag-lista li').count() === 2, 'teste rápido libera os 2 laboratórios acertados');
     await pd.goto(BASE + '#/mapa'); await pd.waitForSelector('.mapa-jogo');
-    ok(await pd.locator('.missao-link.bloqueada').count() === 2, 'depois do teste só as missões de matrizes seguem bloqueadas');
+    ok(await pd.locator('.missao-link.bloqueada').count() === ordem.length - 4, 'depois do teste só conjuntos e vetores ficam livres');
     await cd.close();
   }
 
@@ -161,14 +226,39 @@ async function resolverEtapa(p, et) {
   console.log('Mapa, conquistas e certificado');
   await p.goto(BASE + '#/mapa');
   await p.waitForSelector('.mapa-jogo');
-  ok(await p.locator('.missao-link.concluida').count() === 6, 'as 6 missões aparecem concluídas');
+  ok(await p.locator('.perolas .missao-link.concluida').count() === ordem.length, `as ${ordem.length} missões aparecem concluídas`);
+  ok(await p.locator('.cert-cta').count() === 0, 'sem o projeto final, ainda não há certificado');
+
+  console.log('Projeto final');
+  const projeto = ler('conteudo/projeto.json');
+  await p.goto(BASE + '#/projeto'); await p.waitForSelector('.pj-portas');
+  ok(await p.locator('.pj-porta').count() === 3, 'três problemas para escolher (geometria, grafos, otimização)');
+  for (const prob of projeto.problemas) {
+    await p.goto(BASE + '#/projeto/escolher'); await p.waitForSelector('.pj-portas');
+    await p.locator('.pj-porta').filter({ hasText: prob.titulo.pt.replace('Projeto: ', '') }).click();
+    await p.waitForSelector('.pj-formal');
+    await p.click('a:has-text("Começar o projeto")');
+    await p.waitForSelector('.bancada');
+    const etapas = [...prob.etapas, prob.transferencia];
+    for (let i = 0; i < etapas.length; i++) { await resolverEtapa(p, etapas[i]); await p.click('.pl-rodape .btn'); await p.waitForTimeout(50); }
+    await p.waitForSelector('.resultado h2');
+    ok(true, `projeto ${prob.id}: as ${etapas.length} etapas resolvidas`);
+  }
+  await p.goto(BASE + '#/projeto'); await p.waitForSelector('.pj-form');
+  await p.click('.pj-form button[type=submit]');
+  ok((await p.textContent('.pj-aviso')).includes('pelo menos'), 'relatório vazio não conclui o projeto');
+  for (const q of projeto.relatorio) await p.fill(`#pj-${q.id}`, `Texto de teste para ${q.rotulo.pt}, com mais de trinta caracteres.`);
+  await p.click('.pj-form button[type=submit]');
+  await p.waitForSelector('.pj-relatorio');
+  ok((await p.textContent('.pj-relatorio')).includes('Texto de teste para Hipótese'), 'o relatório pronto mostra o texto escrito');
+  await p.goto(BASE + '#/mapa'); await p.waitForSelector('.mapa-jogo');
   ok(await p.locator('.conq.ganha').count() >= 4, 'conquistas dos 3 laboratórios e de autonomia ganhas');
   ok(await p.locator('.cert-cta').count() === 1, 'chamada para o certificado aparece');
   await p.click('.cert-cta');
   await p.waitForSelector('.certificado');
   await p.fill('#cert-nome', 'Ada Lovelace');
   ok((await p.textContent('.cert-nome')) === 'Ada Lovelace', 'o nome digitado vai para o certificado');
-  ok((await p.textContent('.cert-carga')).includes('3'), 'carga horária aparece');
+  ok((await p.textContent('.cert-carga')).includes('12'), 'carga horária aparece');
 
   console.log('Revisão');
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('nautilus-math:v1')); for (const m of Object.values(s.missoes)) m.concluidaEm -= 3 * 86400000; localStorage.setItem('nautilus-math:v1', JSON.stringify(s)); });
@@ -197,7 +287,7 @@ async function resolverEtapa(p, et) {
   const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
   const ctxA = await b.newContext({ bypassCSP: true, viewport: { width: 1280, height: 900 } });
   const pa = await ctxA.newPage();
-  for (const hash of ['', '#/mapa', '#/licao/cardumes', '#/missao/cardumes', '#/missao/regioes', '#/missao/correntes', '#/missao/transforma', '#/missao/ordem', '#/certificado']) {
+  for (const hash of ['', '#/mapa', '#/licao/cardumes', '#/missao/cardumes', '#/missao/regioes', '#/missao/correntes', '#/missao/transforma', '#/missao/ordem', '#/missao/proposicoes', '#/missao/rotas', '#/missao/viaveis', '#/missao/bisseccao', '#/projeto', '#/certificado']) {
     await pa.goto(BASE + hash); await pa.waitForTimeout(500);
     await pa.evaluate(ids => { const s = JSON.parse(localStorage.getItem('nautilus-math:v1') || 'null'); if (s) { ids.forEach(i => { s.licoes[i] = true; }); localStorage.setItem('nautilus-math:v1', JSON.stringify(s)); } }, ordem);
     await pa.addScriptTag({ content: axe });

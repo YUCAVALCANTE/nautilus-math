@@ -1,4 +1,4 @@
-// Nautilus.math: certificado do MVP (três laboratórios), com código de validação e QR pela base comum do hub
+// Nautilus.math: certificado do curso (dez mundos, 20 missões e o projeto final), com código de validação e QR pela base comum do hub
 // (docs/certificados.md da Code Fauna: sigla NMT, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
 import { t, tx, L, getLang } from './i18n.js';
@@ -8,8 +8,8 @@ import { usuario, nomeUsuario, abrirConta, emitirCertificado, carregarAjudanteCe
 import { calcularConquistas, seloSVG } from './conquistas.js';
 
 // Carga horária do curso (a tabela comum fica no ajudante do hub; este é o valor de reserva)
-const CARGA_HORAS = 3;
-export const cursoCompleto = C => C.ordem.every(id => E.estado().missoes[id]?.concluida);
+const CARGA_HORAS = 12;
+export const cursoCompleto = C => C.ordem.every(id => E.estado().missoes[id]?.concluida) && !!E.estado().projeto?.concluidoEm;
 const dataLonga = ms => new Intl.DateTimeFormat(getLang() === 'en' ? 'en-GB' : 'pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(ms));
 
 const MOTIVOS = {
@@ -26,16 +26,21 @@ export function telaCertificado(C, raiz) {
   const voltar = h('a', { class: 'voltar', href: '#/mapa' }, '← ', t('voltarMapa'));
   const titulo = L('Certificado', 'Certificate');
 
-  if (feitas < total) {
+  const projetoOk = !!st.projeto?.concluidoEm;
+  if (feitas < total || !projetoOk) {
     limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
       h('p', { class: 'sobre' }, 'Nautilus.math'), h('h1', { tabindex: '-1' }, titulo),
-      h('p', { class: 'lead' }, L(`Você concluiu ${feitas} de ${total} missões. O certificado sai quando as ${total} estiverem concluídas.`, `You have completed ${feitas} of ${total} missions. The certificate is available once all ${total} are complete.`)),
+      h('p', { class: 'lead' }, feitas < total
+        ? L(`Você concluiu ${feitas} de ${total} missões. O certificado sai quando as ${total} missões e o projeto final estiverem concluídos.`, `You have completed ${feitas} of ${total} missions. The certificate is available once all ${total} missions and the final project are complete.`)
+        : L(`As ${total} missões estão concluídas. Falta o projeto final para o certificado.`, `All ${total} missions are complete. The final project is all that's left for the certificate.`)),
       h('p', { class: 'small' }, L('Com a conta Code Fauna, ele vem com um código e um QR code que qualquer pessoa pode conferir.', 'With a Code Fauna account, it comes with a code and a QR code anyone can verify.')),
-      h('div', { class: 'acoes esq' }, h('a', { class: 'btn primario', href: '#/mapa' }, L('Voltar às missões', 'Back to the missions')))));
+      h('div', { class: 'acoes esq' }, feitas < total
+        ? h('a', { class: 'btn primario', href: '#/mapa' }, L('Voltar às missões', 'Back to the missions'))
+        : h('a', { class: 'btn primario', href: '#/projeto' }, L('Ir para o projeto final', 'Go to the final project')))));
     return;
   }
 
-  const quando = Math.max(...C.ordem.map(id => st.missoes[id].concluidaEm || Date.now()));
+  const quando = Math.max(...C.ordem.map(id => st.missoes[id].concluidaEm || Date.now()), st.projeto.concluidoEm || 0);
   const nomeTxt = h('span', { class: 'cert-nome' });
   const nomeAtual = () => (st.ajustes.nome?.trim() || nomeUsuario() || '').slice(0, 80);
   const pintarNome = () => { nomeTxt.textContent = st.certificado?.nome || nomeAtual() || L('(seu nome)', '(your name)'); };
@@ -81,7 +86,7 @@ export function telaCertificado(C, raiz) {
   const blocoEmitir = usuario()
     ? h('section', { class: 'cartao cert-emitir' },
         h('h2', {}, L('Certificado com código de validação', 'Certificate with verification code')),
-        h('p', {}, L('O banco confere no progresso salvo na sua conta se as seis missões foram concluídas e gera um código único, com QR code.', 'The database checks the progress saved in your account for all six missions and generates a unique code, with a QR code.')),
+        h('p', {}, L('O banco confere no progresso salvo na sua conta se as missões e o projeto final foram concluídos e gera um código único, com QR code.', 'The database checks the progress saved in your account for the missions and the final project and generates a unique code, with a QR code.')),
         h('p', { class: 'cert-campo' }, h('label', { for: 'cert-nome' }, L('Nome no certificado', 'Name on the certificate')), campo,
           h('small', {}, L('Pode ser diferente do nome da conta. Emitir de novo corrige o nome e mantém o código.', 'It can differ from the account name. Issuing again fixes the name and keeps the code.'))),
         h('div', { class: 'acoes esq' }, emitir), status)
@@ -93,12 +98,13 @@ export function telaCertificado(C, raiz) {
         h('p', { class: 'small' }, L('Sem conta, o certificado abaixo pode ser impresso, mas não tem código: só o emitido pela conta pode ser validado.', 'Without an account, the certificate below can be printed but has no code: only one issued by the account can be verified.')));
 
   const conquistas = calcularConquistas(C, st).filter(c => c.ganha);
+  const projetoDef = C.projeto?.problemas.find(p => p.id === st.projeto.problema);
   const certificado = h('section', { class: 'certificado', 'aria-labelledby': 'cert-h' },
     retrato('nautilus', 'cert-mascote'),
     h('p', { class: 'cert-marca' }, 'Code Fauna · Nautilus.math'),
     h('h2', { id: 'cert-h' }, L('Certificado de conclusão', 'Certificate of completion')),
     h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
-      L(`concluiu as ${total} missões dos três laboratórios de Nautilus.math · Matemática computacional (conjuntos, vetores e matrizes), prevendo, manipulando, calculando e resolvendo cada transferência.`, `completed all ${total} missions in the three labs of Nautilus.math · Computational mathematics (sets, vectors and matrices), predicting, manipulating, calculating and solving each transfer task.`)),
+      L(`concluiu as ${total} missões dos dez mundos de Nautilus.math · Matemática computacional, prevendo, manipulando, calculando e resolvendo cada transferência, e o projeto final “${tx(projetoDef?.titulo || { pt: '', en: '' }).replace(/^Projeto: /, '')}”.`, `completed all ${total} missions across the ten worlds of Nautilus.math · Computational mathematics, predicting, manipulating, calculating and solving each transfer task, and the final project “${tx(projetoDef?.titulo || { pt: '', en: '' }).replace(/^Project: /, '')}”.`)),
     h('ul', { class: 'cert-labs' }, C.labs.map(lab => h('li', {}, h('b', {}, L(`Laboratório ${lab.numero}`, `Lab ${lab.numero}`)), ` · ${tx(lab.nome)}`))),
     carga,
     conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, seloSVG(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,

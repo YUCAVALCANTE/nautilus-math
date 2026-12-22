@@ -1,0 +1,271 @@
+{
+ "id": "proposicoes",
+ "quem": "axiom",
+ "titulo": {
+  "pt": "Tabelas-verdade",
+  "en": "Truth tables"
+ },
+ "seo": {
+  "slug": "tabela-verdade-e-conectivos-logicos",
+  "titulo": {
+   "pt": "Tabela-verdade e conectivos lógicos: e, ou, não, se… então",
+   "en": "Truth tables and logical connectives: and, or, not, if… then"
+  },
+  "descricao": {
+   "pt": "Monte tabelas-verdade tocando em cada linha e descubra por que \"se P então Q\" só é falsa num caso. Lógica para programação, grátis.",
+   "en": "Build truth tables row by row and discover why \"if P then Q\" is false in only one case. Logic for programming, free."
+  }
+ },
+ "abertura": {
+  "pt": "Axiom guarda as regras da concha. Ele não aceita \"acho que sim\": cada frase do diário de bordo precisa ser verdadeira ou falsa, e quem decide é uma tabela, não a intuição.",
+  "en": "Axiom guards the shell's rules. He doesn't accept \"I think so\": every sentence in the logbook must be true or false, and a table decides, not intuition."
+ },
+ "licao": {
+  "ideia": {
+   "pt": "Uma proposição é uma frase que é verdadeira (V) ou falsa (F), como \"a maré está alta\". Juntamos proposições com conectivos: ¬P (não P) inverte; P ∧ Q (P e Q) só é V quando as duas são V; P ∨ Q (P ou Q) é V quando pelo menos uma é V; P → Q (se P, então Q) só é F quando P é V e Q é F. A tabela-verdade lista todas as combinações: com 2 proposições são 4 linhas; com 3, são 8.",
+   "en": "A proposition is a sentence that is either true (T) or false (F), like \"the tide is high\". We join propositions with connectives: ¬P (not P) flips it; P ∧ Q (P and Q) is T only when both are T; P ∨ Q (P or Q) is T when at least one is T; P → Q (if P, then Q) is F only when P is T and Q is F. A truth table lists every combination: with 2 propositions there are 4 rows; with 3, there are 8."
+  },
+  "exemplo": {
+   "figura": {
+    "tipo": "tabela",
+    "expr": "P∧Q"
+   },
+   "passos": [
+    {
+     "pt": "P = \"a maré está alta\", Q = \"a corrente está fraca\". P ∧ Q = \"maré alta e corrente fraca\".",
+     "en": "P = \"the tide is high\", Q = \"the current is weak\". P ∧ Q = \"high tide and weak current\"."
+    },
+    {
+     "pt": "São 2 proposições, cada uma V ou F: 2 × 2 = 4 linhas.",
+     "en": "There are 2 propositions, each T or F: 2 × 2 = 4 rows."
+    },
+    {
+     "pt": "Linha 1: P = V e Q = V, então P ∧ Q = V.",
+     "en": "Row 1: P = T and Q = T, so P ∧ Q = T."
+    },
+    {
+     "pt": "Nas outras três falta pelo menos uma: P ∧ Q = F. O \"e\" é exigente.",
+     "en": "In the other three at least one is missing: P ∧ Q = F. \"And\" is demanding."
+    }
+   ]
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Axiom escreveu: \"Se chove, a maré sobe\". Hoje não choveu, e a maré subiu. A frase de Axiom foi…",
+    "en": "Axiom wrote: \"If it rains, the tide rises\". Today it didn't rain, and the tide rose. Axiom's sentence was…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Verdadeira",
+      "en": "True"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Uma implicação só é falsa quando a condição acontece e o resultado não. Sem chuva, a promessa não foi quebrada.",
+      "en": "Right. An implication is only false when the condition happens and the result doesn't. Without rain, the promise wasn't broken."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Falsa",
+      "en": "False"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ela só seria falsa se chovesse e a maré não subisse. Isso não aconteceu.",
+      "en": "It would only be false if it rained and the tide didn't rise. That didn't happen."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nem verdadeira nem falsa",
+      "en": "Neither true nor false"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Na lógica clássica toda proposição tem um valor. Com P falsa, P → Q vale V.",
+      "en": "In classical logic every proposition has a value. With P false, P → Q is T."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "tipo": "tabela",
+   "expr": "P∨Q",
+   "previsao": {
+    "pergunta": {
+     "pt": "Antes de preencher: em quantas das 4 linhas P ∨ Q será verdadeira?",
+     "en": "Before filling it in: in how many of the 4 rows will P ∨ Q be true?"
+    },
+    "opcoes": [
+     {
+      "pt": "1",
+      "en": "1"
+     },
+     {
+      "pt": "2",
+      "en": "2"
+     },
+     {
+      "pt": "3",
+      "en": "3"
+     }
+    ],
+    "resposta": 2
+   },
+   "pedido": {
+    "pt": "Preencha a coluna de P ∨ Q (\"P ou Q\"). Toque em cada célula para alternar entre V e F.",
+    "en": "Fill in the column for P ∨ Q (\"P or Q\"). Tap each cell to switch between T and F."
+   },
+   "pistas": [
+    {
+     "pt": "O \"ou\" da lógica precisa de quantas proposições verdadeiras para ser V?",
+     "en": "How many true propositions does logic's \"or\" need to be T?"
+    },
+    {
+     "pt": "Basta uma. Procure a linha em que nenhuma das duas é V.",
+     "en": "Just one. Look for the row where neither is T."
+    },
+    {
+     "pt": "V, V, V, F: só a última linha (P = F, Q = F) dá F.",
+     "en": "T, T, T, F: only the last row (P = F, Q = F) gives F."
+    }
+   ],
+   "concluir": {
+    "pt": "O \"ou\" lógico é inclusivo: as duas verdadeiras também contam.",
+    "en": "Logical \"or\" is inclusive: both true also counts."
+   }
+  },
+  {
+   "tipo": "tabela",
+   "expr": "P→Q",
+   "quem": "axiom",
+   "pedido": {
+    "pt": "Agora a implicação P → Q (\"se P, então Q\"). Pense nela como uma promessa: quando ela é quebrada?",
+    "en": "Now the implication P → Q (\"if P, then Q\"). Think of it as a promise: when is it broken?"
+   },
+   "pistas": [
+    {
+     "pt": "Uma promessa \"se P, então Q\" é quebrada em qual situação?",
+     "en": "In which situation is a promise \"if P, then Q\" broken?"
+    },
+    {
+     "pt": "Só quando P acontece (V) e Q não acontece (F). Nas outras linhas ninguém quebrou nada.",
+     "en": "Only when P happens (T) and Q doesn't (F). In the other rows nobody broke anything."
+    },
+    {
+     "pt": "V, F, V, V: a segunda linha (P = V, Q = F) é a única F.",
+     "en": "T, F, T, T: the second row (P = T, Q = F) is the only F."
+    }
+   ],
+   "concluir": {
+    "pt": "P → Q só é falsa na linha P = V, Q = F. Com P falsa, a implicação vale V \"por vacuidade\".",
+    "en": "P → Q is false only in the row P = T, Q = F. With P false, the implication is T \"vacuously\"."
+   }
+  },
+  {
+   "tipo": "escolha",
+   "quem": "delta",
+   "pedido": {
+    "pt": "Delta provoca: \"P → Q e Q → P dizem a mesma coisa\". Qual linha é um contraexemplo, ou seja, uma linha em que as duas dão resultados diferentes?",
+    "en": "Delta teases: \"P → Q and Q → P say the same thing\". Which row is a counterexample, that is, a row where the two give different results?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "P = V e Q = V",
+      "en": "P = T and Q = T"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Aqui as duas dão V. Um contraexemplo precisa de resultados diferentes.",
+      "en": "Here both give T. A counterexample needs different results."
+     }
+    },
+    {
+     "texto": {
+      "pt": "P = F e Q = V",
+      "en": "P = F and Q = T"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: P → Q = V, mas Q → P = F (Q aconteceu e P não). Uma linha basta para derrubar a afirmação.",
+      "en": "Right: P → Q = T, but Q → P = F (Q happened and P didn't). One row is enough to refute the claim."
+     }
+    },
+    {
+     "texto": {
+      "pt": "P = F e Q = F",
+      "en": "P = F and Q = F"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Com as duas falsas, as duas implicações valem V.",
+      "en": "With both false, both implications are T."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nenhuma: são iguais",
+      "en": "None: they are equal"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Teste a linha P = F, Q = V nas duas fórmulas.",
+      "en": "Test the row P = F, Q = T in both formulas."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que é um contraexemplo?",
+     "en": "What is a counterexample?"
+    },
+    {
+     "pt": "Calcule P → Q e Q → P em cada linha e procure onde elas discordam.",
+     "en": "Compute P → Q and Q → P in each row and look for where they disagree."
+    },
+    {
+     "pt": "Na linha P = F, Q = V: P → Q = V, Q → P = F.",
+     "en": "In the row P = F, Q = T: P → Q = T, Q → P = F."
+    }
+   ],
+   "concluir": {
+    "pt": "A recíproca Q → P não é equivalente a P → Q. Um único contraexemplo prova isso.",
+    "en": "The converse Q → P is not equivalent to P → Q. A single counterexample proves it."
+   }
+  }
+ ],
+ "transferencia": {
+  "tipo": "tabela",
+  "expr": "¬P∨Q",
+  "auxiliares": [
+   "¬P"
+  ],
+  "pedido": {
+   "pt": "Preencha ¬P ∨ Q (\"não P, ou Q\"). A coluna ¬P já está pronta para ajudar. Depois compare com a coluna de P → Q que você montou antes.",
+   "en": "Fill in ¬P ∨ Q (\"not P, or Q\"). The ¬P column is ready to help. Then compare it with the P → Q column you built before."
+  },
+  "pistas": [
+   {
+    "pt": "O \"ou\" fica V quando pelo menos um lado é V. Quais são os lados aqui?",
+    "en": "\"Or\" is T when at least one side is T. What are the sides here?"
+   },
+   {
+    "pt": "Os lados são ¬P e Q. Só dá F quando ¬P = F e Q = F, ou seja, P = V e Q = F.",
+    "en": "The sides are ¬P and Q. It's only F when ¬P = F and Q = F, that is, P = T and Q = F."
+   },
+   {
+    "pt": "V, F, V, V: igualzinha à de P → Q.",
+    "en": "T, F, T, T: exactly like P → Q."
+   }
+  ],
+  "concluir": {
+   "pt": "Mesma coluna, linha por linha: ¬P ∨ Q é equivalente a P → Q. É assim que um compilador pode trocar um \"se\" por um \"ou\".",
+   "en": "Same column, row by row: ¬P ∨ Q is equivalent to P → Q. That's how a compiler can swap an \"if\" for an \"or\"."
+  }
+ }
+}

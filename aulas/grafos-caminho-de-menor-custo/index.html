@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Gerado por ferramentas/gerar-paginas.mjs a partir de conteudo/missoes/rotas.json. Não edite à mão. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Grafos com peso: o caminho de menor custo, jogando · Nautilus.math</title>
+<meta name="description" content="Monte rotas num grafo com pesos e descubra por que o caminho com menos arestas pode ser o mais caro. Grafos e caminho mínimo para programação, grátis.">
+<meta name="theme-color" content="#14233A">
+<link rel="canonical" href="https://yucavalcante.com/nautilus-math/aulas/grafos-caminho-de-menor-custo/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Grafos com peso: o caminho de menor custo, jogando · Nautilus.math">
+<meta property="og:description" content="Monte rotas num grafo com pesos e descubra por que o caminho com menos arestas pode ser o mais caro. Grafos e caminho mínimo para programação, grátis.">
+<meta property="og:url" content="https://yucavalcante.com/nautilus-math/aulas/grafos-caminho-de-menor-custo/">
+<meta property="og:image" content="https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Grafos com peso: o caminho de menor custo, jogando",
+  "description": "Monte rotas num grafo com pesos e descubra por que o caminho com menos arestas pode ser o mais caro. Grafos e caminho mínimo para programação, grátis.",
+  "url": "https://yucavalcante.com/nautilus-math/aulas/grafos-caminho-de-menor-custo/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Iniciante",
+  "learningResourceType": "Exercício interativo",
+  "teaches": "Grafos com peso",
+  "image": "https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Matemática para programação grátis · Nautilus.math",
+    "url": "https://yucavalcante.com/nautilus-math/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="envelope topo-linha">
+    <a class="voltar-cf" href="/code-fauna/"><span aria-hidden="true">&lt;</span> Code Fauna</a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span>Nautilus<em>.math</em></span></a>
+    <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+<main id="conteudo" class="envelope aula">
+  <nav class="trilha" aria-label="Trilha"><a href="../../">Nautilus.math</a> › <span data-pt="Laboratório 7" data-en="Lab 7">Laboratório 7</span>: <span data-pt="Grafos" data-en="Graphs">Grafos</span></nav>
+  <h1 data-pt="Grafos com peso: o caminho de menor custo, jogando" data-en="Weighted graphs: the cheapest path, by playing">Grafos com peso: o caminho de menor custo, jogando</h1>
+  <p class="lead" data-pt="Monte rotas num grafo com pesos e descubra por que o caminho com menos arestas pode ser o mais caro. Grafos e caminho mínimo para programação, grátis." data-en="Build routes on a weighted graph and discover why the path with fewer edges can be the most expensive. Graphs and shortest paths for programming, free.">Monte rotas num grafo com pesos e descubra por que o caminho com menos arestas pode ser o mais caro. Grafos e caminho mínimo para programação, grátis.</p>
+  <p class="cta"><a class="botao" href="../../#/licao/rotas">▶ <span data-pt="Jogar a missão “A rota de menor custo”" data-en="Play the mission “The cheapest route”">Jogar a missão “A rota de menor custo”</span></a></p>
+  <p class="nota"><span data-pt="Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado." data-en="Free, nothing to install and no account. Everything you can drag also works from the keyboard.">Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado.</span></p>
+
+  <section aria-labelledby="t-ideia">
+    <h2 id="t-ideia"><span data-pt="A ideia" data-en="The idea">A ideia</span></h2>
+    <p><span data-pt="Um grafo tem vértices (pontos) e arestas (ligações). Num grafo com peso, cada aresta tem um custo. O custo de uma rota é a soma dos pesos das arestas que ela usa. Por isso, uma rota com menos arestas pode custar mais que uma rota mais longa em etapas: o que importa é a soma, não a contagem." data-en="A graph has vertices (points) and edges (links). In a weighted graph, each edge has a cost. A route&#39;s cost is the sum of the weights of the edges it uses. That&#39;s why a route with fewer edges can cost more than a route with more steps: what matters is the sum, not the count.">Um grafo tem vértices (pontos) e arestas (ligações). Num grafo com peso, cada aresta tem um custo. O custo de uma rota é a soma dos pesos das arestas que ela usa. Por isso, uma rota com menos arestas pode custar mais que uma rota mais longa em etapas: o que importa é a soma, não a contagem.</span></p>
+  </section>
+  <section aria-labelledby="t-exemplo">
+    <h2 id="t-exemplo"><span data-pt="Exemplo resolvido" data-en="Worked example">Exemplo resolvido</span></h2>
+    <ol class="passos">
+      <li><span data-pt="De A até B há duas rotas." data-en="From A to B there are two routes.">De A até B há duas rotas.</span></li>
+      <li><span data-pt="Direta: A → B, 1 aresta, custo 5." data-en="Direct: A → B, 1 edge, cost 5.">Direta: A → B, 1 aresta, custo 5.</span></li>
+      <li><span data-pt="Pelo desvio: A → C → B, 2 arestas, custo 1 + 2 = 3." data-en="Via the detour: A → C → B, 2 edges, cost 1 + 2 = 3.">Pelo desvio: A → C → B, 2 arestas, custo 1 + 2 = 3.</span></li>
+      <li><span data-pt="A rota mais barata é a que tem mais arestas." data-en="The cheapest route is the one with more edges.">A rota mais barata é a que tem mais arestas.</span></li>
+    </ol>
+  </section>
+  <section aria-labelledby="t-pratica">
+    <h2 id="t-pratica"><span data-pt="O que você pratica na missão" data-en="What you practise in the mission">O que você pratica na missão</span></h2>
+    <p><span data-pt="A câmara 7 é uma malha de túneis. Cada túnel tem um custo: correnteza, escuridão, tempo. Nautilus quer chegar do outro lado gastando o mínimo, não pulando o mínimo de túneis." data-en="Chamber 7 is a web of tunnels. Each tunnel has a cost: current, darkness, time. Nautilus wants to reach the other side spending the least, not jumping through the fewest tunnels.">A câmara 7 é uma malha de túneis. Cada túnel tem um custo: correnteza, escuridão, tempo. Nautilus quer chegar do outro lado gastando o mínimo, não pulando o mínimo de túneis.</span></p>
+    <ol class="etapas">
+        <li><b data-pt="Etapa 1" data-en="Step 1">Etapa 1</b> <span class="tipo">(<span data-pt="cálculo" data-en="calculation">cálculo</span>)</span> <span data-pt="A rota destacada vai de A a F com só 2 arestas: A → B → F. Quanto ela custa?" data-en="The highlighted route goes from A to F with only 2 edges: A → B → F. How much does it cost?">A rota destacada vai de A a F com só 2 arestas: A → B → F. Quanto ela custa?</span></li>
+        <li><b data-pt="Etapa 2" data-en="Step 2">Etapa 2</b> <span class="tipo">(<span data-pt="rota num grafo com pesos" data-en="route on a weighted graph">rota num grafo com pesos</span>)</span> <span data-pt="Monte a rota mais barata de A até F. Toque nos vértices vizinhos (ou use os botões) e acompanhe o custo ao lado." data-en="Build the cheapest route from A to F. Tap neighbouring vertices (or use the buttons) and follow the cost beside it.">Monte a rota mais barata de A até F. Toque nos vértices vizinhos (ou use os botões) e acompanhe o custo ao lado.</span></li>
+        <li><b data-pt="Etapa 3" data-en="Step 3">Etapa 3</b> <span class="tipo">(<span data-pt="escolha justificada" data-en="justified choice">escolha justificada</span>)</span> <span data-pt="Axiom pede a justificativa. Por que a rota de 4 arestas ganhou da de 2?" data-en="Axiom asks for the justification. Why did the 4-edge route beat the 2-edge one?">Axiom pede a justificativa. Por que a rota de 4 arestas ganhou da de 2?</span></li>
+        <li><b data-pt="Transferência" data-en="Transfer">Transferência</b> <span class="tipo">(<span data-pt="rota num grafo com pesos" data-en="route on a weighted graph">rota num grafo com pesos</span>)</span> <span data-pt="Desabou o túnel em D: o vértice D está fechado. Monte a nova rota mais barata de A até F." data-en="The tunnel at D collapsed: vertex D is closed. Build the new cheapest route from A to F.">Desabou o túnel em D: o vértice D está fechado. Monte a nova rota mais barata de A até F.</span></li>
+    </ol>
+    <p><span data-pt="Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus." data-en="Before manipulating, you record a guess, then compare it with the result. Answers like √20 or 4.47 both count, different solutions that meet the request are accepted and hints come in three steps.">Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus.</span></p>
+  </section>
+  <p class="cta"><a class="botao" href="../../#/licao/rotas">▶ <span data-pt="Jogar agora" data-en="Play now">Jogar agora</span></a></p>
+  <nav class="vizinhas" aria-label="Outras aulas">
+    <a href="../mediatriz-e-distancia-de-ponto-a-reta/">← <span data-pt="Mediatriz e distância de ponto a reta, com coordenadas" data-en="Perpendicular bisector and point-to-line distance, with coordinates">Mediatriz e distância de ponto a reta, com coordenadas</span></a>
+    <a href="../algoritmo-de-dijkstra-passo-a-passo/"><span data-pt="Algoritmo de Dijkstra passo a passo, num grafo interativo" data-en="Dijkstra&#39;s algorithm step by step, on an interactive graph">Algoritmo de Dijkstra passo a passo, num grafo interativo</span> →</a>
+  </nav>
+</main>
+<footer class="rodape">
+  <div class="envelope"><p><a href="/code-fauna/">Code Fauna</a> · <span data-pt="Nautilus.math é gratuito e open source." data-en="Nautilus.math is free and open source.">Nautilus.math é gratuito e open source.</span> <a href="https://github.com/YUCAVALCANTE/nautilus-math">GitHub</a></p>
+  <p><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p></div>
+</footer>
+<script src="../../js/aula.js?v=1"></script>
+</body>
+</html>

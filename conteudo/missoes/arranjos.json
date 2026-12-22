@@ -1,0 +1,337 @@
+{
+ "id": "arranjos",
+ "quem": "delta",
+ "titulo": {
+  "pt": "Ordem importa?",
+  "en": "Does order matter?"
+ },
+ "seo": {
+  "slug": "combinatoria-arranjos-e-combinacoes",
+  "titulo": {
+   "pt": "Combinatória: arranjos e combinações sem decorar fórmula",
+   "en": "Combinatorics: permutations and combinations without memorising formulas"
+  },
+  "descricao": {
+   "pt": "Conte filas, duplas e senhas com o princípio multiplicativo e descubra quando a ordem importa: arranjos e combinações explicados jogando. Grátis.",
+   "en": "Count queues, pairs and passwords with the multiplication principle and find out when order matters: permutations and combinations by playing. Free."
+  }
+ },
+ "abertura": {
+  "pt": "Delta gosta de contar de dois jeitos e ver se dá igual. Hoje ela organiza expedições: quem vai na frente, quem forma dupla, que senha abre a câmara. Às vezes a ordem importa; às vezes não.",
+  "en": "Delta likes counting in two ways and checking whether it matches. Today she organises expeditions: who goes first, who pairs up, which password opens the chamber. Sometimes order matters; sometimes it doesn't."
+ },
+ "licao": {
+  "ideia": {
+   "pt": "Princípio multiplicativo: se uma escolha tem m jeitos e a seguinte tem n jeitos, juntas têm m × n. Quando a ordem importa (pódio, senha, fila), escolher k de n sem repetir dá n × (n − 1) × … (k fatores): é o arranjo. Quando a ordem não importa (dupla, grupo), cada grupo foi contado k! vezes (todas as ordens dele), então dividimos: é a combinação, C(n, k) = arranjo ÷ k!.",
+   "en": "Multiplication principle: if one choice has m ways and the next has n ways, together they have m × n. When order matters (podium, password, queue), choosing k of n without repeats gives n × (n − 1) × … (k factors): that's a permutation. When order doesn't matter (pair, group), each group was counted k! times (all its orders), so we divide: that's a combination, C(n, k) = permutations ÷ k!."
+  },
+  "exemplo": {
+   "figura": null,
+   "passos": [
+    {
+     "pt": "Três boias, A, B e C. Quantas filas de 2 (1ª e 2ª posição)?",
+     "en": "Three buoys, A, B and C. How many queues of 2 (1st and 2nd place)?"
+    },
+    {
+     "pt": "1ª posição: 3 opções; 2ª: sobram 2. Total 3 × 2 = 6: AB, BA, AC, CA, BC, CB.",
+     "en": "1st place: 3 options; 2nd: 2 left. Total 3 × 2 = 6: AB, BA, AC, CA, BC, CB."
+    },
+    {
+     "pt": "E duplas, sem ordem? AB e BA são a mesma dupla. Cada dupla apareceu 2! = 2 vezes.",
+     "en": "And pairs, without order? AB and BA are the same pair. Each pair appeared 2! = 2 times."
+    },
+    {
+     "pt": "Duplas: 6 ÷ 2 = 3 ({A, B}, {A, C}, {B, C}).",
+     "en": "Pairs: 6 ÷ 2 = 3 ({A, B}, {A, C}, {B, C})."
+    }
+   ]
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Quantas senhas de 2 dígitos diferentes dá para formar com os dígitos de 0 a 9?",
+    "en": "How many passwords of 2 different digits can be made with the digits 0 to 9?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "90",
+      "en": "90"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: 10 opções para o primeiro, 9 para o segundo. Numa senha a ordem importa (12 ≠ 21).",
+      "en": "Right: 10 options for the first, 9 for the second. In a password order matters (12 ≠ 21)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "45",
+      "en": "45"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "45 conta grupos sem ordem. Mas a senha 12 é diferente da 21.",
+      "en": "45 counts groups without order. But password 12 is different from 21."
+     }
+    },
+    {
+     "texto": {
+      "pt": "100",
+      "en": "100"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "100 permite repetir (como 33). O enunciado pede dígitos diferentes.",
+      "en": "100 allows repeats (like 33). The question asks for different digits."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "tipo": "numero",
+   "previsao": {
+    "pergunta": {
+     "pt": "Estime antes: quantas filas diferentes?",
+     "en": "Estimate first: how many different queues?"
+    },
+    "opcoes": [
+     {
+      "pt": "menos de 20",
+      "en": "fewer than 20"
+     },
+     {
+      "pt": "entre 20 e 100",
+      "en": "between 20 and 100"
+     },
+     {
+      "pt": "mais de 100",
+      "en": "more than 100"
+     }
+    ],
+    "resposta": 1
+   },
+   "pedido": {
+    "pt": "Cinco conchas raras e uma vitrine com 3 lugares numerados (1º, 2º, 3º). De quantas formas dá para ocupar a vitrine, sem repetir concha?",
+    "en": "Five rare shells and a display case with 3 numbered places (1st, 2nd, 3rd). In how many ways can the case be filled, without repeating a shell?"
+   },
+   "resposta": 60,
+   "tolerancia": 0,
+   "erros": [
+    {
+     "valor": 125,
+     "fb": {
+      "pt": "5 × 5 × 5 deixaria a mesma concha em dois lugares. Depois de escolher uma, sobram 4.",
+      "en": "5 × 5 × 5 would put the same shell in two places. After choosing one, 4 are left."
+     }
+    },
+    {
+     "valor": 10,
+     "fb": {
+      "pt": "10 é o número de grupos de 3 sem ordem. Aqui os lugares são numerados: a ordem importa.",
+      "en": "10 is the number of groups of 3 without order. Here the places are numbered: order matters."
+     }
+    },
+    {
+     "valor": 15,
+     "fb": {
+      "pt": "5 × 3 mistura o número de conchas com o de lugares. Pense lugar por lugar: 5, depois 4, depois 3.",
+      "en": "5 × 3 mixes the number of shells with the number of places. Think place by place: 5, then 4, then 3."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantas conchas podem ir para o 1º lugar? E para o 2º, depois disso?",
+     "en": "How many shells can go in 1st place? And in 2nd, after that?"
+    },
+    {
+     "pt": "1º: 5 opções; 2º: 4; 3º: 3. Multiplique.",
+     "en": "1st: 5 options; 2nd: 4; 3rd: 3. Multiply."
+    },
+    {
+     "pt": "5 × 4 × 3 = 60.",
+     "en": "5 × 4 × 3 = 60."
+    }
+   ],
+   "concluir": {
+    "pt": "Arranjo de 5, 3 a 3: 5 × 4 × 3 = 60.",
+    "en": "Permutations of 5 taken 3 at a time: 5 × 4 × 3 = 60."
+   }
+  },
+  {
+   "tipo": "numero",
+   "quem": "nautilus",
+   "pedido": {
+    "pt": "Dos 5 exploradores, 2 vão juntos ao fundo, como dupla (sem chefe nem ordem). Quantas duplas diferentes são possíveis?",
+    "en": "Of the 5 explorers, 2 go down together as a pair (no leader, no order). How many different pairs are possible?"
+   },
+   "resposta": 10,
+   "tolerancia": 0,
+   "erros": [
+    {
+     "valor": 20,
+     "fb": {
+      "pt": "20 = 5 × 4 conta a dupla Ana-Beto e a dupla Beto-Ana separadas. Sem ordem, divida por 2.",
+      "en": "20 = 5 × 4 counts the pair Ana-Ben and the pair Ben-Ana separately. Without order, divide by 2."
+     }
+    },
+    {
+     "valor": 25,
+     "fb": {
+      "pt": "25 = 5 × 5 deixa alguém formar dupla consigo mesmo.",
+      "en": "25 = 5 × 5 lets someone pair up with themselves."
+     }
+    },
+    {
+     "valor": 5,
+     "fb": {
+      "pt": "Há mais duplas do que pessoas: cada pessoa pode formar dupla com 4 outras.",
+      "en": "There are more pairs than people: each person can pair up with 4 others."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Se a ordem importasse, quantas seriam?",
+     "en": "If order mattered, how many would there be?"
+    },
+    {
+     "pt": "Com ordem: 5 × 4 = 20. Cada dupla foi contada quantas vezes?",
+     "en": "With order: 5 × 4 = 20. How many times was each pair counted?"
+    },
+    {
+     "pt": "Cada dupla aparece 2 vezes (AB e BA): 20 ÷ 2 = 10.",
+     "en": "Each pair appears twice (AB and BA): 20 ÷ 2 = 10."
+    }
+   ],
+   "concluir": {
+    "pt": "C(5, 2) = 20 ÷ 2 = 10. Tirar a ordem é dividir pelas ordens repetidas.",
+    "en": "C(5, 2) = 20 ÷ 2 = 10. Removing order means dividing by the repeated orders."
+   }
+  },
+  {
+   "tipo": "escolha",
+   "pedido": {
+    "pt": "Em qual destas situações a ordem importa?",
+    "en": "In which of these situations does order matter?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Escolher 3 pessoas para uma comissão",
+      "en": "Choosing 3 people for a committee"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Numa comissão sem cargos, {Ana, Beto, Caio} é a mesma comissão em qualquer ordem.",
+      "en": "In a committee without roles, {Ana, Ben, Cal} is the same committee in any order."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Ouro, prata e bronze de uma corrida",
+      "en": "Gold, silver and bronze in a race"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: Ana com ouro e Beto com prata é diferente do contrário. Pódio é arranjo.",
+      "en": "Right: Ana with gold and Ben with silver is different from the reverse. A podium is a permutation."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Três frutas para uma salada",
+      "en": "Three fruits for a salad"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A salada fica igual qualquer que seja a ordem em que as frutas entram.",
+      "en": "The salad is the same whatever order the fruits go in."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma mão de 5 cartas",
+      "en": "A hand of 5 cards"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A mão é a mesma, seja qual for a ordem em que você recebeu as cartas.",
+      "en": "The hand is the same, whatever order you received the cards in."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Pergunte-se: trocar dois elementos de lugar muda o resultado?",
+     "en": "Ask yourself: does swapping two elements change the result?"
+    },
+    {
+     "pt": "Procure a situação em que cada posição tem um papel diferente.",
+     "en": "Look for the situation where each position has a different role."
+    },
+    {
+     "pt": "No pódio, 1º, 2º e 3º lugar são papéis diferentes.",
+     "en": "On a podium, 1st, 2nd and 3rd place are different roles."
+    }
+   ],
+   "concluir": {
+    "pt": "Papéis diferentes = a ordem importa = arranjo. Mesmo papel = combinação.",
+    "en": "Different roles = order matters = permutation. Same role = combination."
+   }
+  }
+ ],
+ "transferencia": {
+  "tipo": "numero",
+  "quem": "axiom",
+  "pedido": {
+   "pt": "Axiom criou senhas de 3 letras diferentes usando A, B, C, D e E, com uma regra: toda senha começa com A. Quantas senhas obedecem à regra?",
+   "en": "Axiom created passwords of 3 different letters using A, B, C, D and E, with one rule: every password starts with A. How many passwords follow the rule?"
+  },
+  "resposta": 12,
+  "tolerancia": 0,
+  "erros": [
+   {
+    "valor": 60,
+    "fb": {
+     "pt": "60 são todas as senhas de 3 letras diferentes. A regra fixa a primeira letra.",
+     "en": "60 is every password of 3 different letters. The rule fixes the first letter."
+    }
+   },
+   {
+    "valor": 16,
+    "fb": {
+     "pt": "4 × 4 repete letra. Depois do A e da 2ª letra, sobram 3.",
+     "en": "4 × 4 repeats a letter. After A and the 2nd letter, 3 are left."
+    }
+   },
+   {
+    "valor": 6,
+    "fb": {
+     "pt": "6 conta grupos sem ordem para as duas últimas letras. Numa senha, BC ≠ CB.",
+     "en": "6 counts groups without order for the last two letters. In a password, BC ≠ CB."
+    }
+   }
+  ],
+  "pistas": [
+   {
+    "pt": "A primeira posição tem quantas opções, com a regra?",
+    "en": "How many options does the first position have, with the rule?"
+   },
+   {
+    "pt": "1ª: só A (1 opção). Sobram B, C, D, E para as outras duas, sem repetir.",
+    "en": "1st: only A (1 option). B, C, D, E are left for the other two, without repeating."
+   },
+   {
+    "pt": "1 × 4 × 3 = 12.",
+    "en": "1 × 4 × 3 = 12."
+   }
+  ],
+  "concluir": {
+   "pt": "Uma restrição fixa uma escolha: 1 × 4 × 3 = 12. O princípio multiplicativo resolve sem lista.",
+   "en": "A constraint fixes a choice: 1 × 4 × 3 = 12. The multiplication principle solves it without a list."
+  }
+ }
+}

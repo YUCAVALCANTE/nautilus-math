@@ -1,0 +1,360 @@
+{
+ "id": "distancias",
+ "quem": "delta",
+ "titulo": {
+  "pt": "Entre duas antenas",
+  "en": "Between two antennas"
+ },
+ "seo": {
+  "slug": "mediatriz-e-distancia-de-ponto-a-reta",
+  "titulo": {
+   "pt": "Mediatriz e distância de ponto a reta, com coordenadas",
+   "en": "Perpendicular bisector and point-to-line distance, with coordinates"
+  },
+  "descricao": {
+   "pt": "Ache pontos à mesma distância de duas antenas, calcule a distância de um ponto a uma reta com o produto vetorial e trate pontos alinhados. Grátis.",
+   "en": "Find points at the same distance from two antennas, compute a point-to-line distance with the cross product and handle aligned points. Free."
+  }
+ },
+ "abertura": {
+  "pt": "Duas antenas iluminam a câmara. Delta quer instalar uma estação que receba o mesmo sinal das duas e, de preferência, longe da parede que corta a câmara.",
+  "en": "Two antennas light up the chamber. Delta wants to install a station that receives the same signal from both and, ideally, far from the wall that cuts across the chamber."
+ },
+ "licao": {
+  "ideia": {
+   "pt": "Os pontos à mesma distância de A e de B formam a mediatriz: a reta perpendicular a AB que passa pelo ponto médio. A distância de um ponto P até a reta que passa por A e B é a altura de um paralelogramo: d = |(B − A) × (P − A)| ÷ ‖B − A‖. O sinal de (B − A) × (P − A) diz o lado; zero diz que P está na reta (pontos alinhados, um caso-limite).",
+   "en": "The points at the same distance from A and B form the perpendicular bisector: the line perpendicular to AB through the midpoint. The distance from a point P to the line through A and B is a parallelogram's height: d = |(B − A) × (P − A)| ÷ ‖B − A‖. The sign of (B − A) × (P − A) gives the side; zero says P is on the line (aligned points, an edge case)."
+  },
+  "exemplo": {
+   "figura": {
+    "tipo": "vetores",
+    "vetores": [
+     {
+      "nome": "reta",
+      "v": [
+       5,
+       0
+      ],
+      "de": [
+       -1,
+       0
+      ]
+     },
+     {
+      "nome": "P",
+      "v": [
+       3,
+       4
+      ],
+      "destaque": true
+     }
+    ]
+   },
+   "passos": [
+    {
+     "pt": "Reta pelo eixo x: A = (0, 0), B = (1, 0). Ponto P = (3, 4).",
+     "en": "Line along the x axis: A = (0, 0), B = (1, 0). Point P = (3, 4)."
+    },
+    {
+     "pt": "(B − A) × (P − A) = (1, 0) × (3, 4) = 1·4 − 0·3 = 4.",
+     "en": "(B − A) × (P − A) = (1, 0) × (3, 4) = 1·4 − 0·3 = 4."
+    },
+    {
+     "pt": "‖B − A‖ = 1, então d = 4 ÷ 1 = 4: a altura de P acima do eixo.",
+     "en": "‖B − A‖ = 1, so d = 4 ÷ 1 = 4: P's height above the axis."
+    },
+    {
+     "pt": "O sinal positivo diz que P está à esquerda de quem anda de A para B.",
+     "en": "The positive sign says P is to the left of someone walking from A to B."
+    }
+   ]
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Qual a distância do ponto (2, 5) ao eixo x?",
+    "en": "What is the distance from the point (2, 5) to the x axis?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "5",
+      "en": "5"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a distância até uma reta é a menor, na perpendicular. Até o eixo x, é |y|.",
+      "en": "Right: the distance to a line is the shortest one, perpendicular. To the x axis, it's |y|."
+     }
+    },
+    {
+     "texto": {
+      "pt": "√29",
+      "en": "√29"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "√29 é a distância até a origem. Até a reta, o caminho mais curto desce reto.",
+      "en": "√29 is the distance to the origin. To the line, the shortest path goes straight down."
+     }
+    },
+    {
+     "texto": {
+      "pt": "2",
+      "en": "2"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "2 seria a distância até o eixo y.",
+      "en": "2 would be the distance to the y axis."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "tipo": "vetor",
+   "condicao": "equidistante",
+   "comoPonto": true,
+   "fixos": [
+    {
+     "nome": "A",
+     "v": [
+      -2,
+      1
+     ],
+     "ponto": true
+    },
+    {
+     "nome": "B",
+     "v": [
+      2,
+      -1
+     ],
+     "ponto": true
+    }
+   ],
+   "livres": [
+    {
+     "nome": "P",
+     "inicio": [
+      3,
+      0
+     ]
+    }
+   ],
+   "mostrar": [
+    "pontas"
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Quantos pontos estão à mesma distância de A e de B?",
+     "en": "How many points are at the same distance from A and B?"
+    },
+    "opcoes": [
+     {
+      "pt": "só um, o ponto médio",
+      "en": "just one, the midpoint"
+     },
+     {
+      "pt": "dois",
+      "en": "two"
+     },
+     {
+      "pt": "infinitos, numa reta",
+      "en": "infinitely many, on a line"
+     }
+    ],
+    "resposta": 2
+   },
+   "pedido": {
+    "pt": "Ponha a estação P à mesma distância das antenas A = (−2, 1) e B = (2, −1). O ponto médio é fácil demais: ache outro.",
+    "en": "Place station P at the same distance from antennas A = (−2, 1) and B = (2, −1). The midpoint is too easy: find another one."
+   },
+   "pistas": [
+    {
+     "pt": "O ponto médio de AB é (0, 0). A mediatriz passa por ele e é perpendicular a AB.",
+     "en": "The midpoint of AB is (0, 0). The bisector passes through it and is perpendicular to AB."
+    },
+    {
+     "pt": "AB = (4, −2). Uma direção perpendicular é (1, 2) (o produto escalar dá 0).",
+     "en": "AB = (4, −2). A perpendicular direction is (1, 2) (the dot product gives 0)."
+    },
+    {
+     "pt": "Ande de (0, 0) na direção (1, 2): P = (1, 2) ou (2, 4) ou (−1, −2).",
+     "en": "Walk from (0, 0) in direction (1, 2): P = (1, 2) or (2, 4) or (−1, −2)."
+    }
+   ],
+   "concluir": {
+    "pt": "Todos os pontos da mediatriz servem: d(P, A) = d(P, B). É assim que se divide um mapa entre as antenas mais próximas.",
+    "en": "Every point on the bisector works: d(P, A) = d(P, B). That's how a map is split between the nearest antennas."
+   }
+  },
+  {
+   "tipo": "vetor",
+   "condicao": "a_esquerda",
+   "valor": 3,
+   "comoPonto": true,
+   "quem": "nautilus",
+   "fixos": [
+    {
+     "nome": "parede",
+     "v": [
+      8,
+      4
+     ],
+     "de": [
+      -4,
+      -2
+     ]
+    }
+   ],
+   "livres": [
+    {
+     "nome": "P",
+     "inicio": [
+      2,
+      -2
+     ]
+    }
+   ],
+   "mostrar": [
+    "lado"
+   ],
+   "pedido": {
+    "pt": "A parede vai de (−4, −2) na direção da seta. Ponha P do lado esquerdo dela, a pelo menos 3 de distância da reta.",
+    "en": "The wall goes from (−4, −2) in the arrow's direction. Place P on its left side, at least 3 away from the line."
+   },
+   "pistas": [
+    {
+     "pt": "Andando na direção da seta, qual lado é a esquerda: acima ou abaixo da parede?",
+     "en": "Walking in the arrow's direction, which side is the left: above or below the wall?"
+    },
+    {
+     "pt": "Acima. Agora afaste P: a leitura mostra a distância até a reta.",
+     "en": "Above. Now move P away: the reading shows the distance to the line."
+    },
+    {
+     "pt": "P = (−2, 3): (8, 4) × (2, 5) = 32, e 32 ÷ √80 ≈ 3,58.",
+     "en": "P = (−2, 3): (8, 4) × (2, 5) = 32, and 32 ÷ √80 ≈ 3.58."
+    }
+   ],
+   "concluir": {
+    "pt": "Lado pelo sinal, distância pelo tamanho: o mesmo produto vetorial responde as duas perguntas.",
+    "en": "Side from the sign, distance from the size: the same cross product answers both questions."
+   }
+  },
+  {
+   "tipo": "numero",
+   "quem": "axiom",
+   "pedido": {
+    "pt": "Qual a distância do ponto P = (1, 7) à reta que passa por A = (0, 1) e B = (4, 4)?",
+    "en": "What is the distance from point P = (1, 7) to the line through A = (0, 1) and B = (4, 4)?"
+   },
+   "resposta": 4.2,
+   "tolerancia": 0.01,
+   "erros": [
+    {
+     "valor": 21,
+     "fb": {
+      "pt": "21 é o produto vetorial (a área do paralelogramo). Falta dividir pela base ‖B − A‖ = 5.",
+      "en": "21 is the cross product (the parallelogram's area). You still need to divide by the base ‖B − A‖ = 5."
+     }
+    },
+    {
+     "valor": 6.083,
+     "fb": {
+      "pt": "Parece √37, a distância de P até A. Até a reta, o caminho é na perpendicular.",
+      "en": "Looks like √37, the distance from P to A. To the line, the path is perpendicular."
+     }
+    },
+    {
+     "valor": 5,
+     "fb": {
+      "pt": "5 é ‖B − A‖, a base. A distância é área ÷ base.",
+      "en": "5 is ‖B − A‖, the base. The distance is area ÷ base."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Monte B − A e P − A.",
+     "en": "Build B − A and P − A."
+    },
+    {
+     "pt": "B − A = (4, 3), P − A = (1, 6). Vetorial: 4·6 − 3·1. ‖B − A‖ = 5.",
+     "en": "B − A = (4, 3), P − A = (1, 6). Cross: 4·6 − 3·1. ‖B − A‖ = 5."
+    },
+    {
+     "pt": "21 ÷ 5 = 4,2.",
+     "en": "21 ÷ 5 = 4.2."
+    }
+   ],
+   "concluir": {
+    "pt": "d = 21 ÷ 5 = 4,2. Área do paralelogramo dividida pela base dá a altura.",
+    "en": "d = 21 ÷ 5 = 4.2. Parallelogram area divided by base gives the height."
+   }
+  }
+ ],
+ "transferencia": {
+  "tipo": "escolha",
+  "quem": "delta",
+  "pedido": {
+   "pt": "Num programa, o teste de lado para A = (0, 0), B = (2, 2) e C = (5, 5) deu exatamente 0. O que o programa deve concluir?",
+   "en": "In a program, the side test for A = (0, 0), B = (2, 2) and C = (5, 5) gave exactly 0. What should the program conclude?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "Os três estão alinhados: C não está nem à esquerda nem à direita",
+     "en": "The three are aligned: C is neither left nor right"
+    },
+    "ok": true,
+    "fb": {
+     "pt": "Isso: vetorial zero = colineares. É o caso-limite que precisa de um ramo próprio no código (por exemplo, conferir se C está entre A e B).",
+     "en": "Right: zero cross product = collinear. It's the edge case that needs its own branch in the code (for example, checking whether C is between A and B)."
+    }
+   },
+   {
+    "texto": {
+     "pt": "C está à esquerda",
+     "en": "C is on the left"
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Esquerda exigiria um valor positivo. Zero é outra resposta.",
+     "en": "Left would need a positive value. Zero is a different answer."
+    }
+   },
+   {
+    "texto": {
+     "pt": "O cálculo falhou e deve ser refeito",
+     "en": "The calculation failed and must be redone"
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Não falhou: (2, 2) × (5, 5) = 10 − 10 = 0. É um resultado válido e importante.",
+     "en": "It didn't fail: (2, 2) × (5, 5) = 10 − 10 = 0. It's a valid and important result."
+    }
+   }
+  ],
+  "pistas": [
+   {
+    "pt": "O que o sinal zero significa no teste de lado?",
+    "en": "What does a zero sign mean in the side test?"
+   },
+   {
+    "pt": "Zero: nem esquerda nem direita. Os três pontos estão na mesma reta y = x.",
+    "en": "Zero: neither left nor right. The three points lie on the same line y = x."
+   },
+   {
+    "pt": "Colineares. O programa precisa tratar esse caso à parte.",
+    "en": "Collinear. The program must handle this case separately."
+   }
+  ],
+  "concluir": {
+   "pt": "Validar um algoritmo de geometria é testar o caso típico e os casos-limite: pontas, alinhamento, segmentos que só encostam.",
+   "en": "Validating a geometry algorithm means testing the typical case and the edge cases: ends, alignment, segments that just touch."
+  }
+ }
+}

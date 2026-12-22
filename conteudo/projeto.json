@@ -1,0 +1,1443 @@
+{
+ "titulo": {
+  "pt": "Projeto final",
+  "en": "Final project"
+ },
+ "intro": {
+  "pt": "Você atravessou os dez mundos. Agora escolha um problema computacional e trate-o do jeito que um profissional trataria: representação formal, cálculo, visualização, hipótese, validação por casos-limite e uma discussão honesta de erros e limitações. No fim, você escreve um relatório curto que pode imprimir ou guardar no portfólio.",
+  "en": "You have crossed the ten worlds. Now pick a computational problem and treat it the way a professional would: formal representation, calculation, visualisation, hypothesis, validation with edge cases and an honest discussion of errors and limitations. At the end, you write a short report you can print or keep in your portfolio."
+ },
+ "relatorio": [
+  {
+   "id": "hipotese",
+   "rotulo": {
+    "pt": "Hipótese",
+    "en": "Hypothesis"
+   },
+   "ajuda": {
+    "pt": "Qual era o seu palpite antes de calcular? Ele se confirmou? O que mudou na sua cabeça?",
+    "en": "What was your guess before calculating? Was it confirmed? What changed in your mind?"
+   }
+  },
+  {
+   "id": "casos",
+   "rotulo": {
+    "pt": "Validação por casos-limite",
+    "en": "Validation with edge cases"
+   },
+   "ajuda": {
+    "pt": "Que caso-limite você testou e o que ele mostrou sobre o método?",
+    "en": "Which edge case did you test and what did it show about the method?"
+   }
+  },
+  {
+   "id": "limites",
+   "rotulo": {
+    "pt": "Erros e limitações",
+    "en": "Errors and limitations"
+   },
+   "ajuda": {
+    "pt": "O que o modelo deixa de fora? Em que situação a resposta dele seria enganosa?",
+    "en": "What does the model leave out? In what situation would its answer be misleading?"
+   }
+  },
+  {
+   "id": "conexao",
+   "rotulo": {
+    "pt": "Conexão",
+    "en": "Connection"
+   },
+   "ajuda": {
+    "pt": "Onde esse problema aparece em outro jogo da Code Fauna ou no seu trabalho?",
+    "en": "Where does this problem show up in another Code Fauna game or in your work?"
+   }
+  }
+ ],
+ "problemas": [
+  {
+   "id": "projeto-antenas",
+   "area": {
+    "pt": "Geometria",
+    "en": "Geometry"
+   },
+   "liga": "Tern.net",
+   "quem": "nautilus",
+   "icone": "antenas",
+   "titulo": {
+    "pt": "Projeto: quem atende este ponto?",
+    "en": "Project: who serves this point?"
+   },
+   "resumo": {
+    "pt": "Duas antenas cobrem a câmara. Decida qual atende cada ponto, desenhe a fronteira entre as zonas e trate o empate.",
+    "en": "Two antennas cover the chamber. Decide which one serves each point, draw the border between the zones and handle the tie."
+   },
+   "formal": {
+    "pt": "Antenas A = (−3, 0) e B = (3, 2). O ponto P é atendido pela antena mais próxima: A se d(P, A) < d(P, B), B se d(P, B) < d(P, A). A fronteira é o conjunto dos P com d(P, A) = d(P, B).",
+    "en": "Antennas A = (−3, 0) and B = (3, 2). Point P is served by the nearest antenna: A if d(P, A) < d(P, B), B if d(P, B) < d(P, A). The border is the set of P with d(P, A) = d(P, B)."
+   },
+   "figura": {
+    "tipo": "vetores",
+    "vetores": [
+     {
+      "nome": "A",
+      "v": [
+       -3,
+       0
+      ]
+     },
+     {
+      "nome": "B",
+      "v": [
+       3,
+       2
+      ],
+      "destaque": true
+     }
+    ]
+   },
+   "abertura": {
+    "pt": "Na Tern.net, cada celular conversa com a antena mais próxima. Aqui você monta essa regra do zero e descobre onde ela fica delicada.",
+    "en": "In Tern.net, each phone talks to the nearest antenna. Here you build that rule from scratch and find where it gets delicate."
+   },
+   "etapas": [
+    {
+     "tipo": "escolha",
+     "quem": "axiom",
+     "pedido": {
+      "pt": "Representação formal: qual regra diz, sem ambiguidade, quando o ponto P é atendido pela antena A?",
+      "en": "Formal representation: which rule says, without ambiguity, when point P is served by antenna A?"
+     },
+     "opcoes": [
+      {
+       "texto": {
+        "pt": "d(P, A) < d(P, B)",
+        "en": "d(P, A) < d(P, B)"
+       },
+       "ok": true,
+       "fb": {
+        "pt": "Isso: uma comparação de distâncias. E repare: ela deixa de fora o empate, que vamos tratar depois.",
+        "en": "Right: a comparison of distances. And notice: it leaves out the tie, which we will handle later."
+       }
+      },
+      {
+       "texto": {
+        "pt": "P está à esquerda do eixo y",
+        "en": "P is left of the y axis"
+       },
+       "ok": false,
+       "fb": {
+        "pt": "O eixo y não tem nada a ver com as antenas. A regra precisa usar A e B.",
+        "en": "The y axis has nothing to do with the antennas. The rule must use A and B."
+       }
+      },
+      {
+       "texto": {
+        "pt": "|Pₓ − Aₓ| < |Pₓ − Bₓ|",
+        "en": "|Pₓ − Aₓ| < |Pₓ − Bₓ|"
+       },
+       "ok": false,
+       "fb": {
+        "pt": "Isso compara só a coordenada x. Um ponto pode estar perto em x e longe em y.",
+        "en": "That compares only the x coordinate. A point can be close in x and far in y."
+       }
+      }
+     ],
+     "pistas": [
+      {
+       "pt": "\"Mais próxima\" é uma comparação de quê?",
+       "en": "\"Nearest\" is a comparison of what?"
+      },
+      {
+       "pt": "De distâncias, com as duas coordenadas.",
+       "en": "Of distances, with both coordinates."
+      },
+      {
+       "pt": "d(P, A) < d(P, B).",
+       "en": "d(P, A) < d(P, B)."
+      }
+     ],
+     "concluir": {
+      "pt": "Regra formal escrita. Agora, calcular.",
+      "en": "Formal rule written. Now, calculate."
+     }
+    },
+    {
+     "tipo": "numero",
+     "pedido": {
+      "pt": "Cálculo: o ponto P = (0, 3). Quanto vale d(P, A)² − d(P, B)²? (Positivo quer dizer que B está mais perto.)",
+      "en": "Calculation: point P = (0, 3). What is d(P, A)² − d(P, B)²? (Positive means B is closer.)"
+     },
+     "resposta": 8,
+     "tolerancia": 0,
+     "erros": [
+      {
+       "valor": -8,
+       "fb": {
+        "pt": "Sinal trocado: d(P, A)² = 9 + 9 = 18 e d(P, B)² = 9 + 1 = 10. 18 − 10.",
+        "en": "Sign swapped: d(P, A)² = 9 + 9 = 18 and d(P, B)² = 9 + 1 = 10. 18 − 10."
+       }
+      },
+      {
+       "valor": 18,
+       "fb": {
+        "pt": "18 é só d(P, A)². Falta subtrair d(P, B)² = 10.",
+        "en": "18 is only d(P, A)². You still need to subtract d(P, B)² = 10."
+       }
+      }
+     ],
+     "pistas": [
+      {
+       "pt": "Calcule os dois quadrados de distância.",
+       "en": "Compute both squared distances."
+      },
+      {
+       "pt": "P − A = (3, 3); P − B = (−3, 1).",
+       "en": "P − A = (3, 3); P − B = (−3, 1)."
+      },
+      {
+       "pt": "18 − 10 = 8: B atende P.",
+       "en": "18 − 10 = 8: B serves P."
+      }
+     ],
+     "concluir": {
+      "pt": "8 > 0: B está mais perto. Comparar quadrados evita raízes, e o resultado é o mesmo.",
+      "en": "8 > 0: B is closer. Comparing squares avoids roots, and the result is the same."
+     }
+    },
+    {
+     "tipo": "vetor",
+     "condicao": "equidistante",
+     "comoPonto": true,
+     "fixos": [
+      {
+       "nome": "A",
+       "v": [
+        -3,
+        0
+       ],
+       "ponto": true
+      },
+      {
+       "nome": "B",
+       "v": [
+        3,
+        2
+       ],
+       "ponto": true
+      }
+     ],
+     "livres": [
+      {
+       "nome": "P",
+       "inicio": [
+        0,
+        3
+       ]
+      }
+     ],
+     "mostrar": [
+      "pontas"
+     ],
+     "previsao": {
+      "pergunta": {
+       "pt": "Hipótese: a fronteira entre as zonas de A e de B é…",
+       "en": "Hypothesis: the border between A's and B's zones is…"
+      },
+      "opcoes": [
+       {
+        "pt": "uma reta perpendicular a AB",
+        "en": "a line perpendicular to AB"
+       },
+       {
+        "pt": "um círculo em volta de A",
+        "en": "a circle around A"
+       },
+       {
+        "pt": "a própria reta AB",
+        "en": "the line AB itself"
+       }
+      ],
+      "resposta": 0
+     },
+     "pedido": {
+      "pt": "Visualização: ache um ponto da fronteira (à mesma distância de A e de B) que não seja o ponto médio.",
+      "en": "Visualisation: find a point on the border (at the same distance from A and B) that isn't the midpoint."
+     },
+     "pistas": [
+      {
+       "pt": "O ponto médio de AB é (0, 1). AB = (6, 2).",
+       "en": "The midpoint of AB is (0, 1). AB = (6, 2)."
+      },
+      {
+       "pt": "Uma direção perpendicular a (6, 2) é (−1, 3).",
+       "en": "A direction perpendicular to (6, 2) is (−1, 3)."
+      },
+      {
+       "pt": "(0, 1) + (1, −3) = (1, −2), ou (0, 1) + (−1, 3) = (−1, 4).",
+       "en": "(0, 1) + (1, −3) = (1, −2), or (0, 1) + (−1, 3) = (−1, 4)."
+      }
+     ],
+     "concluir": {
+      "pt": "A fronteira é a mediatriz de AB. Com mais antenas, essas fronteiras formam o diagrama de Voronoi.",
+      "en": "The border is AB's perpendicular bisector. With more antennas, these borders form the Voronoi diagram."
+     }
+    },
+    {
+     "tipo": "escolha",
+     "quem": "delta",
+     "pedido": {
+      "pt": "Caso-limite: um celular está exatamente na fronteira, com d(P, A) = d(P, B). O que o sistema deve fazer?",
+      "en": "Edge case: a phone is exactly on the border, with d(P, A) = d(P, B). What should the system do?"
+     },
+     "opcoes": [
+      {
+       "texto": {
+        "pt": "Ter uma regra explícita de desempate e um teste só para esse caso",
+        "en": "Have an explicit tie-break rule and a test just for this case"
+       },
+       "ok": true,
+       "fb": {
+        "pt": "Isso: sem regra, o código pode escolher ao acaso ou alternar sem parar. Caso-limite vira teste.",
+        "en": "Right: without a rule, the code may choose at random or keep flipping. Edge case becomes a test."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Nada: isso nunca acontece de verdade",
+        "en": "Nothing: it never really happens"
+       },
+       "ok": false,
+       "fb": {
+        "pt": "Com coordenadas inteiras ou arredondadas, empates acontecem. E acontecem justamente onde o sistema está mais instável.",
+        "en": "With integer or rounded coordinates, ties happen. And they happen exactly where the system is least stable."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Desligar o celular",
+        "en": "Switch the phone off"
+       },
+       "ok": false,
+       "fb": {
+        "pt": "Um empate não é erro do usuário. A regra precisa cobri-lo.",
+        "en": "A tie isn't the user's fault. The rule must cover it."
+       }
+      }
+     ],
+     "pistas": [
+      {
+       "pt": "A regra d(P, A) < d(P, B) responde algo quando há igualdade?",
+       "en": "Does the rule d(P, A) < d(P, B) answer anything when they are equal?"
+      },
+      {
+       "pt": "Não: nem A nem B. Falta um caso.",
+       "en": "No: neither A nor B. A case is missing."
+      },
+      {
+       "pt": "Escreva a regra de desempate e um teste para ela.",
+       "en": "Write the tie-break rule and a test for it."
+      }
+     ],
+     "concluir": {
+      "pt": "Validado: caso típico (P mais perto de B) e caso-limite (empate).",
+      "en": "Validated: typical case (P closer to B) and edge case (tie)."
+     }
+    }
+   ],
+   "transferencia": {
+    "tipo": "escolha",
+    "quem": "axiom",
+    "pedido": {
+     "pt": "Erros e limitações: o que o modelo \"antena mais próxima pela régua\" deixa de fora?",
+     "en": "Errors and limitations: what does the \"nearest antenna by ruler\" model leave out?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Prédios, relevo, potência diferente das antenas e lotação: é uma aproximação",
+       "en": "Buildings, terrain, different antenna power and load: it's an approximation"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o modelo é útil como primeira aproximação, mas a rede real mede o sinal recebido. Dizer isso faz parte da resposta.",
+       "en": "Right: the model is useful as a first approximation, but the real network measures the received signal. Saying so is part of the answer."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nada: distância decide tudo",
+       "en": "Nothing: distance decides everything"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Uma parede entre você e a antena mais próxima muda tudo.",
+       "en": "A wall between you and the nearest antenna changes everything."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Só o erro de arredondamento",
+       "en": "Only rounding error"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Arredondamento é o menor dos problemas aqui. O modelo ignora a física do sinal.",
+       "en": "Rounding is the least of the problems here. The model ignores the physics of the signal."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Pense num celular dentro de um prédio.",
+      "en": "Think of a phone inside a building."
+     },
+     {
+      "pt": "O sinal não anda só em linha reta pelo vazio.",
+      "en": "The signal doesn't only travel in a straight line through empty space."
+     },
+     {
+      "pt": "Prédios, relevo, potência e lotação ficam de fora.",
+      "en": "Buildings, terrain, power and load are left out."
+     }
+    ],
+    "concluir": {
+     "pt": "Modelo, cálculo, figura, hipótese, caso-limite e limites: falta só o seu relatório.",
+     "en": "Model, calculation, figure, hypothesis, edge case and limits: only your report is left."
+    }
+   }
+  },
+  {
+   "id": "projeto-rotas",
+   "area": {
+    "pt": "Grafos",
+    "en": "Graphs"
+   },
+   "liga": "Tern.net",
+   "quem": "axiom",
+   "icone": "rotas",
+   "titulo": {
+    "pt": "Projeto: o caminho dos pacotes",
+    "en": "Project: the packets' path"
+   },
+   "resumo": {
+    "pt": "Seis roteadores, enlaces com latência. Ache a rota mais rápida até o servidor, compare com a de menos saltos e recalcule quando um roteador cai.",
+    "en": "Six routers, links with latency. Find the fastest route to the server, compare it with the one with fewer hops and recompute when a router fails."
+   },
+   "formal": {
+    "pt": "Grafo não dirigido: vértices R1 a R6 (roteadores), arestas (enlaces) com peso = latência em milissegundos. Objetivo: a rota de R1 até R6 com a menor soma de latências.",
+    "en": "Undirected graph: vertices R1 to R6 (routers), edges (links) weighted by latency in milliseconds. Goal: the route from R1 to R6 with the lowest total latency."
+   },
+   "figura": {
+    "tipo": "grafo",
+    "grafo": {
+     "nos": [
+      {
+       "id": "R1",
+       "x": 50,
+       "y": 150,
+       "rotulo": {
+        "pt": "origem",
+        "en": "source"
+       }
+      },
+      {
+       "id": "R2",
+       "x": 175,
+       "y": 55
+      },
+      {
+       "id": "R3",
+       "x": 175,
+       "y": 245
+      },
+      {
+       "id": "R4",
+       "x": 305,
+       "y": 150
+      },
+      {
+       "id": "R5",
+       "x": 330,
+       "y": 245
+      },
+      {
+       "id": "R6",
+       "x": 430,
+       "y": 120,
+       "rotulo": {
+        "pt": "servidor",
+        "en": "server"
+       }
+      }
+     ],
+     "arestas": [
+      [
+       "R1",
+       "R2",
+       9
+      ],
+      [
+       "R2",
+       "R6",
+       12
+      ],
+      [
+       "R1",
+       "R3",
+       3
+      ],
+      [
+       "R3",
+       "R4",
+       4
+      ],
+      [
+       "R4",
+       "R6",
+       5
+      ],
+      [
+       "R3",
+       "R5",
+       7
+      ],
+      [
+       "R5",
+       "R6",
+       4
+      ],
+      [
+       "R2",
+       "R4",
+       2
+      ],
+      [
+       "R4",
+       "R5",
+       2
+      ]
+     ]
+    }
+   },
+   "abertura": {
+    "pt": "Na Tern.net, protocolos como o OSPF fazem exatamente isto, o tempo todo: calculam a rota mais barata e recalculam quando a rede muda.",
+    "en": "In Tern.net, protocols like OSPF do exactly this, all the time: they compute the cheapest route and recompute it when the network changes."
+   },
+   "etapas": [
+    {
+     "tipo": "escolha",
+     "pedido": {
+      "pt": "Representação formal: neste problema, o que é o peso de uma aresta?",
+      "en": "Formal representation: in this problem, what is an edge's weight?"
+     },
+     "opcoes": [
+      {
+       "texto": {
+        "pt": "A latência do enlace, em ms",
+        "en": "The link's latency, in ms"
+       },
+       "ok": true,
+       "fb": {
+        "pt": "Isso: é a grandeza que queremos somar e minimizar.",
+        "en": "Right: it's the quantity we want to add up and minimise."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O número de roteadores",
+        "en": "The number of routers"
+       },
+       "ok": false,
+       "fb": {
+        "pt": "Isso é contagem de vértices, não peso de aresta.",
+        "en": "That's a vertex count, not an edge weight."
+       }
+      },
+      {
+       "texto": {
+        "pt": "A distância no desenho",
+        "en": "The distance in the drawing"
+       },
+       "ok": false,
+       "fb": {
+        "pt": "O desenho é só uma visualização: posição no papel não é latência.",
+        "en": "The drawing is only a visualisation: position on paper isn't latency."
+       }
+      }
+     ],
+     "pistas": [
+      {
+       "pt": "O que queremos minimizar?",
+       "en": "What do we want to minimise?"
+      },
+      {
+       "pt": "O tempo total até o servidor.",
+       "en": "The total time to the server."
+      },
+      {
+       "pt": "Peso = latência de cada enlace.",
+       "en": "Weight = each link's latency."
+      }
+     ],
+     "concluir": {
+      "pt": "Modelo definido: grafo com peso = latência.",
+      "en": "Model defined: graph with weight = latency."
+     }
+    },
+    {
+     "tipo": "numero",
+     "figura": {
+      "tipo": "grafo",
+      "grafo": {
+       "nos": [
+        {
+         "id": "R1",
+         "x": 50,
+         "y": 150,
+         "rotulo": {
+          "pt": "origem",
+          "en": "source"
+         }
+        },
+        {
+         "id": "R2",
+         "x": 175,
+         "y": 55
+        },
+        {
+         "id": "R3",
+         "x": 175,
+         "y": 245
+        },
+        {
+         "id": "R4",
+         "x": 305,
+         "y": 150
+        },
+        {
+         "id": "R5",
+         "x": 330,
+         "y": 245
+        },
+        {
+         "id": "R6",
+         "x": 430,
+         "y": 120,
+         "rotulo": {
+          "pt": "servidor",
+          "en": "server"
+         }
+        }
+       ],
+       "arestas": [
+        [
+         "R1",
+         "R2",
+         9
+        ],
+        [
+         "R2",
+         "R6",
+         12
+        ],
+        [
+         "R1",
+         "R3",
+         3
+        ],
+        [
+         "R3",
+         "R4",
+         4
+        ],
+        [
+         "R4",
+         "R6",
+         5
+        ],
+        [
+         "R3",
+         "R5",
+         7
+        ],
+        [
+         "R5",
+         "R6",
+         4
+        ],
+        [
+         "R2",
+         "R4",
+         2
+        ],
+        [
+         "R4",
+         "R5",
+         2
+        ]
+       ]
+      },
+      "destacar": [
+       "R1",
+       "R2",
+       "R6"
+      ]
+     },
+     "pedido": {
+      "pt": "A rota com menos saltos é R1 → R2 → R6. Qual a latência total dela, em ms?",
+      "en": "The route with fewest hops is R1 → R2 → R6. What is its total latency, in ms?"
+     },
+     "resposta": 21,
+     "tolerancia": 0,
+     "erros": [
+      {
+       "valor": 2,
+       "fb": {
+        "pt": "2 é o número de saltos. A latência soma os pesos: 9 + 12.",
+        "en": "2 is the number of hops. Latency adds the weights: 9 + 12."
+       }
+      }
+     ],
+     "pistas": [
+      {
+       "pt": "Quais enlaces ela usa?",
+       "en": "Which links does it use?"
+      },
+      {
+       "pt": "R1–R2 (9) e R2–R6 (12).",
+       "en": "R1–R2 (9) and R2–R6 (12)."
+      },
+      {
+       "pt": "21 ms.",
+       "en": "21 ms."
+      }
+     ],
+     "concluir": {
+      "pt": "21 ms com 2 saltos. Guarde esse número para comparar.",
+      "en": "21 ms with 2 hops. Keep that number to compare."
+     }
+    },
+    {
+     "tipo": "grafo",
+     "grafo": {
+      "nos": [
+       {
+        "id": "R1",
+        "x": 50,
+        "y": 150,
+        "rotulo": {
+         "pt": "origem",
+         "en": "source"
+        }
+       },
+       {
+        "id": "R2",
+        "x": 175,
+        "y": 55
+       },
+       {
+        "id": "R3",
+        "x": 175,
+        "y": 245
+       },
+       {
+        "id": "R4",
+        "x": 305,
+        "y": 150
+       },
+       {
+        "id": "R5",
+        "x": 330,
+        "y": 245
+       },
+       {
+        "id": "R6",
+        "x": 430,
+        "y": 120,
+        "rotulo": {
+         "pt": "servidor",
+         "en": "server"
+        }
+       }
+      ],
+      "arestas": [
+       [
+        "R1",
+        "R2",
+        9
+       ],
+       [
+        "R2",
+        "R6",
+        12
+       ],
+       [
+        "R1",
+        "R3",
+        3
+       ],
+       [
+        "R3",
+        "R4",
+        4
+       ],
+       [
+        "R4",
+        "R6",
+        5
+       ],
+       [
+        "R3",
+        "R5",
+        7
+       ],
+       [
+        "R5",
+        "R6",
+        4
+       ],
+       [
+        "R2",
+        "R4",
+        2
+       ],
+       [
+        "R4",
+        "R5",
+        2
+       ]
+      ]
+     },
+     "origem": "R1",
+     "destino": "R6",
+     "previsao": {
+      "pergunta": {
+       "pt": "Hipótese numérica: qual será a menor latência de R1 até R6, em ms?",
+       "en": "Numeric hypothesis: what will the lowest latency from R1 to R6 be, in ms?"
+      },
+      "resposta": 12
+     },
+     "pedido": {
+      "pt": "Cálculo e visualização: monte a rota de menor latência de R1 até R6.",
+      "en": "Calculation and visualisation: build the lowest-latency route from R1 to R6."
+     },
+     "pistas": [
+      {
+       "pt": "Comece pelo enlace mais rápido que sai de R1.",
+       "en": "Start with the fastest link leaving R1."
+      },
+      {
+       "pt": "R1–R3 (3), R3–R4 (4). De R4, compare R4–R6 (5) com R4–R5–R6 (2 + 4).",
+       "en": "R1–R3 (3), R3–R4 (4). From R4, compare R4–R6 (5) with R4–R5–R6 (2 + 4)."
+      },
+      {
+       "pt": "R1 → R3 → R4 → R6: 3 + 4 + 5 = 12 ms.",
+       "en": "R1 → R3 → R4 → R6: 3 + 4 + 5 = 12 ms."
+      }
+     ],
+     "concluir": {
+      "pt": "12 ms com 3 saltos, contra 21 ms com 2. Menos saltos não é mais rápido.",
+      "en": "12 ms with 3 hops, against 21 ms with 2. Fewer hops isn't faster."
+     }
+    },
+    {
+     "tipo": "grafo",
+     "grafo": {
+      "nos": [
+       {
+        "id": "R1",
+        "x": 50,
+        "y": 150,
+        "rotulo": {
+         "pt": "origem",
+         "en": "source"
+        }
+       },
+       {
+        "id": "R2",
+        "x": 175,
+        "y": 55
+       },
+       {
+        "id": "R3",
+        "x": 175,
+        "y": 245
+       },
+       {
+        "id": "R4",
+        "x": 305,
+        "y": 150
+       },
+       {
+        "id": "R5",
+        "x": 330,
+        "y": 245
+       },
+       {
+        "id": "R6",
+        "x": 430,
+        "y": 120,
+        "rotulo": {
+         "pt": "servidor",
+         "en": "server"
+        }
+       }
+      ],
+      "arestas": [
+       [
+        "R1",
+        "R2",
+        9
+       ],
+       [
+        "R2",
+        "R6",
+        12
+       ],
+       [
+        "R1",
+        "R3",
+        3
+       ],
+       [
+        "R3",
+        "R4",
+        4
+       ],
+       [
+        "R4",
+        "R6",
+        5
+       ],
+       [
+        "R3",
+        "R5",
+        7
+       ],
+       [
+        "R5",
+        "R6",
+        4
+       ],
+       [
+        "R2",
+        "R4",
+        2
+       ],
+       [
+        "R4",
+        "R5",
+        2
+       ]
+      ]
+     },
+     "origem": "R1",
+     "destino": "R6",
+     "evitar": [
+      "R4"
+     ],
+     "quem": "delta",
+     "pedido": {
+      "pt": "Caso-limite: o roteador R4 caiu. Recalcule a rota mais rápida sem ele.",
+      "en": "Edge case: router R4 went down. Recompute the fastest route without it."
+     },
+     "pistas": [
+      {
+       "pt": "Sem R4, que caminhos sobram até R6?",
+       "en": "Without R4, which paths are left to R6?"
+      },
+      {
+       "pt": "Por R2–R6 (12) ou por R5–R6 (4).",
+       "en": "Via R2–R6 (12) or via R5–R6 (4)."
+      },
+      {
+       "pt": "R1 → R3 → R5 → R6: 3 + 7 + 4 = 14 ms.",
+       "en": "R1 → R3 → R5 → R6: 3 + 7 + 4 = 14 ms."
+      }
+     ],
+     "concluir": {
+      "pt": "14 ms. A rede continua funcionando, um pouco mais lenta. Testar a falha faz parte de validar.",
+      "en": "14 ms. The network keeps working, a little slower. Testing the failure is part of validating."
+     }
+    }
+   ],
+   "transferencia": {
+    "tipo": "escolha",
+    "quem": "axiom",
+    "pedido": {
+     "pt": "Erros e limitações: o que pode tornar essa rota \"ótima\" errada na prática?",
+     "en": "Errors and limitations: what can make this \"optimal\" route wrong in practice?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A latência muda com o tráfego: o peso de hoje não é o de daqui a um minuto",
+       "en": "Latency changes with traffic: today's weight isn't the one a minute from now"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o modelo usa pesos fixos. Redes reais medem de novo e recalculam. A resposta vale para os pesos medidos.",
+       "en": "Right: the model uses fixed weights. Real networks measure again and recompute. The answer holds for the measured weights."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nada: o Dijkstra é sempre exato",
+       "en": "Nothing: Dijkstra is always exact"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ele é exato para os pesos que recebe. Se os pesos estão desatualizados, a resposta também está.",
+       "en": "It's exact for the weights it receives. If the weights are outdated, so is the answer."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O desenho do grafo está fora de escala",
+       "en": "The graph drawing is out of scale"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A escala do desenho não entra na conta. Os pesos, sim.",
+       "en": "The drawing's scale doesn't enter the calculation. The weights do."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O peso é uma medida. Ela fica parada?",
+      "en": "The weight is a measurement. Does it stay still?"
+     },
+     {
+      "pt": "Latência sobe quando o enlace lota.",
+      "en": "Latency rises when the link gets busy."
+     },
+     {
+      "pt": "Pesos fixos são uma aproximação.",
+      "en": "Fixed weights are an approximation."
+     }
+    ],
+    "concluir": {
+     "pt": "Modelo, cálculo, figura, hipótese, falha testada e limites: falta só o seu relatório.",
+     "en": "Model, calculation, figure, hypothesis, failure tested and limits: only your report is left."
+    }
+   }
+  },
+  {
+   "id": "projeto-amostras",
+   "area": {
+    "pt": "Otimização",
+    "en": "Optimisation"
+   },
+   "liga": "Sepia.lab",
+   "quem": "delta",
+   "icone": "amostras",
+   "titulo": {
+    "pt": "Projeto: o plano de coleta",
+    "en": "Project: the sampling plan"
+   },
+   "resumo": {
+    "pt": "Uma expedição de pesquisa tem orçamento e dias de barco limitados. Escolha quantas amostras de água e de sedimento coletar para ganhar o máximo de informação.",
+    "en": "A research expedition has a limited budget and boat days. Choose how many water and sediment samples to collect to gain the most information."
+   },
+   "formal": {
+    "pt": "Variáveis: x = amostras de água, y = amostras de sedimento (inteiros ≥ 0). Restrições: orçamento 2x + 3y ≤ 18; dias de barco x + y ≤ 8; pelo menos 1 de sedimento, y ≥ 1. Objetivo: maximizar a informação 4x + 5y.",
+    "en": "Variables: x = water samples, y = sediment samples (integers ≥ 0). Constraints: budget 2x + 3y ≤ 18; boat days x + y ≤ 8; at least 1 sediment, y ≥ 1. Objective: maximise information 4x + 5y."
+   },
+   "figura": {
+    "tipo": "regiao",
+    "restricoes": [
+     [
+      2,
+      3,
+      18
+     ],
+     [
+      1,
+      1,
+      8
+     ],
+     [
+      0,
+      -1,
+      -1
+     ]
+    ],
+    "nomes": [
+     {
+      "pt": "orçamento",
+      "en": "budget"
+     },
+     {
+      "pt": "dias de barco",
+      "en": "boat days"
+     },
+     {
+      "pt": "sedimento mínimo",
+      "en": "minimum sediment"
+     }
+    ],
+    "lim": 10,
+    "objetivo": [
+     4,
+     5
+    ],
+    "nomeObjetivo": {
+     "pt": "informação",
+     "en": "information"
+    }
+   },
+   "abertura": {
+    "pt": "No Sepia.lab, toda investigação começa com um plano de coleta. Recursos são finitos: escolher bem o que medir é metade do experimento.",
+    "en": "In Sepia.lab, every investigation starts with a sampling plan. Resources are finite: choosing well what to measure is half the experiment."
+   },
+   "etapas": [
+    {
+     "tipo": "escolha",
+     "quem": "axiom",
+     "pedido": {
+      "pt": "Representação formal: água custa 2, sedimento custa 3, e o orçamento é 18. Qual restrição traduz isso?",
+      "en": "Formal representation: water costs 2, sediment costs 3, and the budget is 18. Which constraint expresses that?"
+     },
+     "opcoes": [
+      {
+       "texto": {
+        "pt": "2x + 3y ≤ 18",
+        "en": "2x + 3y ≤ 18"
+       },
+       "ok": true,
+       "fb": {
+        "pt": "Isso: custo total no máximo igual ao orçamento.",
+        "en": "Right: total cost at most the budget."
+       }
+      },
+      {
+       "texto": {
+        "pt": "2x + 3y = 18",
+        "en": "2x + 3y = 18"
+       },
+       "ok": false,
+       "fb": {
+        "pt": "Igualdade obrigaria a gastar tudo. O orçamento é um teto, não uma meta.",
+        "en": "Equality would force spending everything. The budget is a ceiling, not a target."
+       }
+      },
+      {
+       "texto": {
+        "pt": "3x + 2y ≤ 18",
+        "en": "3x + 2y ≤ 18"
+       },
+       "ok": false,
+       "fb": {
+        "pt": "Custos trocados: x (água) custa 2.",
+        "en": "Costs swapped: x (water) costs 2."
+       }
+      }
+     ],
+     "pistas": [
+      {
+       "pt": "Quanto custam x amostras de água?",
+       "en": "How much do x water samples cost?"
+      },
+      {
+       "pt": "2x. E y de sedimento, 3y.",
+       "en": "2x. And y of sediment, 3y."
+      },
+      {
+       "pt": "2x + 3y ≤ 18.",
+       "en": "2x + 3y ≤ 18."
+      }
+     ],
+     "concluir": {
+      "pt": "Modelo escrito: variáveis, três restrições e um objetivo.",
+      "en": "Model written: variables, three constraints and an objective."
+     }
+    },
+    {
+     "tipo": "regiao",
+     "restricoes": [
+      [
+       2,
+       3,
+       18
+      ],
+      [
+       1,
+       1,
+       8
+      ],
+      [
+       0,
+       -1,
+       -1
+      ]
+     ],
+     "nomes": [
+      {
+       "pt": "orçamento",
+       "en": "budget"
+      },
+      {
+       "pt": "dias de barco",
+       "en": "boat days"
+      },
+      {
+       "pt": "sedimento mínimo",
+       "en": "minimum sediment"
+      }
+     ],
+     "lim": 10,
+     "objetivo": [
+      4,
+      5
+     ],
+     "nomeObjetivo": {
+      "pt": "informação",
+      "en": "information"
+     },
+     "condicao": "viavel_valor",
+     "valor": 30,
+     "inicio": [
+      0,
+      0
+     ],
+     "previsao": {
+      "pergunta": {
+       "pt": "Hipótese: o melhor plano terá mais água ou mais sedimento?",
+       "en": "Hypothesis: will the best plan have more water or more sediment?"
+      },
+      "opcoes": [
+       {
+        "pt": "mais água (x)",
+        "en": "more water (x)"
+       },
+       {
+        "pt": "mais sedimento (y)",
+        "en": "more sediment (y)"
+       },
+       {
+        "pt": "o mesmo de cada",
+        "en": "the same of each"
+       }
+      ],
+      "resposta": 0
+     },
+     "pedido": {
+      "pt": "Visualização: mova o plano P para um ponto viável com informação de pelo menos 30.",
+      "en": "Visualisation: move plan P to a feasible point with at least 30 information."
+     },
+     "pistas": [
+      {
+       "pt": "Fique na área sombreada; y precisa ser pelo menos 1.",
+       "en": "Stay in the shaded area; y must be at least 1."
+      },
+      {
+       "pt": "Água é barata (2) e rende 4. Tente muita água e pouco sedimento.",
+       "en": "Water is cheap (2) and yields 4. Try a lot of water and little sediment."
+      },
+      {
+       "pt": "(6, 2) rende 34; (7, 1) rende 33.",
+       "en": "(6, 2) yields 34; (7, 1) yields 33."
+      }
+     ],
+     "concluir": {
+      "pt": "Um plano bom e viável. Falta provar que é o melhor.",
+      "en": "A good, feasible plan. It remains to show it's the best."
+     }
+    },
+    {
+     "tipo": "regiao",
+     "restricoes": [
+      [
+       2,
+       3,
+       18
+      ],
+      [
+       1,
+       1,
+       8
+      ],
+      [
+       0,
+       -1,
+       -1
+      ]
+     ],
+     "nomes": [
+      {
+       "pt": "orçamento",
+       "en": "budget"
+      },
+      {
+       "pt": "dias de barco",
+       "en": "boat days"
+      },
+      {
+       "pt": "sedimento mínimo",
+       "en": "minimum sediment"
+      }
+     ],
+     "lim": 10,
+     "objetivo": [
+      4,
+      5
+     ],
+     "nomeObjetivo": {
+      "pt": "informação",
+      "en": "information"
+     },
+     "condicao": "otimo",
+     "inicio": [
+      0,
+      6
+     ],
+     "pedido": {
+      "pt": "Cálculo: ache o plano de máxima informação.",
+      "en": "Calculation: find the plan with maximum information."
+     },
+     "pistas": [
+      {
+       "pt": "Compare os cantos da região.",
+       "en": "Compare the region's corners."
+      },
+      {
+       "pt": "(0, 6) = 30; (3, 4) = 32; (6, 2) = 34; (7, 1) = 33.",
+       "en": "(0, 6) = 30; (3, 4) = 32; (6, 2) = 34; (7, 1) = 33."
+      },
+      {
+       "pt": "P = (6, 2), informação 34.",
+       "en": "P = (6, 2), information 34."
+      }
+     ],
+     "concluir": {
+      "pt": "(6, 2): orçamento (12 + 6 = 18) e dias (8) ativos. É o melhor plano inteiro.",
+      "en": "(6, 2): budget (12 + 6 = 18) and days (8) active. It's the best integer plan."
+     }
+    },
+    {
+     "tipo": "escolha",
+     "quem": "delta",
+     "pedido": {
+      "pt": "Caso-limite: e se a equipe exigisse pelo menos 7 amostras de sedimento (y ≥ 7)?",
+      "en": "Edge case: what if the team required at least 7 sediment samples (y ≥ 7)?"
+     },
+     "opcoes": [
+      {
+       "texto": {
+        "pt": "A região fica vazia: nenhum plano cabe no orçamento, o problema é inviável",
+        "en": "The region becomes empty: no plan fits the budget, the problem is infeasible"
+       },
+       "ok": true,
+       "fb": {
+        "pt": "Isso: 3·7 = 21 > 18. Um bom método detecta e avisa que não há solução, em vez de inventar uma.",
+        "en": "Right: 3·7 = 21 > 18. A good method detects and reports there's no solution, instead of inventing one."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O ótimo passa a ser (0, 7)",
+        "en": "The optimum becomes (0, 7)"
+       },
+       "ok": false,
+       "fb": {
+        "pt": "(0, 7) custa 21, mais que o orçamento de 18. Não é viável.",
+        "en": "(0, 7) costs 21, more than the budget of 18. It isn't feasible."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O ótimo continua (6, 2)",
+        "en": "The optimum stays (6, 2)"
+       },
+       "ok": false,
+       "fb": {
+        "pt": "(6, 2) tem y = 2 < 7: fura a exigência nova.",
+        "en": "(6, 2) has y = 2 < 7: it breaks the new requirement."
+       }
+      }
+     ],
+     "pistas": [
+      {
+       "pt": "Quanto custam 7 amostras de sedimento, só elas?",
+       "en": "How much do 7 sediment samples cost, on their own?"
+      },
+      {
+       "pt": "3·7 = 21. Cabe em 18?",
+       "en": "3·7 = 21. Does it fit in 18?"
+      },
+      {
+       "pt": "Não: nenhum ponto é viável.",
+       "en": "No: no point is feasible."
+      }
+     ],
+     "concluir": {
+      "pt": "Validado: caso típico, ótimo e caso inviável.",
+      "en": "Validated: typical case, optimum and infeasible case."
+     }
+    }
+   ],
+   "transferencia": {
+    "tipo": "escolha",
+    "quem": "axiom",
+    "pedido": {
+     "pt": "Erros e limitações: qual é a fraqueza mais séria deste modelo?",
+     "en": "Errors and limitations: what is this model's most serious weakness?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Supor que cada amostra a mais rende sempre a mesma informação (4 ou 5)",
+       "en": "Assuming each extra sample always yields the same information (4 or 5)"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a décima amostra de água costuma ensinar menos que a primeira. O modelo linear é uma aproximação, e o relatório deve dizer isso.",
+       "en": "Right: the tenth water sample usually teaches less than the first. The linear model is an approximation, and the report should say so."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Usar números inteiros",
+       "en": "Using integers"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Amostras são inteiras mesmo: aqui isso é uma virtude do modelo.",
+       "en": "Samples really are whole: here that's a strength of the model."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ter só duas variáveis",
+       "en": "Having only two variables"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Duas variáveis bastam para a pergunta. O problema está em como o objetivo foi medido.",
+       "en": "Two variables are enough for the question. The issue is how the objective was measured."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O objetivo 4x + 5y diz que cada amostra vale sempre o mesmo.",
+      "en": "The objective 4x + 5y says each sample is always worth the same."
+     },
+     {
+      "pt": "Isso é verdade para a 1ª e para a 10ª amostra?",
+      "en": "Is that true for the 1st and the 10th sample?"
+     },
+     {
+      "pt": "Não: retorno decrescente. O modelo linear simplifica.",
+      "en": "No: diminishing returns. The linear model simplifies."
+     }
+    ],
+    "concluir": {
+     "pt": "Modelo, cálculo, figura, hipótese, caso inviável e limites: falta só o seu relatório.",
+     "en": "Model, calculation, figure, hypothesis, infeasible case and limits: only your report is left."
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,406 @@
+{
+ "id": "bases",
+ "quem": "axiom",
+ "titulo": {
+  "pt": "Outras réguas",
+  "en": "Other rulers"
+ },
+ "seo": {
+  "slug": "base-coordenadas-e-dimensao",
+  "titulo": {
+   "pt": "Base, coordenadas e dimensão de um espaço vetorial, jogando",
+   "en": "Basis, coordinates and dimension of a vector space, by playing"
+  },
+  "descricao": {
+   "pt": "Escreva o mesmo vetor em bases diferentes e descubra o que é dimensão e por que dois vetores alinhados não formam base. Álgebra linear grátis.",
+   "en": "Write the same vector in different bases and discover what dimension is and why two aligned vectors don't form a basis. Free linear algebra."
+  }
+ },
+ "abertura": {
+  "pt": "Na câmara 5 as correntes não andam no \"para o lado\" e \"para cima\" de sempre: andam na diagonal. Axiom diz que o ponto é o mesmo, só a régua mudou. Será?",
+  "en": "In chamber 5 the currents don't move in the usual \"sideways\" and \"up\": they move diagonally. Axiom says the point is the same, only the ruler changed. Is it?"
+ },
+ "licao": {
+  "ideia": {
+   "pt": "Uma base do plano é um par de vetores b₁ e b₂ que não estão alinhados. Com eles dá para chegar a qualquer ponto: v = a·b₁ + b·b₂. Os números (a, b) são as coordenadas de v nessa base. A base de sempre é î = (1, 0) e ĵ = (0, 1), mas qualquer par não alinhado serve. O número de vetores de uma base é a dimensão: o plano tem dimensão 2; o espaço, 3. Mesmo ponto, representações diferentes.",
+   "en": "A basis of the plane is a pair of vectors b₁ and b₂ that are not aligned. With them you can reach any point: v = a·b₁ + b·b₂. The numbers (a, b) are v's coordinates in that basis. The usual basis is î = (1, 0) and ĵ = (0, 1), but any non-aligned pair works. The number of vectors in a basis is the dimension: the plane has dimension 2; space, 3. Same point, different representations."
+  },
+  "exemplo": {
+   "figura": {
+    "tipo": "vetores",
+    "vetores": [
+     {
+      "nome": "b₁",
+      "v": [
+       1,
+       1
+      ]
+     },
+     {
+      "nome": "b₁",
+      "v": [
+       1,
+       1
+      ],
+      "de": [
+       1,
+       1
+      ]
+     },
+     {
+      "nome": "b₂",
+      "v": [
+       -1,
+       1
+      ],
+      "de": [
+       2,
+       2
+      ]
+     },
+     {
+      "nome": "v",
+      "v": [
+       1,
+       3
+      ],
+      "destaque": true
+     }
+    ]
+   },
+   "passos": [
+    {
+     "pt": "Base: b₁ = (1, 1) e b₂ = (−1, 1).",
+     "en": "Basis: b₁ = (1, 1) and b₂ = (−1, 1)."
+    },
+    {
+     "pt": "2·b₁ = (2, 2). Somando 1·b₂: (2, 2) + (−1, 1) = (1, 3).",
+     "en": "2·b₁ = (2, 2). Adding 1·b₂: (2, 2) + (−1, 1) = (1, 3)."
+    },
+    {
+     "pt": "Na base de sempre, v = (1, 3). Na base (b₁, b₂), as coordenadas de v são (2, 1).",
+     "en": "In the usual basis, v = (1, 3). In the basis (b₁, b₂), v's coordinates are (2, 1)."
+    },
+    {
+     "pt": "O ponto não mudou de lugar: mudou só a régua usada para descrevê-lo.",
+     "en": "The point didn't move: only the ruler used to describe it changed."
+    }
+   ]
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Quantos vetores tem qualquer base do plano?",
+    "en": "How many vectors does any basis of the plane have?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "2",
+      "en": "2"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a dimensão do plano é 2, e toda base dele tem exatamente 2 vetores.",
+      "en": "Right: the plane's dimension is 2, and every basis of it has exactly 2 vectors."
+     }
+    },
+    {
+     "texto": {
+      "pt": "1",
+      "en": "1"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Com 1 vetor só se anda numa reta (dimensão 1). Para cobrir o plano, falta uma direção.",
+      "en": "With 1 vector you only move along a line (dimension 1). To cover the plane, a direction is missing."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Depende da base",
+      "en": "It depends on the basis"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "As bases mudam, mas o número de vetores é sempre o mesmo: essa é a dimensão.",
+      "en": "Bases change, but the number of vectors is always the same: that's the dimension."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "tipo": "vetor",
+   "condicao": "na_base",
+   "alvo": [
+    3,
+    1
+   ],
+   "fixos": [
+    {
+     "nome": "b₁",
+     "v": [
+      1,
+      1
+     ]
+    },
+    {
+     "nome": "b₂",
+     "v": [
+      -1,
+      1
+     ]
+    }
+   ],
+   "livres": [
+    {
+     "nome": "v",
+     "inicio": [
+      1,
+      0
+     ]
+    }
+   ],
+   "mostrar": [
+    "base"
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Antes de mover: v = 3·b₁ + 1·b₂ vai ficar mais para a direita ou mais para cima?",
+     "en": "Before moving: will v = 3·b₁ + 1·b₂ end up further right or further up?"
+    },
+    "opcoes": [
+     {
+      "pt": "mais para a direita",
+      "en": "further right"
+     },
+     {
+      "pt": "mais para cima",
+      "en": "further up"
+     },
+     {
+      "pt": "igual nos dois",
+      "en": "the same in both"
+     }
+    ],
+    "resposta": 1
+   },
+   "pedido": {
+    "pt": "Leve v até o ponto que tem coordenadas (3, 1) na base b₁ = (1, 1), b₂ = (−1, 1). A leitura ao lado mostra as coordenadas de v na base nova enquanto você mexe.",
+    "en": "Move v to the point whose coordinates are (3, 1) in the basis b₁ = (1, 1), b₂ = (−1, 1). The reading beside it shows v's coordinates in the new basis as you move."
+   },
+   "pistas": [
+    {
+     "pt": "Coordenadas (3, 1) nessa base querem dizer quanto de b₁ e quanto de b₂?",
+     "en": "What do coordinates (3, 1) in this basis mean, in terms of b₁ and b₂?"
+    },
+    {
+     "pt": "v = 3·(1, 1) + 1·(−1, 1). Calcule cada parte e some.",
+     "en": "v = 3·(1, 1) + 1·(−1, 1). Compute each part and add."
+    },
+    {
+     "pt": "(3, 3) + (−1, 1) = (2, 4). Ponha v = (2, 4).",
+     "en": "(3, 3) + (−1, 1) = (2, 4). Set v = (2, 4)."
+    }
+   ],
+   "concluir": {
+    "pt": "(3, 1) na base (b₁, b₂) é o mesmo ponto que (2, 4) na base de sempre.",
+    "en": "(3, 1) in the basis (b₁, b₂) is the same point as (2, 4) in the usual basis."
+   }
+  },
+  {
+   "tipo": "numero",
+   "figura": {
+    "tipo": "vetores",
+    "vetores": [
+     {
+      "nome": "b₁",
+      "v": [
+       1,
+       1
+      ]
+     },
+     {
+      "nome": "b₂",
+      "v": [
+       -1,
+       1
+      ]
+     },
+     {
+      "nome": "w",
+      "v": [
+       4,
+       2
+      ],
+      "destaque": true
+     }
+    ]
+   },
+   "pedido": {
+    "pt": "Agora ao contrário: w = (4, 2) na base de sempre. Na base b₁ = (1, 1), b₂ = (−1, 1), w = a·b₁ + b·b₂. Quanto vale a?",
+    "en": "Now the other way round: w = (4, 2) in the usual basis. In the basis b₁ = (1, 1), b₂ = (−1, 1), w = a·b₁ + b·b₂. What is a?"
+   },
+   "resposta": 3,
+   "tolerancia": 0,
+   "erros": [
+    {
+     "valor": 4,
+     "fb": {
+      "pt": "4 é a coordenada x de sempre. Na base nova, a mede quanto de b₁ = (1, 1) entra.",
+      "en": "4 is the usual x coordinate. In the new basis, a measures how much of b₁ = (1, 1) goes in."
+     }
+    },
+    {
+     "valor": 2,
+     "fb": {
+      "pt": "2 é a coordenada y de sempre. Monte as duas equações: a − b = 4 e a + b = 2.",
+      "en": "2 is the usual y coordinate. Set up both equations: a − b = 4 and a + b = 2."
+     }
+    },
+    {
+     "valor": -1,
+     "fb": {
+      "pt": "−1 é o b (quanto de b₂). O pedido é o a.",
+      "en": "−1 is b (how much of b₂). The request is a."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Escreva a·(1, 1) + b·(−1, 1) coordenada por coordenada.",
+     "en": "Write a·(1, 1) + b·(−1, 1) coordinate by coordinate."
+    },
+    {
+     "pt": "x: a − b = 4. y: a + b = 2. Some as duas equações.",
+     "en": "x: a − b = 4. y: a + b = 2. Add the two equations."
+    },
+    {
+     "pt": "2a = 6, então a = 3 (e b = −1). Confira: 3·(1, 1) − (−1, 1) = (4, 2).",
+     "en": "2a = 6, so a = 3 (and b = −1). Check: 3·(1, 1) − (−1, 1) = (4, 2)."
+    }
+   ],
+   "concluir": {
+    "pt": "Na base nova, w tem coordenadas (3, −1). Mudar de base é resolver um sisteminha.",
+    "en": "In the new basis, w has coordinates (3, −1). Changing basis means solving a small system."
+   }
+  },
+  {
+   "tipo": "escolha",
+   "quem": "delta",
+   "pedido": {
+    "pt": "Delta propõe b₁ = (1, 2) e b₂ = (2, 4) como base do plano. Serve?",
+    "en": "Delta proposes b₁ = (1, 2) and b₂ = (2, 4) as a basis of the plane. Does it work?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Serve: são dois vetores diferentes",
+      "en": "Yes: they are two different vectors"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Diferentes, mas b₂ = 2·b₁: apontam na mesma direção.",
+      "en": "Different, but b₂ = 2·b₁: they point the same way."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não serve: estão alinhados e só cobrem uma reta",
+      "en": "No: they are aligned and only cover a line"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: b₂ = 2·b₁. Qualquer combinação deles fica na reta y = 2x. Gera dimensão 1, não 2.",
+      "en": "Right: b₂ = 2·b₁. Any combination of them stays on the line y = 2x. It spans dimension 1, not 2."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Serve, mas só para pontos inteiros",
+      "en": "Yes, but only for integer points"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O problema não é ser inteiro: (1, 0) não é alcançável de jeito nenhum com eles.",
+      "en": "The problem isn't being integer: (1, 0) can't be reached with them at all."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Um é múltiplo do outro?",
+     "en": "Is one a multiple of the other?"
+    },
+    {
+     "pt": "(2, 4) = 2·(1, 2). Então a·b₁ + b·b₂ = (a + 2b)·(1, 2). Que pontos isso alcança?",
+     "en": "(2, 4) = 2·(1, 2). So a·b₁ + b·b₂ = (a + 2b)·(1, 2). Which points does that reach?"
+    },
+    {
+     "pt": "Só os da reta y = 2x. Não serve como base do plano.",
+     "en": "Only those on the line y = 2x. It doesn't work as a basis of the plane."
+    }
+   ],
+   "concluir": {
+    "pt": "Base precisa de vetores independentes (não alinhados). Alinhados, perdem uma dimensão.",
+    "en": "A basis needs independent (non-aligned) vectors. Aligned, they lose a dimension."
+   }
+  }
+ ],
+ "transferencia": {
+  "tipo": "vetor",
+  "condicao": "na_base",
+  "alvo": [
+   -1,
+   2
+  ],
+  "fixos": [
+   {
+    "nome": "b₁",
+    "v": [
+     2,
+     0
+    ]
+   },
+   {
+    "nome": "b₂",
+    "v": [
+     1,
+     1
+    ]
+   }
+  ],
+  "livres": [
+   {
+    "nome": "v",
+    "inicio": [
+     1,
+     1
+    ]
+   }
+  ],
+  "pedido": {
+   "pt": "Base nova: b₁ = (2, 0) e b₂ = (1, 1). Leve v ao ponto de coordenadas (−1, 2) nessa base. Desta vez, sem leitura da base: calcule.",
+   "en": "New basis: b₁ = (2, 0) and b₂ = (1, 1). Move v to the point with coordinates (−1, 2) in this basis. This time, no basis reading: calculate."
+  },
+  "pistas": [
+   {
+    "pt": "Coordenada negativa quer dizer andar contra a seta.",
+    "en": "A negative coordinate means moving against the arrow."
+   },
+   {
+    "pt": "−1·(2, 0) + 2·(1, 1) = ?",
+    "en": "−1·(2, 0) + 2·(1, 1) = ?"
+   },
+   {
+    "pt": "(−2, 0) + (2, 2) = (0, 2). Ponha v = (0, 2).",
+    "en": "(−2, 0) + (2, 2) = (0, 2). Set v = (0, 2)."
+   }
+  ],
+  "concluir": {
+   "pt": "(−1, 2) nessa base é (0, 2) na de sempre. A mesma conta vale em qualquer dimensão: é assim que dados mudam de representação.",
+   "en": "(−1, 2) in this basis is (0, 2) in the usual one. The same calculation works in any dimension: that's how data changes representation."
+  }
+ }
+}

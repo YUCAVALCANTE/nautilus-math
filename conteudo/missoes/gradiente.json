@@ -1,0 +1,339 @@
+{
+ "id": "gradiente",
+ "quem": "axiom",
+ "titulo": {
+  "pt": "Descer o vale",
+  "en": "Down the valley"
+ },
+ "seo": {
+  "slug": "gradiente-descendente-e-minimo-de-funcao",
+  "titulo": {
+   "pt": "Gradiente descendente: como achar o mínimo de uma função",
+   "en": "Gradient descent: how to find a function's minimum"
+  },
+  "descricao": {
+   "pt": "Ache o fundo de um vale onde a derivada é zero e dê passos de gradiente descendente, a ideia por trás do treino de modelos de IA. Grátis.",
+   "en": "Find the bottom of a valley where the derivative is zero and take gradient descent steps, the idea behind training AI models. Free."
+  }
+ },
+ "abertura": {
+  "pt": "A câmara 8 tem um vale escuro. Nautilus não enxerga o fundo, só sente a inclinação embaixo dele. Axiom diz que isso basta para descer.",
+  "en": "Chamber 8 has a dark valley. Nautilus can't see the bottom, he only feels the slope beneath him. Axiom says that's enough to get down."
+ },
+ "licao": {
+  "ideia": {
+   "pt": "No fundo de um vale (mínimo) ou no topo de um morro (máximo), a tangente fica deitada: f′(x) = 0. Para descer sem ver o fundo, olhe a inclinação: se f′(x) > 0 (subindo para a direita), ande para a esquerda; se f′(x) < 0, para a direita. A descida do gradiente faz isso com um passo de tamanho η: x_novo = x − η·f′(x). É assim que muitos modelos de inteligência artificial ajustam seus parâmetros.",
+   "en": "At the bottom of a valley (minimum) or the top of a hill (maximum), the tangent lies flat: f′(x) = 0. To go down without seeing the bottom, look at the slope: if f′(x) > 0 (rising to the right), move left; if f′(x) < 0, move right. Gradient descent does this with a step of size η: x_new = x − η·f′(x). That's how many artificial intelligence models tune their parameters."
+  },
+  "exemplo": {
+   "figura": {
+    "tipo": "curva",
+    "coef": [
+     3,
+     -2,
+     0.5
+    ],
+    "x": [
+     -1,
+     5
+    ],
+    "y": [
+     0,
+     6
+    ],
+    "ponto": 4
+   },
+   "passos": [
+    {
+     "pt": "f(x) = 0,5x² − 2x + 3, então f′(x) = x − 2.",
+     "en": "f(x) = 0.5x² − 2x + 3, so f′(x) = x − 2."
+    },
+    {
+     "pt": "Em x = 4: f′(4) = 2 > 0. A curva sobe para a direita: o fundo está à esquerda.",
+     "en": "At x = 4: f′(4) = 2 > 0. The curve rises to the right: the bottom is to the left."
+    },
+    {
+     "pt": "Passo com η = 0,5: x_novo = 4 − 0,5·2 = 3.",
+     "en": "Step with η = 0.5: x_new = 4 − 0.5·2 = 3."
+    },
+    {
+     "pt": "Em x = 3: f′ = 1, x_novo = 3 − 0,5 = 2,5. Os passos encolhem perto do fundo, x = 2, onde f′ = 0.",
+     "en": "At x = 3: f′ = 1, x_new = 3 − 0.5 = 2.5. Steps shrink near the bottom, x = 2, where f′ = 0."
+    }
+   ]
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Num ponto, f′(x) = −3. Para descer, a descida do gradiente anda para…",
+    "en": "At a point, f′(x) = −3. To go down, gradient descent moves…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "a direita",
+      "en": "right"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: x − η·(−3) = x + 3η, aumenta x. Com inclinação negativa, a descida está à direita.",
+      "en": "Right: x − η·(−3) = x + 3η, x increases. With a negative slope, downhill is to the right."
+     }
+    },
+    {
+     "texto": {
+      "pt": "a esquerda",
+      "en": "left"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Inclinação negativa quer dizer que a curva desce para a direita. Ir para a esquerda é subir.",
+      "en": "A negative slope means the curve goes down to the right. Going left is climbing."
+     }
+    },
+    {
+     "texto": {
+      "pt": "lugar nenhum: chegou ao fundo",
+      "en": "nowhere: it reached the bottom"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "No fundo a inclinação é 0, não −3.",
+      "en": "At the bottom the slope is 0, not −3."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "tipo": "curva",
+   "coef": [
+    3,
+    -2,
+    0.5
+   ],
+   "x": [
+    -1,
+    5
+   ],
+   "y": [
+    0,
+    6
+   ],
+   "condicao": "plano",
+   "inicio": 4,
+   "previsao": {
+    "pergunta": {
+     "pt": "Onde fica o fundo do vale?",
+     "en": "Where is the bottom of the valley?"
+    },
+    "opcoes": [
+     {
+      "pt": "x = 0",
+      "en": "x = 0"
+     },
+     {
+      "pt": "x = 2",
+      "en": "x = 2"
+     },
+     {
+      "pt": "x = 4",
+      "en": "x = 4"
+     }
+    ],
+    "resposta": 1
+   },
+   "pedido": {
+    "pt": "Leve o ponto ao fundo do vale: o lugar em que a tangente fica deitada.",
+    "en": "Move the point to the bottom of the valley: the place where the tangent lies flat."
+   },
+   "pistas": [
+    {
+     "pt": "Em x = 4 a tangente sobe para a direita. Para que lado fica o fundo?",
+     "en": "At x = 4 the tangent rises to the right. Which way is the bottom?"
+    },
+    {
+     "pt": "f′(x) = x − 2. Onde isso vale 0?",
+     "en": "f′(x) = x − 2. Where is that 0?"
+    },
+    {
+     "pt": "x = 2.",
+     "en": "x = 2."
+    }
+   ],
+   "concluir": {
+    "pt": "Em x = 2, f′ = 0 e f = 1: o menor valor do vale.",
+    "en": "At x = 2, f′ = 0 and f = 1: the valley's lowest value."
+   }
+  },
+  {
+   "tipo": "numero",
+   "figura": {
+    "tipo": "curva",
+    "coef": [
+     3,
+     -2,
+     0.5
+    ],
+    "x": [
+     -1,
+     5
+    ],
+    "y": [
+     0,
+     6
+    ],
+    "ponto": 5
+   },
+   "pedido": {
+    "pt": "Nautilus está em x = 5. Com η = 0,5, para onde vai o próximo passo da descida do gradiente?",
+    "en": "Nautilus is at x = 5. With η = 0.5, where does the next gradient descent step go?"
+   },
+   "resposta": 3.5,
+   "tolerancia": 0.001,
+   "erros": [
+    {
+     "valor": 6.5,
+     "fb": {
+      "pt": "Sinal trocado: é x − η·f′(x). Somar sobe o morro.",
+      "en": "Wrong sign: it's x − η·f′(x). Adding climbs the hill."
+     }
+    },
+    {
+     "valor": 2,
+     "fb": {
+      "pt": "5 − 3 esquece o η: o passo é 0,5·3, não 3.",
+      "en": "5 − 3 forgets η: the step is 0.5·3, not 3."
+     }
+    },
+    {
+     "valor": 3,
+     "fb": {
+      "pt": "3 é f′(5). O pedido é a nova posição: 5 − 0,5·3.",
+      "en": "3 is f′(5). The request is the new position: 5 − 0.5·3."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quanto vale f′(5)?",
+     "en": "What is f′(5)?"
+    },
+    {
+     "pt": "f′(5) = 5 − 2 = 3. Agora x − η·f′(x).",
+     "en": "f′(5) = 5 − 2 = 3. Now x − η·f′(x)."
+    },
+    {
+     "pt": "5 − 0,5·3 = 3,5.",
+     "en": "5 − 0.5·3 = 3.5."
+    }
+   ],
+   "concluir": {
+    "pt": "Um passo de 1,5 para a esquerda, na direção do fundo.",
+    "en": "A step of 1.5 to the left, towards the bottom."
+   }
+  },
+  {
+   "tipo": "escolha",
+   "quem": "delta",
+   "pedido": {
+    "pt": "Delta exagera: em x = 4, com η = 3, o passo vai para 4 − 3·2 = −2. O que aconteceu?",
+    "en": "Delta overdoes it: at x = 4, with η = 3, the step goes to 4 − 3·2 = −2. What happened?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Passou do fundo e parou do outro lado, mais alto",
+      "en": "It overshot the bottom and landed on the other side, higher"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: f(−2) = 9, pior que f(4) = 3. Passo grande demais faz o método pular de um lado para o outro (ou divergir).",
+      "en": "Right: f(−2) = 9, worse than f(4) = 3. A step that's too big makes the method jump from side to side (or diverge)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Chegou mais rápido ao fundo",
+      "en": "It reached the bottom faster"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O fundo é x = 2. Ele foi para −2, ainda mais longe.",
+      "en": "The bottom is x = 2. It went to −2, even further away."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada de errado: a fórmula foi seguida",
+      "en": "Nothing wrong: the formula was followed"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A fórmula foi seguida, mas o resultado piorou. O tamanho do passo também é uma escolha que precisa ser justificada.",
+      "en": "The formula was followed, but the result got worse. The step size is also a choice that must be justified."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Compare f(4) e f(−2).",
+     "en": "Compare f(4) and f(−2)."
+    },
+    {
+     "pt": "f(4) = 3; f(−2) = 2 + 4 + 3 = 9.",
+     "en": "f(4) = 3; f(−2) = 2 + 4 + 3 = 9."
+    },
+    {
+     "pt": "Subiu em vez de descer: passou do fundo.",
+     "en": "It went up instead of down: it overshot the bottom."
+    }
+   ],
+   "concluir": {
+    "pt": "A taxa de aprendizado η precisa ser pequena o bastante. Passo grande demais estraga a descida.",
+    "en": "The learning rate η must be small enough. Too big a step ruins the descent."
+   }
+  }
+ ],
+ "transferencia": {
+  "tipo": "curva",
+  "coef": [
+   3,
+   -2,
+   -1
+  ],
+  "x": [
+   -4,
+   2
+  ],
+  "y": [
+   -4,
+   5
+  ],
+  "condicao": "plano",
+  "inicio": 1,
+  "nome": "h",
+  "pedido": {
+   "pt": "Agora um morro: h(x) = 3 − 2x − x². Leve o ponto ao topo. O mesmo teste da tangente deitada vale para máximos.",
+   "en": "Now a hill: h(x) = 3 − 2x − x². Move the point to the top. The same flat-tangent test works for maximums."
+  },
+  "pistas": [
+   {
+    "pt": "No topo, a inclinação também é zero.",
+    "en": "At the top, the slope is also zero."
+   },
+   {
+    "pt": "h′(x) = −2 − 2x. Iguale a zero.",
+    "en": "h′(x) = −2 − 2x. Set it to zero."
+   },
+   {
+    "pt": "x = −1 (e h(−1) = 4).",
+    "en": "x = −1 (and h(−1) = 4)."
+   }
+  ],
+  "concluir": {
+   "pt": "f′ = 0 marca topos e fundos. Para saber qual é qual, olhe se a curva sobe ou desce em volta.",
+   "en": "f′ = 0 marks tops and bottoms. To know which is which, check whether the curve rises or falls around it."
+  }
+ }
+}
