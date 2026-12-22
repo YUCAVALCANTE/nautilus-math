@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Gerado por ferramentas/gerar-paginas.mjs a partir de conteudo/missoes/gradiente.json. Não edite à mão. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Gradiente descendente: como achar o mínimo de uma função · Nautilus.math</title>
+<meta name="description" content="Ache o fundo de um vale onde a derivada é zero e dê passos de gradiente descendente, a ideia por trás do treino de modelos de IA. Grátis.">
+<meta name="theme-color" content="#14233A">
+<link rel="canonical" href="https://yucavalcante.com/nautilus-math/aulas/gradiente-descendente-e-minimo-de-funcao/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Gradiente descendente: como achar o mínimo de uma função · Nautilus.math">
+<meta property="og:description" content="Ache o fundo de um vale onde a derivada é zero e dê passos de gradiente descendente, a ideia por trás do treino de modelos de IA. Grátis.">
+<meta property="og:url" content="https://yucavalcante.com/nautilus-math/aulas/gradiente-descendente-e-minimo-de-funcao/">
+<meta property="og:image" content="https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Gradiente descendente: como achar o mínimo de uma função",
+  "description": "Ache o fundo de um vale onde a derivada é zero e dê passos de gradiente descendente, a ideia por trás do treino de modelos de IA. Grátis.",
+  "url": "https://yucavalcante.com/nautilus-math/aulas/gradiente-descendente-e-minimo-de-funcao/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Iniciante",
+  "learningResourceType": "Exercício interativo",
+  "teaches": "Gradiente descendente",
+  "image": "https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Matemática para programação grátis · Nautilus.math",
+    "url": "https://yucavalcante.com/nautilus-math/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="envelope topo-linha">
+    <a class="voltar-cf" href="/code-fauna/"><span aria-hidden="true">&lt;</span> Code Fauna</a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span>Nautilus<em>.math</em></span></a>
+    <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+<main id="conteudo" class="envelope aula">
+  <nav class="trilha" aria-label="Trilha"><a href="../../">Nautilus.math</a> › <span data-pt="Laboratório 8" data-en="Lab 8">Laboratório 8</span>: <span data-pt="Mudança" data-en="Change">Mudança</span></nav>
+  <h1 data-pt="Gradiente descendente: como achar o mínimo de uma função" data-en="Gradient descent: how to find a function&#39;s minimum">Gradiente descendente: como achar o mínimo de uma função</h1>
+  <p class="lead" data-pt="Ache o fundo de um vale onde a derivada é zero e dê passos de gradiente descendente, a ideia por trás do treino de modelos de IA. Grátis." data-en="Find the bottom of a valley where the derivative is zero and take gradient descent steps, the idea behind training AI models. Free.">Ache o fundo de um vale onde a derivada é zero e dê passos de gradiente descendente, a ideia por trás do treino de modelos de IA. Grátis.</p>
+  <p class="cta"><a class="botao" href="../../#/licao/gradiente">▶ <span data-pt="Jogar a missão “Descer o vale”" data-en="Play the mission “Down the valley”">Jogar a missão “Descer o vale”</span></a></p>
+  <p class="nota"><span data-pt="Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado." data-en="Free, nothing to install and no account. Everything you can drag also works from the keyboard.">Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado.</span></p>
+
+  <section aria-labelledby="t-ideia">
+    <h2 id="t-ideia"><span data-pt="A ideia" data-en="The idea">A ideia</span></h2>
+    <p><span data-pt="No fundo de um vale (mínimo) ou no topo de um morro (máximo), a tangente fica deitada: f′(x) = 0. Para descer sem ver o fundo, olhe a inclinação: se f′(x) &gt; 0 (subindo para a direita), ande para a esquerda; se f′(x) &lt; 0, para a direita. A descida do gradiente faz isso com um passo de tamanho η: x_novo = x − η·f′(x). É assim que muitos modelos de inteligência artificial ajustam seus parâmetros." data-en="At the bottom of a valley (minimum) or the top of a hill (maximum), the tangent lies flat: f′(x) = 0. To go down without seeing the bottom, look at the slope: if f′(x) &gt; 0 (rising to the right), move left; if f′(x) &lt; 0, move right. Gradient descent does this with a step of size η: x_new = x − η·f′(x). That&#39;s how many artificial intelligence models tune their parameters.">No fundo de um vale (mínimo) ou no topo de um morro (máximo), a tangente fica deitada: f′(x) = 0. Para descer sem ver o fundo, olhe a inclinação: se f′(x) &gt; 0 (subindo para a direita), ande para a esquerda; se f′(x) &lt; 0, para a direita. A descida do gradiente faz isso com um passo de tamanho η: x_novo = x − η·f′(x). É assim que muitos modelos de inteligência artificial ajustam seus parâmetros.</span></p>
+  </section>
+  <section aria-labelledby="t-exemplo">
+    <h2 id="t-exemplo"><span data-pt="Exemplo resolvido" data-en="Worked example">Exemplo resolvido</span></h2>
+    <ol class="passos">
+      <li><span data-pt="f(x) = 0,5x² − 2x + 3, então f′(x) = x − 2." data-en="f(x) = 0.5x² − 2x + 3, so f′(x) = x − 2.">f(x) = 0,5x² − 2x + 3, então f′(x) = x − 2.</span></li>
+      <li><span data-pt="Em x = 4: f′(4) = 2 &gt; 0. A curva sobe para a direita: o fundo está à esquerda." data-en="At x = 4: f′(4) = 2 &gt; 0. The curve rises to the right: the bottom is to the left.">Em x = 4: f′(4) = 2 &gt; 0. A curva sobe para a direita: o fundo está à esquerda.</span></li>
+      <li><span data-pt="Passo com η = 0,5: x_novo = 4 − 0,5·2 = 3." data-en="Step with η = 0.5: x_new = 4 − 0.5·2 = 3.">Passo com η = 0,5: x_novo = 4 − 0,5·2 = 3.</span></li>
+      <li><span data-pt="Em x = 3: f′ = 1, x_novo = 3 − 0,5 = 2,5. Os passos encolhem perto do fundo, x = 2, onde f′ = 0." data-en="At x = 3: f′ = 1, x_new = 3 − 0.5 = 2.5. Steps shrink near the bottom, x = 2, where f′ = 0.">Em x = 3: f′ = 1, x_novo = 3 − 0,5 = 2,5. Os passos encolhem perto do fundo, x = 2, onde f′ = 0.</span></li>
+    </ol>
+  </section>
+  <section aria-labelledby="t-pratica">
+    <h2 id="t-pratica"><span data-pt="O que você pratica na missão" data-en="What you practise in the mission">O que você pratica na missão</span></h2>
+    <p><span data-pt="A câmara 8 tem um vale escuro. Nautilus não enxerga o fundo, só sente a inclinação embaixo dele. Axiom diz que isso basta para descer." data-en="Chamber 8 has a dark valley. Nautilus can&#39;t see the bottom, he only feels the slope beneath him. Axiom says that&#39;s enough to get down.">A câmara 8 tem um vale escuro. Nautilus não enxerga o fundo, só sente a inclinação embaixo dele. Axiom diz que isso basta para descer.</span></p>
+    <ol class="etapas">
+        <li><b data-pt="Etapa 1" data-en="Step 1">Etapa 1</b> <span class="tipo">(<span data-pt="ponto deslizante sobre a curva" data-en="point sliding along the curve">ponto deslizante sobre a curva</span>)</span> <span data-pt="Leve o ponto ao fundo do vale: o lugar em que a tangente fica deitada." data-en="Move the point to the bottom of the valley: the place where the tangent lies flat.">Leve o ponto ao fundo do vale: o lugar em que a tangente fica deitada.</span></li>
+        <li><b data-pt="Etapa 2" data-en="Step 2">Etapa 2</b> <span class="tipo">(<span data-pt="cálculo" data-en="calculation">cálculo</span>)</span> <span data-pt="Nautilus está em x = 5. Com η = 0,5, para onde vai o próximo passo da descida do gradiente?" data-en="Nautilus is at x = 5. With η = 0.5, where does the next gradient descent step go?">Nautilus está em x = 5. Com η = 0,5, para onde vai o próximo passo da descida do gradiente?</span></li>
+        <li><b data-pt="Etapa 3" data-en="Step 3">Etapa 3</b> <span class="tipo">(<span data-pt="escolha justificada" data-en="justified choice">escolha justificada</span>)</span> <span data-pt="Delta exagera: em x = 4, com η = 3, o passo vai para 4 − 3·2 = −2. O que aconteceu?" data-en="Delta overdoes it: at x = 4, with η = 3, the step goes to 4 − 3·2 = −2. What happened?">Delta exagera: em x = 4, com η = 3, o passo vai para 4 − 3·2 = −2. O que aconteceu?</span></li>
+        <li><b data-pt="Transferência" data-en="Transfer">Transferência</b> <span class="tipo">(<span data-pt="ponto deslizante sobre a curva" data-en="point sliding along the curve">ponto deslizante sobre a curva</span>)</span> <span data-pt="Agora um morro: h(x) = 3 − 2x − x². Leve o ponto ao topo. O mesmo teste da tangente deitada vale para máximos." data-en="Now a hill: h(x) = 3 − 2x − x². Move the point to the top. The same flat-tangent test works for maximums.">Agora um morro: h(x) = 3 − 2x − x². Leve o ponto ao topo. O mesmo teste da tangente deitada vale para máximos.</span></li>
+    </ol>
+    <p><span data-pt="Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus." data-en="Before manipulating, you record a guess, then compare it with the result. Answers like √20 or 4.47 both count, different solutions that meet the request are accepted and hints come in three steps.">Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus.</span></p>
+  </section>
+  <p class="cta"><a class="botao" href="../../#/licao/gradiente">▶ <span data-pt="Jogar agora" data-en="Play now">Jogar agora</span></a></p>
+  <nav class="vizinhas" aria-label="Outras aulas">
+    <a href="../derivada-inclinacao-e-taxa-de-variacao/">← <span data-pt="Derivada como inclinação" data-en="The derivative as slope">Derivada como inclinação</span></a>
+    <a href="../otimizacao-linear-regiao-viavel/"><span data-pt="Otimização linear" data-en="Linear optimisation">Otimização linear</span> →</a>
+  </nav>
+</main>
+<footer class="rodape">
+  <div class="envelope"><p><a href="/code-fauna/">Code Fauna</a> · <span data-pt="Nautilus.math é gratuito e open source." data-en="Nautilus.math is free and open source.">Nautilus.math é gratuito e open source.</span> <a href="https://github.com/YUCAVALCANTE/nautilus-math">GitHub</a></p>
+  <p><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p></div>
+</footer>
+<script src="../../js/aula.js?v=1"></script>
+</body>
+</html>

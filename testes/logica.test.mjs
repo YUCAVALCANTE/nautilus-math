@@ -87,3 +87,48 @@ test('nível e XP', () => {
   assert.equal(M.nivel({ concluida: true, etapas: { 0: {}, 1: {} }, transf: { demo: true } }, 2), 2);
   assert.equal(M.xp({ etapas: { 0: {}, 1: {} }, transf: {} }), 40);
 });
+
+test('lógica proposicional e contagem', () => {
+  assert.deepEqual(M.tabelaVerdade('P→Q'), [true, false, true, true]);
+  assert.deepEqual(M.tabelaVerdade('P∨Q'), [true, true, true, false]);
+  assert.ok(M.equivalentes('P→Q', '¬P∨Q'));
+  assert.ok(!M.equivalentes('P→Q', 'Q→P'));
+  assert.ok(M.equivalentes('¬(P∧Q)', '¬P∨¬Q'));
+  assert.equal(M.tabelaVerdade('P∧Q∧R').length, 8);
+  assert.equal(M.arranjos(5, 3), 60);
+  assert.equal(M.combinacoes(5, 2), 10);
+});
+
+test('geometria: orientação, segmentos e distâncias', () => {
+  assert.equal(M.vetorial([2, 0], [0, 3]), 6);
+  assert.deepEqual(M.intersecao([0, 0], [4, 4], [0, 4], [4, 0]), { tipo: 'ponto', p: [2, 2] });
+  assert.equal(M.intersecao([0, 0], [1, 1], [2, 0], [3, 1]).tipo, 'nenhuma');
+  assert.ok(M.noSegmento([2, 2], [0, 0], [2, 2]));
+  assert.ok(!M.noSegmento([3, 3], [0, 0], [2, 2]));
+  assert.ok(M.perto(M.distanciaReta([1, 7], [0, 1], [4, 4]), 4.2));
+  assert.equal(M.distL1([0, 0], [3, 4]), 7);
+  assert.ok(M.CONDICOES.equidistante({ livres: [[1, 2]], segs: [{ v: [-2, 1] }, { v: [2, -1] }] }));
+  assert.ok(!M.CONDICOES.equidistante({ livres: [[0, 0]], segs: [{ v: [-2, 1] }, { v: [2, -1] }] }), 'o ponto médio não vale');
+});
+
+test('grafos: menor custo não é menos arestas', () => {
+  const G = { nos: ['A', 'B', 'C'].map(id => ({ id })), arestas: [['A', 'B', 5], ['A', 'C', 1], ['C', 'B', 2]] };
+  assert.deepEqual(M.menorCaminho(G, 'A', 'B').caminho, ['A', 'C', 'B']);
+  assert.equal(M.menorCaminho(G, 'A', 'B').custo, 3);
+  assert.deepEqual(M.menosArestas(G, 'A', 'B'), ['A', 'B']);
+  assert.equal(M.custoCaminho(G, ['A', 'B']), 5);
+  assert.equal(M.custoCaminho(G, ['B', 'X']), null);
+});
+
+test('derivadas, otimização e bissecção', () => {
+  assert.equal(M.derivada([0, 0, 0.25], 2), 1);
+  assert.equal(M.taxaMedia([0, 0, 0.25], 0, 2), 0.5);
+  assert.deepEqual(M.otimoInteiro([[1, 2, 10], [1, 1, 7]], [3, 4], 10), { p: [4, 3], valor: 24 });
+  assert.deepEqual(M.otimoInteiro([[-1, -1, -4], [-2, -1, -6], [-1, 0, -1]], [2, 3], 8, true).p, [4, 0]);
+  assert.equal(M.regiaoViavel([[1, 1, 4]], 8).length, 3);
+  assert.deepEqual(M.passoBisseccao([-2, 0, 1], [1, 2], 'esq'), [1, 1.5]);
+  assert.equal(M.passoBisseccao([-2, 0, 1], [1, 2], 'dir'), null);
+  assert.equal(M.passosBisseccao(1, 0.001), 10);
+  assert.equal(M.passosBisseccao(1, 0.125), 3);
+  assert.ok(M.perto(M.erroRelativo(49, 50), 0.02));
+});

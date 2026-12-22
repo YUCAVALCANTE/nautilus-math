@@ -1,0 +1,408 @@
+{
+ "id": "otimo",
+ "quem": "axiom",
+ "titulo": {
+  "pt": "O canto mais barato",
+  "en": "The cheapest corner"
+ },
+ "seo": {
+  "slug": "otimizacao-minimizar-custo-com-restricoes",
+  "titulo": {
+   "pt": "Minimizar custo com restrições: restrições ativas e o melhor canto",
+   "en": "Minimising cost with constraints: active constraints and the best corner"
+  },
+  "descricao": {
+   "pt": "Minimize um custo respeitando restrições do tipo \"pelo menos\", descubra quais restrições ficam ativas no ótimo e justifique a resposta. Grátis.",
+   "en": "Minimise a cost while respecting \"at least\" constraints, find which constraints are active at the optimum and justify the answer. Free."
+  }
+ },
+ "abertura": {
+  "pt": "A expedição precisa de mergulhos curtos (x) e longos (y). Cada um custa caro. Axiom quer gastar o mínimo, mas sem deixar de cumprir nenhuma exigência.",
+  "en": "The expedition needs short dives (x) and long dives (y). Each one is expensive. Axiom wants to spend the minimum, without failing any requirement."
+ },
+ "licao": {
+  "ideia": {
+   "pt": "Minimizar é o mesmo jogo ao contrário: a linha de custo desce até quase sair da região. Restrições do tipo \"pelo menos\" (≥) viram \"no máximo\" (≤) trocando todos os sinais: x + y ≥ 4 é o mesmo que −x − y ≤ −4. No ótimo, as restrições que ficam \"apertadas\" (valem com igualdade) são as ativas: são elas que impedem melhorar mais.",
+   "en": "Minimising is the same game in reverse: the cost line goes down until it almost leaves the region. \"At least\" (≥) constraints become \"at most\" (≤) by flipping every sign: x + y ≥ 4 is the same as −x − y ≤ −4. At the optimum, the constraints that are \"tight\" (hold with equality) are the active ones: they are what stops further improvement."
+  },
+  "exemplo": {
+   "figura": {
+    "tipo": "regiao",
+    "restricoes": [
+     [
+      -1,
+      -1,
+      -4
+     ],
+     [
+      -2,
+      -1,
+      -6
+     ],
+     [
+      -1,
+      0,
+      -1
+     ]
+    ],
+    "nomes": [
+     {
+      "pt": "mergulhos",
+      "en": "dives"
+     },
+     {
+      "pt": "oxigênio",
+      "en": "oxygen"
+     },
+     {
+      "pt": "guia",
+      "en": "guide"
+     }
+    ],
+    "lim": 8,
+    "objetivo": [
+     2,
+     3
+    ],
+    "min": true,
+    "nomeObjetivo": {
+     "pt": "custo",
+     "en": "cost"
+    },
+    "ponto": [
+     3,
+     3
+    ]
+   },
+   "passos": [
+    {
+     "pt": "Pelo menos 4 mergulhos: x + y ≥ 4, ou −x − y ≤ −4.",
+     "en": "At least 4 dives: x + y ≥ 4, or −x − y ≤ −4."
+    },
+    {
+     "pt": "Oxigênio: 2x + y ≥ 6. Guia: pelo menos 1 mergulho curto, x ≥ 1.",
+     "en": "Oxygen: 2x + y ≥ 6. Guide: at least 1 short dive, x ≥ 1."
+    },
+    {
+     "pt": "Custo 2x + 3y, menor é melhor. Em (3, 3): 6 + 9 = 15.",
+     "en": "Cost 2x + 3y, lower is better. At (3, 3): 6 + 9 = 15."
+    },
+    {
+     "pt": "A região é aberta para cima: dá para gastar quanto quiser. O desafio é gastar pouco.",
+     "en": "The region is open upwards: you can spend as much as you like. The challenge is to spend little."
+    }
+   ]
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Como fica x + y ≥ 4 no formato \"≤\"?",
+    "en": "How does x + y ≥ 4 look in \"≤\" form?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "−x − y ≤ −4",
+      "en": "−x − y ≤ −4"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: multiplicar por −1 inverte a desigualdade.",
+      "en": "Right: multiplying by −1 flips the inequality."
+     }
+    },
+    {
+     "texto": {
+      "pt": "x + y ≤ −4",
+      "en": "x + y ≤ −4"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Trocar só o sinal da desigualdade muda o problema. É preciso trocar todos os sinais.",
+      "en": "Flipping only the inequality sign changes the problem. Every sign must flip."
+     }
+    },
+    {
+     "texto": {
+      "pt": "x − y ≤ 4",
+      "en": "x − y ≤ 4"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esse é outro conjunto de pontos. Multiplique os dois lados por −1.",
+      "en": "That's a different set of points. Multiply both sides by −1."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "tipo": "regiao",
+   "restricoes": [
+    [
+     -1,
+     -1,
+     -4
+    ],
+    [
+     -2,
+     -1,
+     -6
+    ],
+    [
+     -1,
+     0,
+     -1
+    ]
+   ],
+   "nomes": [
+    {
+     "pt": "mergulhos",
+     "en": "dives"
+    },
+    {
+     "pt": "oxigênio",
+     "en": "oxygen"
+    },
+    {
+     "pt": "guia",
+     "en": "guide"
+    }
+   ],
+   "lim": 8,
+   "objetivo": [
+    2,
+    3
+   ],
+   "min": true,
+   "nomeObjetivo": {
+    "pt": "custo",
+    "en": "cost"
+   },
+   "condicao": "otimo",
+   "inicio": [
+    6,
+    6
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Palpite: o mais barato terá mais mergulhos curtos ou longos?",
+     "en": "Guess: will the cheapest plan have more short or long dives?"
+    },
+    "opcoes": [
+     {
+      "pt": "mais curtos (x)",
+      "en": "more short (x)"
+     },
+     {
+      "pt": "mais longos (y)",
+      "en": "more long (y)"
+     },
+     {
+      "pt": "metade de cada",
+      "en": "half of each"
+     }
+    ],
+    "resposta": 0
+   },
+   "pedido": {
+    "pt": "Ache o plano viável de menor custo 2x + 3y. Empurre a linha tracejada para baixo até ela quase sair da região.",
+    "en": "Find the feasible plan with the lowest cost 2x + 3y. Push the dashed line down until it almost leaves the region."
+   },
+   "pistas": [
+    {
+     "pt": "O mergulho curto custa 2, o longo custa 3. Qual dá mais exigência por real?",
+     "en": "A short dive costs 2, a long one 3. Which gives more requirement per coin?"
+    },
+    {
+     "pt": "Compare os cantos: (1, 4), (2, 2) e (4, 0).",
+     "en": "Compare the corners: (1, 4), (2, 2) and (4, 0)."
+    },
+    {
+     "pt": "(1, 4) custa 14; (2, 2) custa 10; (4, 0) custa 8. P = (4, 0).",
+     "en": "(1, 4) costs 14; (2, 2) costs 10; (4, 0) costs 8. P = (4, 0)."
+    }
+   ],
+   "concluir": {
+    "pt": "(4, 0), custo 8: quatro mergulhos curtos cumprem tudo pelo menor preço.",
+    "en": "(4, 0), cost 8: four short dives meet everything at the lowest price."
+   }
+  },
+  {
+   "tipo": "numero",
+   "pedido": {
+    "pt": "Confira a conta: quanto custa o plano (4, 0) com custo 2x + 3y?",
+    "en": "Check the maths: how much does the plan (4, 0) cost with cost 2x + 3y?"
+   },
+   "resposta": 8,
+   "tolerancia": 0,
+   "erros": [
+    {
+     "valor": 4,
+     "fb": {
+      "pt": "4 é o número de mergulhos. Cada curto custa 2.",
+      "en": "4 is the number of dives. Each short one costs 2."
+     }
+    },
+    {
+     "valor": 12,
+     "fb": {
+      "pt": "12 seria com mergulhos longos (3 cada). Em (4, 0), x = 4 e y = 0.",
+      "en": "12 would be with long dives (3 each). At (4, 0), x = 4 and y = 0."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Substitua x = 4, y = 0 em 2x + 3y.",
+     "en": "Substitute x = 4, y = 0 into 2x + 3y."
+    },
+    {
+     "pt": "2·4 + 3·0.",
+     "en": "2·4 + 3·0."
+    },
+    {
+     "pt": "8.",
+     "en": "8."
+    }
+   ],
+   "concluir": {
+    "pt": "Custo 8. Nenhum outro plano viável sai mais barato.",
+    "en": "Cost 8. No other feasible plan is cheaper."
+   }
+  },
+  {
+   "tipo": "escolha",
+   "quem": "delta",
+   "pedido": {
+    "pt": "No ótimo (4, 0), qual destas restrições está ativa (vale com igualdade)?",
+    "en": "At the optimum (4, 0), which of these constraints is active (holds with equality)?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "x + y ≥ 4 (mergulhos)",
+      "en": "x + y ≥ 4 (dives)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: 4 + 0 = 4, exatamente o mínimo. É ela que segura o custo: com menos mergulhos, ficaria inviável.",
+      "en": "Right: 4 + 0 = 4, exactly the minimum. It holds the cost up: with fewer dives, it would be infeasible."
+     }
+    },
+    {
+     "texto": {
+      "pt": "2x + y ≥ 6 (oxigênio)",
+      "en": "2x + y ≥ 6 (oxygen)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "2·4 + 0 = 8 > 6: sobra folga. Ela não está apertada.",
+      "en": "2·4 + 0 = 8 > 6: there's slack. It isn't tight."
+     }
+    },
+    {
+     "texto": {
+      "pt": "x ≥ 1 (guia)",
+      "en": "x ≥ 1 (guide)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "x = 4 > 1: folga de 3.",
+      "en": "x = 4 > 1: slack of 3."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Ativa = vale com igualdade no ponto ótimo.",
+     "en": "Active = holds with equality at the optimum."
+    },
+    {
+     "pt": "Substitua (4, 0) em cada uma e veja qual dá exatamente o limite.",
+     "en": "Substitute (4, 0) into each one and see which gives exactly the limit."
+    },
+    {
+     "pt": "x + y = 4: é a de mergulhos.",
+     "en": "x + y = 4: it's the dives one."
+    }
+   ],
+   "concluir": {
+    "pt": "Justificar o ótimo é apontar quem está ativa e mostrar que nenhum vizinho viável é melhor.",
+    "en": "Justifying the optimum means pointing out what's active and showing no feasible neighbour is better."
+   }
+  }
+ ],
+ "transferencia": {
+  "tipo": "regiao",
+  "restricoes": [
+   [
+    -1,
+    -1,
+    -4
+   ],
+   [
+    -2,
+    -1,
+    -6
+   ],
+   [
+    -1,
+    0,
+    -1
+   ]
+  ],
+  "nomes": [
+   {
+    "pt": "mergulhos",
+    "en": "dives"
+   },
+   {
+    "pt": "oxigênio",
+    "en": "oxygen"
+   },
+   {
+    "pt": "guia",
+    "en": "guide"
+   }
+  ],
+  "lim": 8,
+  "objetivo": [
+   3,
+   1
+  ],
+  "min": true,
+  "nomeObjetivo": {
+   "pt": "custo",
+   "en": "cost"
+  },
+  "condicao": "otimo",
+  "inicio": [
+   4,
+   0
+  ],
+  "quem": "nautilus",
+  "pedido": {
+   "pt": "O mergulho curto encareceu: agora custa 3, e o longo custa 1. Custo 3x + y. Ache o novo plano mais barato.",
+   "en": "Short dives got more expensive: now they cost 3, and long ones 1. Cost 3x + y. Find the new cheapest plan."
+  },
+  "pistas": [
+   {
+    "pt": "Agora o longo é o barato. Mas ainda é preciso pelo menos 1 curto (guia).",
+    "en": "Now the long dive is the cheap one. But at least 1 short dive is still required (guide)."
+   },
+   {
+    "pt": "Com x = 1: oxigênio pede 2 + y ≥ 6, então y ≥ 4.",
+    "en": "With x = 1: oxygen asks 2 + y ≥ 6, so y ≥ 4."
+   },
+   {
+    "pt": "(1, 4) custa 3 + 4 = 7.",
+    "en": "(1, 4) costs 3 + 4 = 7."
+   }
+  ],
+  "concluir": {
+   "pt": "Novo ótimo em (1, 4), custo 7, com a guia e o oxigênio ativos. Mudou o preço, mudaram as restrições que mandam.",
+   "en": "New optimum at (1, 4), cost 7, with the guide and oxygen active. The price changed, so did the constraints in charge."
+  }
+ }
+}

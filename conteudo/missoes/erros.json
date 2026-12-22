@@ -1,0 +1,328 @@
+{
+ "id": "erros",
+ "quem": "axiom",
+ "titulo": {
+  "pt": "Quanto erramos?",
+  "en": "How wrong are we?"
+ },
+ "seo": {
+  "slug": "erro-absoluto-erro-relativo-e-tolerancia",
+  "titulo": {
+   "pt": "Erro absoluto, erro relativo e tolerância: os limites de uma aproximação",
+   "en": "Absolute error, relative error and tolerance: the limits of an approximation"
+  },
+  "descricao": {
+   "pt": "Calcule erro absoluto e relativo, entenda por que 0,1 + 0,2 não dá 0,3 no computador e escolha tolerâncias e critérios de parada. Grátis.",
+   "en": "Compute absolute and relative error, understand why 0.1 + 0.2 isn't 0.3 on a computer and choose tolerances and stopping criteria. Free."
+  }
+ },
+ "abertura": {
+  "pt": "Axiom guarda a última regra da concha: toda aproximação deve dizer quanto pode estar errada. Errar 1 metro numa ponte é diferente de errar 1 metro na distância até a Lua.",
+  "en": "Axiom keeps the shell's last rule: every approximation must say how wrong it might be. Being 1 metre off on a bridge is different from being 1 metre off on the distance to the Moon."
+ },
+ "licao": {
+  "ideia": {
+   "pt": "O erro absoluto é |aproximação − valor real|. O erro relativo divide pelo tamanho do real: |aproximação − real| ÷ |real|, muitas vezes em porcentagem. A tolerância é o erro que aceitamos, e define quando parar. Computadores guardam números com um número finito de casas binárias, então 0,1 + 0,2 vira 0,30000000000000004. Por isso, em código, compara-se com tolerância (|a − b| < 1e−9), não com igualdade exata.",
+   "en": "Absolute error is |approximation − true value|. Relative error divides by the size of the true value: |approximation − true| ÷ |true|, often as a percentage. Tolerance is the error we accept, and it decides when to stop. Computers store numbers with a finite number of binary digits, so 0.1 + 0.2 becomes 0.30000000000000004. That's why, in code, you compare with a tolerance (|a − b| < 1e−9), not with exact equality."
+  },
+  "exemplo": {
+   "figura": null,
+   "passos": [
+    {
+     "pt": "π ≈ 3,14. Real: 3,14159…",
+     "en": "π ≈ 3.14. True: 3.14159…"
+    },
+    {
+     "pt": "Erro absoluto: |3,14 − 3,14159| ≈ 0,0016.",
+     "en": "Absolute error: |3.14 − 3.14159| ≈ 0.0016."
+    },
+    {
+     "pt": "Erro relativo: 0,0016 ÷ 3,14159 ≈ 0,0005, ou 0,05%.",
+     "en": "Relative error: 0.0016 ÷ 3.14159 ≈ 0.0005, or 0.05%."
+    },
+    {
+     "pt": "O mesmo erro de 0,0016 num valor perto de 0,01 seria um erro relativo de 16%: o tamanho importa.",
+     "en": "The same 0.0016 error on a value near 0.01 would be a 16% relative error: size matters."
+    }
+   ]
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Uma balança mostra 198 g para um peso de 200 g. Qual o erro absoluto?",
+    "en": "A scale shows 198 g for a 200 g weight. What is the absolute error?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "2 g",
+      "en": "2 g"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: |198 − 200| = 2 g. O relativo seria 2 ÷ 200 = 1%.",
+      "en": "Right: |198 − 200| = 2 g. The relative error would be 2 ÷ 200 = 1%."
+     }
+    },
+    {
+     "texto": {
+      "pt": "−2 g",
+      "en": "−2 g"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O erro absoluto usa módulo: é sempre positivo.",
+      "en": "Absolute error uses the absolute value: it's always positive."
+     }
+    },
+    {
+     "texto": {
+      "pt": "1%",
+      "en": "1%"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "1% é o erro relativo. O absoluto fica na unidade da medida: gramas.",
+      "en": "1% is the relative error. The absolute one is in the measurement's unit: grams."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "tipo": "numero",
+   "previsao": {
+    "pergunta": {
+     "pt": "Palpite: o erro relativo, em %, será…",
+     "en": "Guess: the relative error, in %, will be…"
+    },
+    "opcoes": [
+     {
+      "pt": "menor que 1%",
+      "en": "under 1%"
+     },
+     {
+      "pt": "entre 1% e 5%",
+      "en": "between 1% and 5%"
+     },
+     {
+      "pt": "maior que 5%",
+      "en": "over 5%"
+     }
+    ],
+    "resposta": 1
+   },
+   "pedido": {
+    "pt": "Um sensor mediu 49 m numa profundidade real de 50 m. Qual o erro relativo, em porcentagem?",
+    "en": "A sensor measured 49 m at a true depth of 50 m. What is the relative error, as a percentage?"
+   },
+   "resposta": 2,
+   "tolerancia": 0.01,
+   "erros": [
+    {
+     "valor": 1,
+     "fb": {
+      "pt": "1 m é o erro absoluto. O relativo divide pelo valor real: 1 ÷ 50.",
+      "en": "1 m is the absolute error. The relative one divides by the true value: 1 ÷ 50."
+     }
+    },
+    {
+     "valor": 2.04,
+     "fb": {
+      "pt": "Você dividiu pela medida (49). O erro relativo divide pelo valor real, 50.",
+      "en": "You divided by the measurement (49). Relative error divides by the true value, 50."
+     }
+    },
+    {
+     "valor": 0.02,
+     "fb": {
+      "pt": "0,02 está certo como fração. O pedido é em porcentagem: multiplique por 100.",
+      "en": "0.02 is right as a fraction. The request is a percentage: multiply by 100."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Primeiro o erro absoluto, depois divida pelo real.",
+     "en": "First the absolute error, then divide by the true value."
+    },
+    {
+     "pt": "|49 − 50| = 1; 1 ÷ 50 = 0,02.",
+     "en": "|49 − 50| = 1; 1 ÷ 50 = 0.02."
+    },
+    {
+     "pt": "0,02 = 2%.",
+     "en": "0.02 = 2%."
+    }
+   ],
+   "concluir": {
+    "pt": "2%. Errar 1 m em 50 é pouco; errar 1 m em 2 seria 50%.",
+    "en": "2%. Being 1 m off in 50 is little; 1 m off in 2 would be 50%."
+   }
+  },
+  {
+   "tipo": "escolha",
+   "quem": "delta",
+   "pedido": {
+    "pt": "Delta escreveu no código: se (0,1 + 0,2 == 0,3) abre a escotilha. A escotilha não abriu. Qual é o jeito certo de comparar?",
+    "en": "Delta wrote in the code: if (0.1 + 0.2 == 0.3) open the hatch. The hatch didn't open. What is the right way to compare?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Ver se |(0,1 + 0,2) − 0,3| < 1e−9",
+      "en": "Check whether |(0.1 + 0.2) − 0.3| < 1e−9"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: com números de ponto flutuante, compare com uma tolerância. 0,1 + 0,2 dá 0,30000000000000004.",
+      "en": "Right: with floating-point numbers, compare with a tolerance. 0.1 + 0.2 gives 0.30000000000000004."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Usar === em vez de ==",
+      "en": "Use === instead of =="
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O problema não é o operador: os dois números são de fato diferentes na memória.",
+      "en": "The problem isn't the operator: the two numbers really are different in memory."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O computador errou a conta; é um defeito",
+      "en": "The computer got it wrong; it's a bug"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não é defeito: 0,1 não tem representação binária exata, como 1/3 não tem decimal exato.",
+      "en": "It's not a bug: 0.1 has no exact binary representation, just like 1/3 has no exact decimal."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O computador guarda 0,1 exatamente?",
+     "en": "Does the computer store 0.1 exactly?"
+    },
+    {
+     "pt": "Não: em binário, 0,1 é uma dízima. A soma fica 0,30000000000000004.",
+     "en": "No: in binary, 0.1 is a repeating fraction. The sum becomes 0.30000000000000004."
+    },
+    {
+     "pt": "Compare a diferença com uma tolerância pequena.",
+     "en": "Compare the difference with a small tolerance."
+    }
+   ],
+   "concluir": {
+    "pt": "Igualdade exata com decimais é armadilha. Tolerância é a resposta.",
+    "en": "Exact equality with decimals is a trap. Tolerance is the answer."
+   }
+  },
+  {
+   "tipo": "iteracao",
+   "coef": [
+    -3,
+    0,
+    1
+   ],
+   "intervalo": [
+    1,
+    2
+   ],
+   "tolerancia": 0.0625,
+   "x": [
+    -1,
+    4
+   ],
+   "y": [
+    -3,
+    4
+   ],
+   "nome": "g",
+   "quem": "nautilus",
+   "previsao": {
+    "pergunta": {
+     "pt": "Palpite numérico: quantos passos até a largura ficar ≤ 0,0625?",
+     "en": "Numeric guess: how many steps until the width is ≤ 0.0625?"
+    },
+    "resposta": 4
+   },
+   "pedido": {
+    "pt": "Aproxime √3 (a raiz de g(x) = x² − 3) em [1, 2] com tolerância 0,0625.",
+    "en": "Approximate √3 (the root of g(x) = x² − 3) on [1, 2] with tolerance 0.0625."
+   },
+   "pistas": [
+    {
+     "pt": "A largura cai pela metade a cada passo: 1, 0,5, 0,25…",
+     "en": "The width halves each step: 1, 0.5, 0.25…"
+    },
+    {
+     "pt": "g(1,5) = −0,75 < 0, então fique com [1,5; 2].",
+     "en": "g(1.5) = −0.75 < 0, so keep [1.5, 2]."
+    },
+    {
+     "pt": "[1,5; 2] → [1,5; 1,75] → [1,625; 1,75] → [1,6875; 1,75].",
+     "en": "[1.5, 2] → [1.5, 1.75] → [1.625, 1.75] → [1.6875, 1.75]."
+    }
+   ],
+   "concluir": {
+    "pt": "√3 ≈ 1,71875 ± 0,03125. Tolerância escolhida, parada justificada.",
+    "en": "√3 ≈ 1.71875 ± 0.03125. Tolerance chosen, stop justified."
+   }
+  }
+ ],
+ "transferencia": {
+  "tipo": "numero",
+  "quem": "delta",
+  "pedido": {
+   "pt": "Uma bissecção começa em [0, 8]. Quantos passos, no mínimo, para o erro máximo (metade da largura) ficar ≤ 0,5?",
+   "en": "A bisection starts at [0, 8]. How many steps, at least, for the maximum error (half the width) to be ≤ 0.5?"
+  },
+  "resposta": 3,
+  "tolerancia": 0,
+  "erros": [
+   {
+    "valor": 4,
+    "fb": {
+     "pt": "Com 4 passos a largura fica 0,5, mas o pedido é o erro (metade da largura) ≤ 0,5: largura ≤ 1 basta.",
+     "en": "With 4 steps the width is 0.5, but the request is the error (half the width) ≤ 0.5: width ≤ 1 is enough."
+    }
+   },
+   {
+    "valor": 16,
+    "fb": {
+     "pt": "16 seria dividir 8 por 0,5. Cada passo divide a largura por 2, não subtrai.",
+     "en": "16 would be dividing 8 by 0.5. Each step halves the width, it doesn't subtract."
+    }
+   },
+   {
+    "valor": 8,
+    "fb": {
+     "pt": "A largura começa em 8; o pedido é o número de passos.",
+     "en": "The width starts at 8; the request is the number of steps."
+    }
+   }
+  ],
+  "pistas": [
+   {
+    "pt": "Erro máximo ≤ 0,5 quer dizer largura ≤ quanto?",
+    "en": "Maximum error ≤ 0.5 means width ≤ what?"
+   },
+   {
+    "pt": "Largura ≤ 1. Partindo de 8: 8 → 4 → 2 → 1.",
+    "en": "Width ≤ 1. Starting from 8: 8 → 4 → 2 → 1."
+   },
+   {
+    "pt": "3 passos.",
+    "en": "3 steps."
+   }
+  ],
+  "concluir": {
+   "pt": "Erro, tolerância e critério de parada são decisões ligadas. Saber os limites é parte da resposta.",
+   "en": "Error, tolerance and stopping criterion are linked decisions. Knowing the limits is part of the answer."
+  }
+ }
+}

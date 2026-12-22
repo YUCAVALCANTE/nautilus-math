@@ -1,0 +1,396 @@
+{
+ "id": "viaveis",
+ "quem": "nautilus",
+ "titulo": {
+  "pt": "A região viável",
+  "en": "The feasible region"
+ },
+ "seo": {
+  "slug": "otimizacao-linear-regiao-viavel",
+  "titulo": {
+   "pt": "Otimização linear: variáveis, restrições e região viável",
+   "en": "Linear optimisation: variables, constraints and the feasible region"
+  },
+  "descricao": {
+   "pt": "Mova um candidato pela região viável, veja quais restrições ele fura e ache a melhor carga. Programação linear explicada jogando, grátis.",
+   "en": "Move a candidate around the feasible region, see which constraints it breaks and find the best load. Linear programming by playing, free."
+  }
+ },
+ "abertura": {
+  "pt": "Nautilus vai levar pérolas (x) e conchas (y) para o mercado do recife. O porão é pequeno e a maré não espera. Qual carga vale mais e ainda cabe nas regras?",
+  "en": "Nautilus will carry pearls (x) and shells (y) to the reef market. The hold is small and the tide won't wait. Which load is worth the most and still fits the rules?"
+ },
+ "licao": {
+  "ideia": {
+   "pt": "Um problema de otimização tem variáveis (aqui x e y), restrições (desigualdades que não podem ser furadas) e um objetivo (o que queremos maximizar ou minimizar). Um candidato é viável se obedece a todas as restrições; o conjunto dos viáveis é a região viável. A linha tracejada liga os pontos de mesmo valor do objetivo: empurrá-la para fora melhora o valor, até ela quase sair da região. Por isso o ótimo costuma estar num canto.",
+   "en": "An optimisation problem has variables (here x and y), constraints (inequalities that can't be broken) and an objective (what we want to maximise or minimise). A candidate is feasible if it obeys every constraint; the set of feasible candidates is the feasible region. The dashed line joins points with the same objective value: pushing it outwards improves the value, until it almost leaves the region. That's why the optimum is usually at a corner."
+  },
+  "exemplo": {
+   "figura": {
+    "tipo": "regiao",
+    "restricoes": [
+     [
+      1,
+      2,
+      10
+     ],
+     [
+      1,
+      1,
+      7
+     ]
+    ],
+    "nomes": [
+     {
+      "pt": "porão",
+      "en": "hold"
+     },
+     {
+      "pt": "tempo",
+      "en": "time"
+     }
+    ],
+    "lim": 10,
+    "objetivo": [
+     3,
+     4
+    ],
+    "nomeObjetivo": {
+     "pt": "valor",
+     "en": "value"
+    },
+    "ponto": [
+     2,
+     2
+    ]
+   },
+   "passos": [
+    {
+     "pt": "Porão: cada pérola ocupa 1, cada concha 2; cabem 10: x + 2y ≤ 10.",
+     "en": "Hold: each pearl takes 1, each shell 2; 10 fit: x + 2y ≤ 10."
+    },
+    {
+     "pt": "Tempo: 1 hora por item, 7 horas de maré: x + y ≤ 7.",
+     "en": "Time: 1 hour per item, 7 hours of tide: x + y ≤ 7."
+    },
+    {
+     "pt": "Valor: pérola vale 3, concha vale 4: objetivo 3x + 4y, maior é melhor.",
+     "en": "Value: a pearl is worth 3, a shell 4: objective 3x + 4y, higher is better."
+    },
+    {
+     "pt": "P = (2, 2): 2 + 4 = 6 ≤ 10 e 4 ≤ 7, viável. Valor 6 + 8 = 14.",
+     "en": "P = (2, 2): 2 + 4 = 6 ≤ 10 and 4 ≤ 7, feasible. Value 6 + 8 = 14."
+    }
+   ]
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "A carga (6, 3) é viável?",
+    "en": "Is the load (6, 3) feasible?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Não: fura o porão",
+      "en": "No: it breaks the hold"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: 6 + 2·3 = 12 > 10 (e ainda 6 + 3 = 9 > 7). Basta furar uma restrição para ser inviável.",
+      "en": "Right: 6 + 2·3 = 12 > 10 (and also 6 + 3 = 9 > 7). Breaking one constraint is enough to be infeasible."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sim",
+      "en": "Yes"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Teste o porão: 6 + 2·3 = 12, mais que 10.",
+      "en": "Test the hold: 6 + 2·3 = 12, more than 10."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só se o valor for alto",
+      "en": "Only if the value is high"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Valor alto não compensa regra quebrada. Viável é obedecer a todas.",
+      "en": "A high value doesn't make up for a broken rule. Feasible means obeying all of them."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "tipo": "regiao",
+   "restricoes": [
+    [
+     1,
+     2,
+     10
+    ],
+    [
+     1,
+     1,
+     7
+    ]
+   ],
+   "nomes": [
+    {
+     "pt": "porão",
+     "en": "hold"
+    },
+    {
+     "pt": "tempo",
+     "en": "time"
+    }
+   ],
+   "lim": 10,
+   "objetivo": [
+    3,
+    4
+   ],
+   "nomeObjetivo": {
+    "pt": "valor",
+    "en": "value"
+   },
+   "condicao": "viavel_valor",
+   "valor": 18,
+   "inicio": [
+    0,
+    0
+   ],
+   "pedido": {
+    "pt": "Mova o candidato P para uma carga viável que valha pelo menos 18. A área sombreada é a região viável.",
+    "en": "Move candidate P to a feasible load worth at least 18. The shaded area is the feasible region."
+   },
+   "pistas": [
+    {
+     "pt": "Fique dentro da área sombreada e olhe o valor ao lado.",
+     "en": "Stay inside the shaded area and watch the value beside it."
+    },
+    {
+     "pt": "Mais itens valem mais, mas o porão e o tempo limitam. Tente perto da borda.",
+     "en": "More items are worth more, but the hold and the time limit you. Try near the edge."
+    },
+    {
+     "pt": "P = (6, 0) vale 18; (4, 3) vale 24.",
+     "en": "P = (6, 0) is worth 18; (4, 3) is worth 24."
+    }
+   ],
+   "concluir": {
+    "pt": "Viável e bom o bastante. Mas será o melhor?",
+    "en": "Feasible and good enough. But is it the best?"
+   }
+  },
+  {
+   "tipo": "numero",
+   "figura": {
+    "tipo": "regiao",
+    "restricoes": [
+     [
+      1,
+      2,
+      10
+     ],
+     [
+      1,
+      1,
+      7
+     ]
+    ],
+    "nomes": [
+     {
+      "pt": "porão",
+      "en": "hold"
+     },
+     {
+      "pt": "tempo",
+      "en": "time"
+     }
+    ],
+    "lim": 10,
+    "objetivo": [
+     3,
+     4
+    ],
+    "nomeObjetivo": {
+     "pt": "valor",
+     "en": "value"
+    },
+    "ponto": [
+     4,
+     3
+    ]
+   },
+   "pedido": {
+    "pt": "O canto (4, 3) encosta nas duas restrições. Quanto vale o objetivo 3x + 4y nele?",
+    "en": "The corner (4, 3) touches both constraints. What is the objective 3x + 4y there?"
+   },
+   "resposta": 24,
+   "tolerancia": 0,
+   "erros": [
+    {
+     "valor": 7,
+     "fb": {
+      "pt": "7 = 4 + 3 é o número de itens. O valor pesa cada um: 3·4 + 4·3.",
+      "en": "7 = 4 + 3 is the number of items. The value weights each: 3·4 + 4·3."
+     }
+    },
+    {
+     "valor": 25,
+     "fb": {
+      "pt": "Coeficientes trocados: x = 4 pérolas valem 3 cada; y = 3 conchas valem 4 cada.",
+      "en": "Coefficients swapped: x = 4 pearls worth 3 each; y = 3 shells worth 4 each."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Substitua x = 4 e y = 3 em 3x + 4y.",
+     "en": "Substitute x = 4 and y = 3 into 3x + 4y."
+    },
+    {
+     "pt": "3·4 = 12 e 4·3 = 12.",
+     "en": "3·4 = 12 and 4·3 = 12."
+    },
+    {
+     "pt": "12 + 12 = 24.",
+     "en": "12 + 12 = 24."
+    }
+   ],
+   "concluir": {
+    "pt": "24, o melhor valor entre as cargas viáveis: os outros cantos dão 20 e 21.",
+    "en": "24, the best value among the feasible loads: the other corners give 20 and 21."
+   }
+  },
+  {
+   "tipo": "escolha",
+   "quem": "delta",
+   "pedido": {
+    "pt": "Delta acha um atalho: \"(8, 0) também vale 3·8 = 24. Então é ótimo também.\" Está certa?",
+    "en": "Delta finds a shortcut: \"(8, 0) is also worth 3·8 = 24. So it's optimal too.\" Is she right?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Não: (8, 0) fura a restrição de tempo",
+      "en": "No: (8, 0) breaks the time constraint"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: 8 + 0 = 8 > 7. Valor igual não adianta: um candidato inviável não é solução.",
+      "en": "Right: 8 + 0 = 8 > 7. Equal value doesn't help: an infeasible candidate isn't a solution."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sim: tem o mesmo valor",
+      "en": "Yes: it has the same value"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Confira o tempo: 8 itens precisam de 8 horas, e a maré dá 7.",
+      "en": "Check the time: 8 items need 8 hours, and the tide gives 7."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sim, e é ainda melhor porque usa um só tipo",
+      "en": "Yes, and it's even better because it uses one type only"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Usar um tipo só não é critério. E ele é inviável.",
+      "en": "Using one type only isn't a criterion. And it's infeasible."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Antes de olhar o valor, confira as restrições.",
+     "en": "Before looking at the value, check the constraints."
+    },
+    {
+     "pt": "Porão: 8 ≤ 10, ok. Tempo: 8 ≤ 7?",
+     "en": "Hold: 8 ≤ 10, ok. Time: 8 ≤ 7?"
+    },
+    {
+     "pt": "Não: fura o tempo. Inviável.",
+     "en": "No: it breaks the time. Infeasible."
+    }
+   ],
+   "concluir": {
+    "pt": "Primeiro admissível, depois bom. Solução é viável e com o melhor objetivo.",
+    "en": "First admissible, then good. A solution is feasible and has the best objective."
+   }
+  }
+ ],
+ "transferencia": {
+  "tipo": "regiao",
+  "restricoes": [
+   [
+    1,
+    2,
+    10
+   ],
+   [
+    1,
+    1,
+    7
+   ]
+  ],
+  "nomes": [
+   {
+    "pt": "porão",
+    "en": "hold"
+   },
+   {
+    "pt": "tempo",
+    "en": "time"
+   }
+  ],
+  "lim": 10,
+  "objetivo": [
+   1,
+   3
+  ],
+  "nomeObjetivo": {
+   "pt": "valor",
+   "en": "value"
+  },
+  "condicao": "otimo",
+  "inicio": [
+   4,
+   3
+  ],
+  "quem": "axiom",
+  "pedido": {
+   "pt": "O mercado mudou os preços: agora pérola vale 1 e concha vale 3. Mesmas regras. Ache a carga de maior valor.",
+   "en": "The market changed prices: now a pearl is worth 1 and a shell 3. Same rules. Find the most valuable load."
+  },
+  "pistas": [
+   {
+    "pt": "Conchas ficaram bem mais valiosas. Para que canto a linha tracejada vai empurrar?",
+    "en": "Shells became much more valuable. Towards which corner will the dashed line push?"
+   },
+   {
+    "pt": "Compare os cantos: (0, 5), (4, 3) e (7, 0).",
+    "en": "Compare the corners: (0, 5), (4, 3) and (7, 0)."
+   },
+   {
+    "pt": "(0, 5) vale 15; (4, 3) vale 13; (7, 0) vale 7. P = (0, 5).",
+    "en": "(0, 5) is worth 15; (4, 3) 13; (7, 0) 7. P = (0, 5)."
+   }
+  ],
+  "concluir": {
+   "pt": "Mesma região, objetivo diferente, ótimo em outro canto. As restrições dizem o que é possível; o objetivo diz o que é melhor.",
+   "en": "Same region, different objective, optimum at another corner. The constraints say what's possible; the objective says what's best."
+  }
+ }
+}

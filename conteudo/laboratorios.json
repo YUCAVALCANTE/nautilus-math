@@ -1,22 +1,204 @@
 {
   "laboratorios": [
     {
-      "id": "conjuntos", "numero": 1, "mundos": ["01 · Sets"], "cor": "#7AA9A2",
-      "nome": { "pt": "Conjuntos", "en": "Sets" },
-      "resumo": { "pt": "Uniões, interseções, diferença e complemento. Contar sem repetir e provar igualdades pintando regiões.", "en": "Unions, intersections, difference and complement. Count without repeats and prove identities by shading regions." },
-      "missoes": ["cardumes", "regioes"]
+      "id": "conjuntos",
+      "numero": 1,
+      "mundos": [
+        "01 · Sets"
+      ],
+      "cor": "#7AA9A2",
+      "nome": {
+        "pt": "Conjuntos",
+        "en": "Sets"
+      },
+      "resumo": {
+        "pt": "Uniões, interseções, diferença e complemento. Contar sem repetir e provar igualdades pintando regiões.",
+        "en": "Unions, intersections, difference and complement. Count without repeats and prove identities by shading regions."
+      },
+      "missoes": [
+        "cardumes",
+        "regioes"
+      ]
     },
     {
-      "id": "vetores", "numero": 2, "mundos": ["03 · Vectors"], "cor": "#C19C55",
-      "nome": { "pt": "Vetores", "en": "Vectors" },
-      "resumo": { "pt": "Direção e tamanho, soma, norma, produto escalar e as duas formas de medir semelhança.", "en": "Direction and length, addition, norm, dot product and two ways to measure similarity." },
-      "missoes": ["correntes", "similaridades"]
+      "id": "logica",
+      "numero": 2,
+      "mundos": [
+        "02 · Logic"
+      ],
+      "cor": "#9FB7CF",
+      "nome": {
+        "pt": "Lógica",
+        "en": "Logic"
+      },
+      "resumo": {
+        "pt": "Proposições, tabelas-verdade, contraexemplos e a arte de contar: quando a ordem importa e quando não.",
+        "en": "Propositions, truth tables, counterexamples and the art of counting: when order matters and when it doesn't."
+      },
+      "missoes": [
+        "proposicoes",
+        "arranjos"
+      ]
     },
     {
-      "id": "matrizes", "numero": 3, "mundos": ["04 · Matrices"], "cor": "#7089A3",
-      "nome": { "pt": "Matrizes", "en": "Matrices" },
-      "resumo": { "pt": "Matrizes como movimentos do plano: para onde vão î e ĵ, determinante e por que a ordem da composição importa.", "en": "Matrices as moves of the plane: where î and ĵ go, the determinant and why the order of composition matters." },
-      "missoes": ["transforma", "ordem"]
+      "id": "vetores",
+      "numero": 3,
+      "mundos": [
+        "03 · Vectors"
+      ],
+      "cor": "#C19C55",
+      "nome": {
+        "pt": "Vetores",
+        "en": "Vectors"
+      },
+      "resumo": {
+        "pt": "Direção e tamanho, soma, norma, produto escalar e as duas formas de medir semelhança.",
+        "en": "Direction and length, addition, norm, dot product and two ways to measure similarity."
+      },
+      "missoes": [
+        "correntes",
+        "similaridades"
+      ]
+    },
+    {
+      "id": "matrizes",
+      "numero": 4,
+      "mundos": [
+        "04 · Matrices"
+      ],
+      "cor": "#7089A3",
+      "nome": {
+        "pt": "Matrizes",
+        "en": "Matrices"
+      },
+      "resumo": {
+        "pt": "Matrizes como movimentos do plano: para onde vão î e ĵ, determinante e por que a ordem da composição importa.",
+        "en": "Matrices as moves of the plane: where î and ĵ go, the determinant and why the order of composition matters."
+      },
+      "missoes": [
+        "transforma",
+        "ordem"
+      ]
+    },
+    {
+      "id": "espacos",
+      "numero": 5,
+      "mundos": [
+        "05 · Spaces"
+      ],
+      "cor": "#7AA9A2",
+      "nome": {
+        "pt": "Espaços",
+        "en": "Spaces"
+      },
+      "resumo": {
+        "pt": "Bases e coordenadas, dimensão e duas réguas diferentes: a distância em linha reta e a distância de táxi.",
+        "en": "Bases and coordinates, dimension and two different rulers: straight-line distance and taxi distance."
+      },
+      "missoes": [
+        "bases",
+        "metricas"
+      ]
+    },
+    {
+      "id": "geometria",
+      "numero": 6,
+      "mundos": [
+        "06 · Geometry"
+      ],
+      "cor": "#C19C55",
+      "nome": {
+        "pt": "Geometria",
+        "en": "Geometry"
+      },
+      "resumo": {
+        "pt": "Geometria computacional: de que lado fica um ponto, onde dois cabos se cruzam, distância até uma reta e os casos-limite.",
+        "en": "Computational geometry: which side a point is on, where two cables cross, distance to a line and the edge cases."
+      },
+      "missoes": [
+        "cruzamentos",
+        "distancias"
+      ]
+    },
+    {
+      "id": "grafos",
+      "numero": 7,
+      "mundos": [
+        "07 · Graphs"
+      ],
+      "cor": "#7089A3",
+      "nome": {
+        "pt": "Grafos",
+        "en": "Graphs"
+      },
+      "resumo": {
+        "pt": "Vértices, arestas com peso e a rota de menor custo: menos etapas não quer dizer mais barato. A ideia do algoritmo de Dijkstra.",
+        "en": "Vertices, weighted edges and the cheapest route: fewer steps doesn't mean cheaper. The idea behind Dijkstra's algorithm."
+      },
+      "missoes": [
+        "rotas",
+        "redes"
+      ]
+    },
+    {
+      "id": "mudanca",
+      "numero": 8,
+      "mundos": [
+        "08 · Change"
+      ],
+      "cor": "#7AA9A2",
+      "nome": {
+        "pt": "Mudança",
+        "en": "Change"
+      },
+      "resumo": {
+        "pt": "Valor e taxa não são a mesma coisa: taxa média, derivada como inclinação da tangente e a descida do gradiente.",
+        "en": "Value and rate are not the same: average rate, the derivative as the tangent's slope and gradient descent."
+      },
+      "missoes": [
+        "inclinacao",
+        "gradiente"
+      ]
+    },
+    {
+      "id": "otimizacao",
+      "numero": 9,
+      "mundos": [
+        "09 · Optimise"
+      ],
+      "cor": "#C19C55",
+      "nome": {
+        "pt": "Otimização",
+        "en": "Optimisation"
+      },
+      "resumo": {
+        "pt": "Variáveis, restrições e objetivo: explorar a região viável, descartar candidatos que furam regras e achar o melhor canto.",
+        "en": "Variables, constraints and objective: explore the feasible region, discard candidates that break rules and find the best corner."
+      },
+      "missoes": [
+        "viaveis",
+        "otimo"
+      ]
+    },
+    {
+      "id": "aproximacao",
+      "numero": 10,
+      "mundos": [
+        "10 · Approximate"
+      ],
+      "cor": "#7089A3",
+      "nome": {
+        "pt": "Aproximação",
+        "en": "Approximation"
+      },
+      "resumo": {
+        "pt": "Métodos numéricos: bissecção, tolerância, critério de parada, erro absoluto e relativo, e os limites de uma resposta aproximada.",
+        "en": "Numerical methods: bisection, tolerance, stopping criterion, absolute and relative error, and the limits of an approximate answer."
+      },
+      "missoes": [
+        "bisseccao",
+        "erros"
+      ]
     }
   ]
 }

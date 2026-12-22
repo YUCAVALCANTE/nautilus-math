@@ -31,7 +31,9 @@ function estado({ todas = false } = {}) {
     const feita = todas || k < 4;
     m[id] = { etapas: feita ? Object.fromEntries(def.etapas.map((_, i) => [i, { pista: 0, demo: false, em: Date.now() - 3 * 864e5 }])) : {}, transf: feita ? { pista: 0, demo: false } : null, concluida: feita, concluidaEm: feita ? Date.now() - 3 * 864e5 : undefined, passo: 0, previsoes: prev, erros: [] };
   });
-  return { v: 1, ajustes: {}, missoes: m, licoes: Object.fromEntries(ordem.map(id => [id, true])), dias: [hoje - 1], meta: { porSemana: 3 }, revisao: {}, revisoes: [], antesVisto: true, liberadas: ordem, diagnostico: false };
+  const projeto = todas ? { problema: 'projeto-rotas', relatorio: { hipotese: 'Achei que menos saltos seria mais rápido, e não era.', casos: 'Testei a queda do roteador R4 e a rota mudou para 14 ms.', limites: 'A latência muda com o tráfego; os pesos são uma foto.', conexao: 'Roteamento na Tern.net usa essa mesma ideia.' }, concluidoEm: Date.now() } : null;
+  if (todas) m['projeto-rotas'] = { etapas: {}, transf: { pista: 0, demo: false }, concluida: true, concluidaEm: Date.now(), passo: 0, previsoes: {}, erros: [] };
+  return { v: 1, ajustes: {}, missoes: m, licoes: Object.fromEntries(ordem.map(id => [id, true])), dias: [hoje - 1], meta: { porSemana: 3 }, revisao: {}, revisoes: [], antesVisto: true, liberadas: ordem, diagnostico: false, projeto };
 }
 
 let problemas = 0;
@@ -85,6 +87,18 @@ for (const [modo, opts] of [['computador', { viewport: { width: 1280, height: 90
   }
   await pr(estado());
   await ir('#/revisao', '.rev-item'); await p.reload(); await p.waitForSelector('.rev-item'); await auditar(p, 'revisão do dia');
+  // projeto final: escolher, apresentação, relatório e relatório pronto
+  {
+    const st = estado({ todas: true });
+    await pr({ ...st, projeto: null, missoes: Object.fromEntries(Object.entries(st.missoes).filter(([k]) => k !== 'projeto-rotas')) });
+    await ir('#/projeto', '.pj-portas'); await p.reload(); await p.waitForSelector('.pj-portas'); await auditar(p, 'projeto final: escolher o problema');
+    await pr({ ...st, projeto: { problema: 'projeto-amostras', relatorio: {}, concluidoEm: null }, missoes: Object.fromEntries(Object.entries(st.missoes).filter(([k]) => k !== 'projeto-rotas')) });
+    await ir('#/projeto', '.pj-formal'); await p.reload(); await p.waitForSelector('.pj-formal'); await auditar(p, 'projeto final: apresentação do problema');
+    await pr({ ...st, projeto: { problema: 'projeto-rotas', relatorio: {}, concluidoEm: null } });
+    await ir('#/projeto', '.pj-form'); await p.reload(); await p.waitForSelector('.pj-form'); await auditar(p, 'projeto final: relatório');
+    await pr(st);
+    await ir('#/projeto', '.pj-relatorio'); await p.reload(); await p.waitForSelector('.pj-relatorio'); await auditar(p, 'projeto final: relatório pronto');
+  }
   await pr(estado({ todas: true }));
   await ir('#/certificado', '.certificado'); await p.reload(); await p.waitForSelector('.certificado'); await auditar(p, 'certificado');
   await ir('#/mapa', '.jornada'); await p.click('.controles .botao-icone'); await p.waitForSelector('dialog.ajustes'); await auditar(p, 'ajustes');

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Gerado por ferramentas/gerar-paginas.mjs a partir de conteudo/missoes/cruzamentos.json. Não edite à mão. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Interseção de segmentos e produto vetorial: geometria computacional · Nautilus.math</title>
+<meta name="description" content="Descubra de que lado de uma reta fica um ponto com o produto vetorial e ache onde dois segmentos se cruzam, inclusive nos casos-limite. Grátis.">
+<meta name="theme-color" content="#14233A">
+<link rel="canonical" href="https://yucavalcante.com/nautilus-math/aulas/intersecao-de-segmentos-geometria-computacional/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Interseção de segmentos e produto vetorial: geometria computacional · Nautilus.math">
+<meta property="og:description" content="Descubra de que lado de uma reta fica um ponto com o produto vetorial e ache onde dois segmentos se cruzam, inclusive nos casos-limite. Grátis.">
+<meta property="og:url" content="https://yucavalcante.com/nautilus-math/aulas/intersecao-de-segmentos-geometria-computacional/">
+<meta property="og:image" content="https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Interseção de segmentos e produto vetorial: geometria computacional",
+  "description": "Descubra de que lado de uma reta fica um ponto com o produto vetorial e ache onde dois segmentos se cruzam, inclusive nos casos-limite. Grátis.",
+  "url": "https://yucavalcante.com/nautilus-math/aulas/intersecao-de-segmentos-geometria-computacional/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Iniciante",
+  "learningResourceType": "Exercício interativo",
+  "teaches": "Interseção de segmentos e produto vetorial",
+  "image": "https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Matemática para programação grátis · Nautilus.math",
+    "url": "https://yucavalcante.com/nautilus-math/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="envelope topo-linha">
+    <a class="voltar-cf" href="/code-fauna/"><span aria-hidden="true">&lt;</span> Code Fauna</a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span>Nautilus<em>.math</em></span></a>
+    <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+<main id="conteudo" class="envelope aula">
+  <nav class="trilha" aria-label="Trilha"><a href="../../">Nautilus.math</a> › <span data-pt="Laboratório 6" data-en="Lab 6">Laboratório 6</span>: <span data-pt="Geometria" data-en="Geometry">Geometria</span></nav>
+  <h1 data-pt="Interseção de segmentos e produto vetorial: geometria computacional" data-en="Segment intersection and the cross product: computational geometry">Interseção de segmentos e produto vetorial: geometria computacional</h1>
+  <p class="lead" data-pt="Descubra de que lado de uma reta fica um ponto com o produto vetorial e ache onde dois segmentos se cruzam, inclusive nos casos-limite. Grátis." data-en="Find which side of a line a point is on with the cross product and locate where two segments cross, including the edge cases. Free.">Descubra de que lado de uma reta fica um ponto com o produto vetorial e ache onde dois segmentos se cruzam, inclusive nos casos-limite. Grátis.</p>
+  <p class="cta"><a class="botao" href="../../#/licao/cruzamentos">▶ <span data-pt="Jogar a missão “Cabos que se cruzam”" data-en="Play the mission “Crossing cables”">Jogar a missão “Cabos que se cruzam”</span></a></p>
+  <p class="nota"><span data-pt="Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado." data-en="Free, nothing to install and no account. Everything you can drag also works from the keyboard.">Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado.</span></p>
+
+  <section aria-labelledby="t-ideia">
+    <h2 id="t-ideia"><span data-pt="A ideia" data-en="The idea">A ideia</span></h2>
+    <p><span data-pt="Na geometria computacional, perguntas de desenho viram contas com coordenadas. O produto vetorial no plano, u × v = uₓ·v_y − u_y·vₓ, diz de que lado v está de u: positivo, à esquerda; negativo, à direita; zero, alinhados. Dois segmentos se cruzam quando as pontas de cada um ficam em lados opostos do outro. Os casos-limite pedem cuidado: um segmento pode só encostar a ponta no outro, ou os dois podem estar na mesma reta." data-en="In computational geometry, drawing questions become calculations with coordinates. The cross product in the plane, u × v = uₓ·v_y − u_y·vₓ, says which side of u v is on: positive, left; negative, right; zero, aligned. Two segments cross when the ends of each lie on opposite sides of the other. Edge cases need care: one segment may just touch the other with its end, or both may lie on the same line.">Na geometria computacional, perguntas de desenho viram contas com coordenadas. O produto vetorial no plano, u × v = uₓ·v_y − u_y·vₓ, diz de que lado v está de u: positivo, à esquerda; negativo, à direita; zero, alinhados. Dois segmentos se cruzam quando as pontas de cada um ficam em lados opostos do outro. Os casos-limite pedem cuidado: um segmento pode só encostar a ponta no outro, ou os dois podem estar na mesma reta.</span></p>
+  </section>
+  <section aria-labelledby="t-exemplo">
+    <h2 id="t-exemplo"><span data-pt="Exemplo resolvido" data-en="Worked example">Exemplo resolvido</span></h2>
+    <ol class="passos">
+      <li><span data-pt="s₁ vai de (0, 0) a (4, 4); s₂ vai de (0, 4) a (4, 0)." data-en="s₁ goes from (0, 0) to (4, 4); s₂ goes from (0, 4) to (4, 0).">s₁ vai de (0, 0) a (4, 4); s₂ vai de (0, 4) a (4, 0).</span></li>
+      <li><span data-pt="Lado de (0, 4) em relação a s₁: (4, 4) × (0, 4) = 16 − 0 = 16 &gt; 0, esquerda." data-en="Side of (0, 4) relative to s₁: (4, 4) × (0, 4) = 16 − 0 = 16 &gt; 0, left.">Lado de (0, 4) em relação a s₁: (4, 4) × (0, 4) = 16 − 0 = 16 &gt; 0, esquerda.</span></li>
+      <li><span data-pt="Lado de (4, 0): (4, 4) × (4, 0) = 0 − 16 = −16 &lt; 0, direita. Pontas de s₂ em lados opostos." data-en="Side of (4, 0): (4, 4) × (4, 0) = 0 − 16 = −16 &lt; 0, right. Ends of s₂ on opposite sides.">Lado de (4, 0): (4, 4) × (4, 0) = 0 − 16 = −16 &lt; 0, direita. Pontas de s₂ em lados opostos.</span></li>
+      <li><span data-pt="Fazendo o mesmo com as pontas de s₁ em relação a s₂, também dá lados opostos: eles se cruzam, em (2, 2)." data-en="Doing the same with s₁&#39;s ends relative to s₂ also gives opposite sides: they cross, at (2, 2).">Fazendo o mesmo com as pontas de s₁ em relação a s₂, também dá lados opostos: eles se cruzam, em (2, 2).</span></li>
+    </ol>
+  </section>
+  <section aria-labelledby="t-pratica">
+    <h2 id="t-pratica"><span data-pt="O que você pratica na missão" data-en="What you practise in the mission">O que você pratica na missão</span></h2>
+    <p><span data-pt="Dois cabos de luz atravessam a câmara 6. Se eles se cruzarem, dá curto. Nautilus não quer &quot;parece que cruza&quot;: quer uma conta que responda sim ou não." data-en="Two light cables cross chamber 6. If they cross, there&#39;s a short circuit. Nautilus doesn&#39;t want &quot;looks like it crosses&quot;: he wants a calculation that answers yes or no.">Dois cabos de luz atravessam a câmara 6. Se eles se cruzarem, dá curto. Nautilus não quer &quot;parece que cruza&quot;: quer uma conta que responda sim ou não.</span></p>
+    <ol class="etapas">
+        <li><b data-pt="Etapa 1" data-en="Step 1">Etapa 1</b> <span class="tipo">(<span data-pt="vetores na grade" data-en="vectors on the grid">vetores na grade</span>)</span> <span data-pt="c₁ vai de (−4, −2) a (4, 2); c₂ vai de (0, 5) a (4, −3). Leve o ponto P exatamente ao cruzamento." data-en="c₁ goes from (−4, −2) to (4, 2); c₂ goes from (0, 5) to (4, −3). Move point P exactly to the crossing.">c₁ vai de (−4, −2) a (4, 2); c₂ vai de (0, 5) a (4, −3). Leve o ponto P exatamente ao cruzamento.</span></li>
+        <li><b data-pt="Etapa 2" data-en="Step 2">Etapa 2</b> <span class="tipo">(<span data-pt="cálculo" data-en="calculation">cálculo</span>)</span> <span data-pt="A = (1, 1), B = (5, 3), C = (2, 4). Calcule (B − A) × (C − A). O sinal diz de que lado de AB fica C." data-en="A = (1, 1), B = (5, 3), C = (2, 4). Compute (B − A) × (C − A). The sign says which side of AB C is on.">A = (1, 1), B = (5, 3), C = (2, 4). Calcule (B − A) × (C − A). O sinal diz de que lado de AB fica C.</span></li>
+        <li><b data-pt="Etapa 3" data-en="Step 3">Etapa 3</b> <span class="tipo">(<span data-pt="escolha justificada" data-en="justified choice">escolha justificada</span>)</span> <span data-pt="Delta traz um caso-limite: o segmento de (0, 0) a (2, 2) e o de (2, 2) a (4, 0). Eles se intersectam?" data-en="Delta brings an edge case: the segment from (0, 0) to (2, 2) and the one from (2, 2) to (4, 0). Do they intersect?">Delta traz um caso-limite: o segmento de (0, 0) a (2, 2) e o de (2, 2) a (4, 0). Eles se intersectam?</span></li>
+        <li><b data-pt="Transferência" data-en="Transfer">Transferência</b> <span class="tipo">(<span data-pt="vetores na grade" data-en="vectors on the grid">vetores na grade</span>)</span> <span data-pt="Caso-limite na prática: c₁ é o piso, de (−4, −4) a (4, −4); c₂ é um poste, de (1, −4) a (1, 4). Leve P ao ponto comum aos dois." data-en="Edge case in practice: c₁ is the floor, from (−4, −4) to (4, −4); c₂ is a pole, from (1, −4) to (1, 4). Move P to the point both share.">Caso-limite na prática: c₁ é o piso, de (−4, −4) a (4, −4); c₂ é um poste, de (1, −4) a (1, 4). Leve P ao ponto comum aos dois.</span></li>
+    </ol>
+    <p><span data-pt="Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus." data-en="Before manipulating, you record a guess, then compare it with the result. Answers like √20 or 4.47 both count, different solutions that meet the request are accepted and hints come in three steps.">Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus.</span></p>
+  </section>
+  <p class="cta"><a class="botao" href="../../#/licao/cruzamentos">▶ <span data-pt="Jogar agora" data-en="Play now">Jogar agora</span></a></p>
+  <nav class="vizinhas" aria-label="Outras aulas">
+    <a href="../distancia-euclidiana-e-manhattan/">← <span data-pt="Distância euclidiana e distância de Manhattan (táxi), comparadas" data-en="Euclidean distance and Manhattan (taxi) distance, compared">Distância euclidiana e distância de Manhattan (táxi), comparadas</span></a>
+    <a href="../mediatriz-e-distancia-de-ponto-a-reta/"><span data-pt="Mediatriz e distância de ponto a reta, com coordenadas" data-en="Perpendicular bisector and point-to-line distance, with coordinates">Mediatriz e distância de ponto a reta, com coordenadas</span> →</a>
+  </nav>
+</main>
+<footer class="rodape">
+  <div class="envelope"><p><a href="/code-fauna/">Code Fauna</a> · <span data-pt="Nautilus.math é gratuito e open source." data-en="Nautilus.math is free and open source.">Nautilus.math é gratuito e open source.</span> <a href="https://github.com/YUCAVALCANTE/nautilus-math">GitHub</a></p>
+  <p><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p></div>
+</footer>
+<script src="../../js/aula.js?v=1"></script>
+</body>
+</html>

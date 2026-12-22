@@ -52,6 +52,16 @@ A meta, como nos outros jogos da Code Fauna, é **avaliar a aderência à WCAG 2
 - O oceano de fundo (raios, neve marinha, náutilos distantes) é decorativo, fica parado com "Animações" desligado ou com "reduzir movimento", e some no alto contraste.
 - A auditoria automática segue com 0 problemas nas 24 telas, no computador, no celular e em 320 px.
 
+## Laboratórios dos mundos 02 e 05 a 10 e projeto final (22/12/2026)
+
+- Tabela-verdade: tabela HTML com cabeçalhos de coluna; cada célula da fórmula é um botão que diz a linha inteira ("Linha 2: P verdadeiro, Q falso. P→Q: vazio") e anuncia o valor ao mudar.
+- Grafo: os vértices alcançáveis viram botões (Tab, Enter ou espaço) e há uma lista de botões "→ B (peso 4)" ao lado; a rota e o custo ficam escritos em texto.
+- Curva: o ponto é um controle deslizante (setas esquerda e direita) com campo numérico para x; valor, inclinação e taxa média aparecem em texto. A área de toque do ponto foi aumentada para passar de 24 px também em 320 px.
+- Região viável: restrições listadas em texto, candidato movido por setas ou pelos campos, e a leitura diz se é viável e qual restrição fura.
+- Bissecção: dois botões com o intervalo escrito; escolha errada é explicada numa mensagem de status; histórico em tabela.
+- Projeto final: portas são botões com texto completo; o relatório usa rótulos e ajudas ligadas aos campos (aria-describedby) e avisa em status o que falta.
+- testes/acessibilidade.mjs audita cada tipo novo de etapa e as quatro telas do projeto em computador, celular e 320 px: 0 problemas.
+
 ## O que ainda falta
 
 1. **Leitor de tela de verdade:** NVDA, VoiceOver (macOS e iOS) e TalkBack, principalmente nos laboratórios arrastáveis e nas descrições que mudam ao vivo.

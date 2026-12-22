@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Gerado por ferramentas/gerar-paginas.mjs a partir de conteudo/missoes/inclinacao.json. Não edite à mão. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Derivada como inclinação: taxa média e taxa instantânea, jogando · Nautilus.math</title>
+<meta name="description" content="Deslize um ponto sobre a curva, veja a reta tangente e entenda a diferença entre o valor de uma função e a sua taxa de variação. Cálculo grátis.">
+<meta name="theme-color" content="#14233A">
+<link rel="canonical" href="https://yucavalcante.com/nautilus-math/aulas/derivada-inclinacao-e-taxa-de-variacao/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Derivada como inclinação: taxa média e taxa instantânea, jogando · Nautilus.math">
+<meta property="og:description" content="Deslize um ponto sobre a curva, veja a reta tangente e entenda a diferença entre o valor de uma função e a sua taxa de variação. Cálculo grátis.">
+<meta property="og:url" content="https://yucavalcante.com/nautilus-math/aulas/derivada-inclinacao-e-taxa-de-variacao/">
+<meta property="og:image" content="https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Derivada como inclinação: taxa média e taxa instantânea, jogando",
+  "description": "Deslize um ponto sobre a curva, veja a reta tangente e entenda a diferença entre o valor de uma função e a sua taxa de variação. Cálculo grátis.",
+  "url": "https://yucavalcante.com/nautilus-math/aulas/derivada-inclinacao-e-taxa-de-variacao/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Iniciante",
+  "learningResourceType": "Exercício interativo",
+  "teaches": "Derivada como inclinação",
+  "image": "https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Matemática para programação grátis · Nautilus.math",
+    "url": "https://yucavalcante.com/nautilus-math/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="envelope topo-linha">
+    <a class="voltar-cf" href="/code-fauna/"><span aria-hidden="true">&lt;</span> Code Fauna</a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span>Nautilus<em>.math</em></span></a>
+    <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+<main id="conteudo" class="envelope aula">
+  <nav class="trilha" aria-label="Trilha"><a href="../../">Nautilus.math</a> › <span data-pt="Laboratório 8" data-en="Lab 8">Laboratório 8</span>: <span data-pt="Mudança" data-en="Change">Mudança</span></nav>
+  <h1 data-pt="Derivada como inclinação: taxa média e taxa instantânea, jogando" data-en="The derivative as slope: average and instantaneous rate, by playing">Derivada como inclinação: taxa média e taxa instantânea, jogando</h1>
+  <p class="lead" data-pt="Deslize um ponto sobre a curva, veja a reta tangente e entenda a diferença entre o valor de uma função e a sua taxa de variação. Cálculo grátis." data-en="Slide a point along a curve, watch the tangent line and understand the difference between a function&#39;s value and its rate of change. Free calculus.">Deslize um ponto sobre a curva, veja a reta tangente e entenda a diferença entre o valor de uma função e a sua taxa de variação. Cálculo grátis.</p>
+  <p class="cta"><a class="botao" href="../../#/licao/inclinacao">▶ <span data-pt="Jogar a missão “Valor e taxa”" data-en="Play the mission “Value and rate”">Jogar a missão “Valor e taxa”</span></a></p>
+  <p class="nota"><span data-pt="Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado." data-en="Free, nothing to install and no account. Everything you can drag also works from the keyboard.">Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado.</span></p>
+
+  <section aria-labelledby="t-ideia">
+    <h2 id="t-ideia"><span data-pt="A ideia" data-en="The idea">A ideia</span></h2>
+    <p><span data-pt="O valor f(x) é a altura da curva. A taxa de variação diz quão rápido a altura muda. A taxa média entre a e b é (f(b) − f(a)) ÷ (b − a): a inclinação da reta secante que liga os dois pontos. Aproximando b de a, a secante vira a reta tangente, e sua inclinação é a derivada f′(a): a taxa naquele instante. Para potências, há um atalho: a derivada de c·xⁿ é n·c·xⁿ⁻¹ (de x²/4, por exemplo, é x/2). Valor alto não significa taxa alta, e vice-versa." data-en="The value f(x) is the curve&#39;s height. The rate of change says how fast the height changes. The average rate between a and b is (f(b) − f(a)) ÷ (b − a): the slope of the secant line joining the two points. As b approaches a, the secant becomes the tangent line, and its slope is the derivative f′(a): the rate at that instant. For powers there is a shortcut: the derivative of c·xⁿ is n·c·xⁿ⁻¹ (of x²/4, for example, it is x/2). A high value doesn&#39;t mean a high rate, and vice versa.">O valor f(x) é a altura da curva. A taxa de variação diz quão rápido a altura muda. A taxa média entre a e b é (f(b) − f(a)) ÷ (b − a): a inclinação da reta secante que liga os dois pontos. Aproximando b de a, a secante vira a reta tangente, e sua inclinação é a derivada f′(a): a taxa naquele instante. Para potências, há um atalho: a derivada de c·xⁿ é n·c·xⁿ⁻¹ (de x²/4, por exemplo, é x/2). Valor alto não significa taxa alta, e vice-versa.</span></p>
+  </section>
+  <section aria-labelledby="t-exemplo">
+    <h2 id="t-exemplo"><span data-pt="Exemplo resolvido" data-en="Worked example">Exemplo resolvido</span></h2>
+    <ol class="passos">
+      <li><span data-pt="f(x) = x²/4. Em x = 2, o valor é f(2) = 4/4 = 1." data-en="f(x) = x²/4. At x = 2, the value is f(2) = 4/4 = 1.">f(x) = x²/4. Em x = 2, o valor é f(2) = 4/4 = 1.</span></li>
+      <li><span data-pt="Taxa média de 0 a 2: (f(2) − f(0)) ÷ (2 − 0) = (1 − 0) ÷ 2 = 0,5. É a inclinação da secante tracejada." data-en="Average rate from 0 to 2: (f(2) − f(0)) ÷ (2 − 0) = (1 − 0) ÷ 2 = 0.5. It&#39;s the slope of the dashed secant.">Taxa média de 0 a 2: (f(2) − f(0)) ÷ (2 − 0) = (1 − 0) ÷ 2 = 0,5. É a inclinação da secante tracejada.</span></li>
+      <li><span data-pt="Derivada: f′(x) = x/2, então f′(2) = 1. É a inclinação da tangente dourada." data-en="Derivative: f′(x) = x/2, so f′(2) = 1. It&#39;s the slope of the golden tangent.">Derivada: f′(x) = x/2, então f′(2) = 1. É a inclinação da tangente dourada.</span></li>
+      <li><span data-pt="Valor 1, taxa média 0,5, taxa instantânea 1: três números, três perguntas diferentes." data-en="Value 1, average rate 0.5, instantaneous rate 1: three numbers, three different questions.">Valor 1, taxa média 0,5, taxa instantânea 1: três números, três perguntas diferentes.</span></li>
+    </ol>
+  </section>
+  <section aria-labelledby="t-pratica">
+    <h2 id="t-pratica"><span data-pt="O que você pratica na missão" data-en="What you practise in the mission">O que você pratica na missão</span></h2>
+    <p><span data-pt="Nautilus sobe da câmara 8 por uma rampa curva. Em cada ponto ele quer saber duas coisas diferentes: a que altura está, e quão íngreme está a subida ali." data-en="Nautilus climbs out of chamber 8 along a curved ramp. At each point he wants to know two different things: how high he is, and how steep the climb is right there.">Nautilus sobe da câmara 8 por uma rampa curva. Em cada ponto ele quer saber duas coisas diferentes: a que altura está, e quão íngreme está a subida ali.</span></p>
+    <ol class="etapas">
+        <li><b data-pt="Etapa 1" data-en="Step 1">Etapa 1</b> <span class="tipo">(<span data-pt="ponto deslizante sobre a curva" data-en="point sliding along the curve">ponto deslizante sobre a curva</span>)</span> <span data-pt="O marco fixo está em x = 0. Leve o ponto até onde a taxa média entre o marco e o ponto (a inclinação da secante tracejada) vale 0,5." data-en="The fixed marker is at x = 0. Move the point to where the average rate between the marker and the point (the dashed secant&#39;s slope) is 0.5.">O marco fixo está em x = 0. Leve o ponto até onde a taxa média entre o marco e o ponto (a inclinação da secante tracejada) vale 0,5.</span></li>
+        <li><b data-pt="Etapa 2" data-en="Step 2">Etapa 2</b> <span class="tipo">(<span data-pt="ponto deslizante sobre a curva" data-en="point sliding along the curve">ponto deslizante sobre a curva</span>)</span> <span data-pt="Agora a taxa instantânea: leve o ponto até onde a tangente tem inclinação −1,5." data-en="Now the instantaneous rate: move the point to where the tangent has slope −1.5.">Agora a taxa instantânea: leve o ponto até onde a tangente tem inclinação −1,5.</span></li>
+        <li><b data-pt="Etapa 3" data-en="Step 3">Etapa 3</b> <span class="tipo">(<span data-pt="ponto deslizante sobre a curva" data-en="point sliding along the curve">ponto deslizante sobre a curva</span>)</span> <span data-pt="Delta testa a diferença: leve o ponto até onde a altura f(x) vale 4. Repare na inclinação lá." data-en="Delta tests the difference: move the point to where the height f(x) is 4. Notice the slope there.">Delta testa a diferença: leve o ponto até onde a altura f(x) vale 4. Repare na inclinação lá.</span></li>
+        <li><b data-pt="Transferência" data-en="Transfer">Transferência</b> <span class="tipo">(<span data-pt="cálculo" data-en="calculation">cálculo</span>)</span> <span data-pt="g(x) = 3x². Use o atalho das potências: quanto vale a taxa instantânea g′(3)?" data-en="g(x) = 3x². Use the power shortcut: what is the instantaneous rate g′(3)?">g(x) = 3x². Use o atalho das potências: quanto vale a taxa instantânea g′(3)?</span></li>
+    </ol>
+    <p><span data-pt="Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus." data-en="Before manipulating, you record a guess, then compare it with the result. Answers like √20 or 4.47 both count, different solutions that meet the request are accepted and hints come in three steps.">Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus.</span></p>
+  </section>
+  <p class="cta"><a class="botao" href="../../#/licao/inclinacao">▶ <span data-pt="Jogar agora" data-en="Play now">Jogar agora</span></a></p>
+  <nav class="vizinhas" aria-label="Outras aulas">
+    <a href="../algoritmo-de-dijkstra-passo-a-passo/">← <span data-pt="Algoritmo de Dijkstra passo a passo, num grafo interativo" data-en="Dijkstra&#39;s algorithm step by step, on an interactive graph">Algoritmo de Dijkstra passo a passo, num grafo interativo</span></a>
+    <a href="../gradiente-descendente-e-minimo-de-funcao/"><span data-pt="Gradiente descendente" data-en="Gradient descent">Gradiente descendente</span> →</a>
+  </nav>
+</main>
+<footer class="rodape">
+  <div class="envelope"><p><a href="/code-fauna/">Code Fauna</a> · <span data-pt="Nautilus.math é gratuito e open source." data-en="Nautilus.math is free and open source.">Nautilus.math é gratuito e open source.</span> <a href="https://github.com/YUCAVALCANTE/nautilus-math">GitHub</a></p>
+  <p><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p></div>
+</footer>
+<script src="../../js/aula.js?v=1"></script>
+</body>
+</html>

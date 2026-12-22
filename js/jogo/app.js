@@ -1,5 +1,5 @@
 // Nautilus.math: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço:
-// #/antes, #/mapa, #/revisao, #/certificado, #/licao/<missao>, #/missao/<missao>.
+// #/antes, #/mapa, #/revisao, #/certificado, #/projeto[/missao|escolher|editar|feito], #/licao/<missao>, #/missao/<missao>.
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, anunciar, limpar, retrato, redesenharRetratos } from './ui.js';
 import { telaDiagnostico } from './diagnostico.js';
@@ -13,6 +13,7 @@ import { iniciarConta, botaoConta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
 import { montarOceano, instrumento, medalhao } from './mar.js';
+import { telaProjeto } from './projeto.js';
 
 const raiz = document.getElementById('app');
 const GLIFO = { conjuntos: 'sets', vetores: 'vectors', matrizes: 'matrices' };
@@ -24,7 +25,8 @@ async function carregarConteudo() {
   const ids = labs.laboratorios.flatMap(l => l.missoes);
   const missoes = Object.fromEntries(await Promise.all(ids.map(async id => [id, await (await fetch(new URL(`missoes/${id}.json`, base))).json()])));
   const mundos = (await (await fetch(new URL('mundos.json', base))).json()).mundos;
-  return { labs: labs.laboratorios, missoes, ordem: ids, mundos };
+  const projeto = await (await fetch(new URL('projeto.json', base))).json();
+  return { labs: labs.laboratorios, missoes, ordem: ids, mundos, projeto };
 }
 
 function aplicarAjustes() {
@@ -190,6 +192,9 @@ function rota() {
       aoTerminar: () => { location.hash = '#/mapa'; },
       aoProxima: prox ? () => { location.hash = `#/missao/${prox}`; } : null,
     });
+  } else if (tela === 'projeto') {
+    document.title = `${L('Projeto final', 'Final project')} · Nautilus.math`;
+    encerrarTela = telaProjeto(C, raiz, id);
   } else if (tela === 'certificado') {
     document.title = `${L('Certificado', 'Certificate')} · Nautilus.math`;
     telaCertificado(C, raiz);

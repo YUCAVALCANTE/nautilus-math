@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Gerado por ferramentas/gerar-paginas.mjs a partir de conteudo/missoes/arranjos.json. Não edite à mão. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Combinatória: arranjos e combinações sem decorar fórmula · Nautilus.math</title>
+<meta name="description" content="Conte filas, duplas e senhas com o princípio multiplicativo e descubra quando a ordem importa: arranjos e combinações explicados jogando. Grátis.">
+<meta name="theme-color" content="#14233A">
+<link rel="canonical" href="https://yucavalcante.com/nautilus-math/aulas/combinatoria-arranjos-e-combinacoes/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Combinatória: arranjos e combinações sem decorar fórmula · Nautilus.math">
+<meta property="og:description" content="Conte filas, duplas e senhas com o princípio multiplicativo e descubra quando a ordem importa: arranjos e combinações explicados jogando. Grátis.">
+<meta property="og:url" content="https://yucavalcante.com/nautilus-math/aulas/combinatoria-arranjos-e-combinacoes/">
+<meta property="og:image" content="https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Combinatória: arranjos e combinações sem decorar fórmula",
+  "description": "Conte filas, duplas e senhas com o princípio multiplicativo e descubra quando a ordem importa: arranjos e combinações explicados jogando. Grátis.",
+  "url": "https://yucavalcante.com/nautilus-math/aulas/combinatoria-arranjos-e-combinacoes/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Iniciante",
+  "learningResourceType": "Exercício interativo",
+  "teaches": "Combinatória",
+  "image": "https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Matemática para programação grátis · Nautilus.math",
+    "url": "https://yucavalcante.com/nautilus-math/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="envelope topo-linha">
+    <a class="voltar-cf" href="/code-fauna/"><span aria-hidden="true">&lt;</span> Code Fauna</a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span>Nautilus<em>.math</em></span></a>
+    <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+<main id="conteudo" class="envelope aula">
+  <nav class="trilha" aria-label="Trilha"><a href="../../">Nautilus.math</a> › <span data-pt="Laboratório 2" data-en="Lab 2">Laboratório 2</span>: <span data-pt="Lógica" data-en="Logic">Lógica</span></nav>
+  <h1 data-pt="Combinatória: arranjos e combinações sem decorar fórmula" data-en="Combinatorics: permutations and combinations without memorising formulas">Combinatória: arranjos e combinações sem decorar fórmula</h1>
+  <p class="lead" data-pt="Conte filas, duplas e senhas com o princípio multiplicativo e descubra quando a ordem importa: arranjos e combinações explicados jogando. Grátis." data-en="Count queues, pairs and passwords with the multiplication principle and find out when order matters: permutations and combinations by playing. Free.">Conte filas, duplas e senhas com o princípio multiplicativo e descubra quando a ordem importa: arranjos e combinações explicados jogando. Grátis.</p>
+  <p class="cta"><a class="botao" href="../../#/licao/arranjos">▶ <span data-pt="Jogar a missão “Ordem importa?”" data-en="Play the mission “Does order matter?”">Jogar a missão “Ordem importa?”</span></a></p>
+  <p class="nota"><span data-pt="Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado." data-en="Free, nothing to install and no account. Everything you can drag also works from the keyboard.">Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado.</span></p>
+
+  <section aria-labelledby="t-ideia">
+    <h2 id="t-ideia"><span data-pt="A ideia" data-en="The idea">A ideia</span></h2>
+    <p><span data-pt="Princípio multiplicativo: se uma escolha tem m jeitos e a seguinte tem n jeitos, juntas têm m × n. Quando a ordem importa (pódio, senha, fila), escolher k de n sem repetir dá n × (n − 1) × … (k fatores): é o arranjo. Quando a ordem não importa (dupla, grupo), cada grupo foi contado k! vezes (todas as ordens dele), então dividimos: é a combinação, C(n, k) = arranjo ÷ k!." data-en="Multiplication principle: if one choice has m ways and the next has n ways, together they have m × n. When order matters (podium, password, queue), choosing k of n without repeats gives n × (n − 1) × … (k factors): that&#39;s a permutation. When order doesn&#39;t matter (pair, group), each group was counted k! times (all its orders), so we divide: that&#39;s a combination, C(n, k) = permutations ÷ k!.">Princípio multiplicativo: se uma escolha tem m jeitos e a seguinte tem n jeitos, juntas têm m × n. Quando a ordem importa (pódio, senha, fila), escolher k de n sem repetir dá n × (n − 1) × … (k fatores): é o arranjo. Quando a ordem não importa (dupla, grupo), cada grupo foi contado k! vezes (todas as ordens dele), então dividimos: é a combinação, C(n, k) = arranjo ÷ k!.</span></p>
+  </section>
+  <section aria-labelledby="t-exemplo">
+    <h2 id="t-exemplo"><span data-pt="Exemplo resolvido" data-en="Worked example">Exemplo resolvido</span></h2>
+    <ol class="passos">
+      <li><span data-pt="Três boias, A, B e C. Quantas filas de 2 (1ª e 2ª posição)?" data-en="Three buoys, A, B and C. How many queues of 2 (1st and 2nd place)?">Três boias, A, B e C. Quantas filas de 2 (1ª e 2ª posição)?</span></li>
+      <li><span data-pt="1ª posição: 3 opções; 2ª: sobram 2. Total 3 × 2 = 6: AB, BA, AC, CA, BC, CB." data-en="1st place: 3 options; 2nd: 2 left. Total 3 × 2 = 6: AB, BA, AC, CA, BC, CB.">1ª posição: 3 opções; 2ª: sobram 2. Total 3 × 2 = 6: AB, BA, AC, CA, BC, CB.</span></li>
+      <li><span data-pt="E duplas, sem ordem? AB e BA são a mesma dupla. Cada dupla apareceu 2! = 2 vezes." data-en="And pairs, without order? AB and BA are the same pair. Each pair appeared 2! = 2 times.">E duplas, sem ordem? AB e BA são a mesma dupla. Cada dupla apareceu 2! = 2 vezes.</span></li>
+      <li><span data-pt="Duplas: 6 ÷ 2 = 3 ({A, B}, {A, C}, {B, C})." data-en="Pairs: 6 ÷ 2 = 3 ({A, B}, {A, C}, {B, C}).">Duplas: 6 ÷ 2 = 3 ({A, B}, {A, C}, {B, C}).</span></li>
+    </ol>
+  </section>
+  <section aria-labelledby="t-pratica">
+    <h2 id="t-pratica"><span data-pt="O que você pratica na missão" data-en="What you practise in the mission">O que você pratica na missão</span></h2>
+    <p><span data-pt="Delta gosta de contar de dois jeitos e ver se dá igual. Hoje ela organiza expedições: quem vai na frente, quem forma dupla, que senha abre a câmara. Às vezes a ordem importa; às vezes não." data-en="Delta likes counting in two ways and checking whether it matches. Today she organises expeditions: who goes first, who pairs up, which password opens the chamber. Sometimes order matters; sometimes it doesn&#39;t.">Delta gosta de contar de dois jeitos e ver se dá igual. Hoje ela organiza expedições: quem vai na frente, quem forma dupla, que senha abre a câmara. Às vezes a ordem importa; às vezes não.</span></p>
+    <ol class="etapas">
+        <li><b data-pt="Etapa 1" data-en="Step 1">Etapa 1</b> <span class="tipo">(<span data-pt="cálculo" data-en="calculation">cálculo</span>)</span> <span data-pt="Cinco conchas raras e uma vitrine com 3 lugares numerados (1º, 2º, 3º). De quantas formas dá para ocupar a vitrine, sem repetir concha?" data-en="Five rare shells and a display case with 3 numbered places (1st, 2nd, 3rd). In how many ways can the case be filled, without repeating a shell?">Cinco conchas raras e uma vitrine com 3 lugares numerados (1º, 2º, 3º). De quantas formas dá para ocupar a vitrine, sem repetir concha?</span></li>
+        <li><b data-pt="Etapa 2" data-en="Step 2">Etapa 2</b> <span class="tipo">(<span data-pt="cálculo" data-en="calculation">cálculo</span>)</span> <span data-pt="Dos 5 exploradores, 2 vão juntos ao fundo, como dupla (sem chefe nem ordem). Quantas duplas diferentes são possíveis?" data-en="Of the 5 explorers, 2 go down together as a pair (no leader, no order). How many different pairs are possible?">Dos 5 exploradores, 2 vão juntos ao fundo, como dupla (sem chefe nem ordem). Quantas duplas diferentes são possíveis?</span></li>
+        <li><b data-pt="Etapa 3" data-en="Step 3">Etapa 3</b> <span class="tipo">(<span data-pt="escolha justificada" data-en="justified choice">escolha justificada</span>)</span> <span data-pt="Em qual destas situações a ordem importa?" data-en="In which of these situations does order matter?">Em qual destas situações a ordem importa?</span></li>
+        <li><b data-pt="Transferência" data-en="Transfer">Transferência</b> <span class="tipo">(<span data-pt="cálculo" data-en="calculation">cálculo</span>)</span> <span data-pt="Axiom criou senhas de 3 letras diferentes usando A, B, C, D e E, com uma regra: toda senha começa com A. Quantas senhas obedecem à regra?" data-en="Axiom created passwords of 3 different letters using A, B, C, D and E, with one rule: every password starts with A. How many passwords follow the rule?">Axiom criou senhas de 3 letras diferentes usando A, B, C, D e E, com uma regra: toda senha começa com A. Quantas senhas obedecem à regra?</span></li>
+    </ol>
+    <p><span data-pt="Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus." data-en="Before manipulating, you record a guess, then compare it with the result. Answers like √20 or 4.47 both count, different solutions that meet the request are accepted and hints come in three steps.">Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus.</span></p>
+  </section>
+  <p class="cta"><a class="botao" href="../../#/licao/arranjos">▶ <span data-pt="Jogar agora" data-en="Play now">Jogar agora</span></a></p>
+  <nav class="vizinhas" aria-label="Outras aulas">
+    <a href="../tabela-verdade-e-conectivos-logicos/">← <span data-pt="Tabela-verdade e conectivos lógicos" data-en="Truth tables and logical connectives">Tabela-verdade e conectivos lógicos</span></a>
+    <a href="../soma-de-vetores-e-norma/"><span data-pt="Soma de vetores e norma" data-en="Vector addition and norm">Soma de vetores e norma</span> →</a>
+  </nav>
+</main>
+<footer class="rodape">
+  <div class="envelope"><p><a href="/code-fauna/">Code Fauna</a> · <span data-pt="Nautilus.math é gratuito e open source." data-en="Nautilus.math is free and open source.">Nautilus.math é gratuito e open source.</span> <a href="https://github.com/YUCAVALCANTE/nautilus-math">GitHub</a></p>
+  <p><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p></div>
+</footer>
+<script src="../../js/aula.js?v=1"></script>
+</body>
+</html>

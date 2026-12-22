@@ -1,0 +1,319 @@
+{
+ "id": "bisseccao",
+ "quem": "delta",
+ "titulo": {
+  "pt": "Cortar ao meio",
+  "en": "Halving"
+ },
+ "seo": {
+  "slug": "metodo-da-bisseccao-raiz-aproximada",
+  "titulo": {
+   "pt": "Método da bissecção: achar raízes aproximadas com tolerância",
+   "en": "The bisection method: finding approximate roots with a tolerance"
+  },
+  "descricao": {
+   "pt": "Aproxime √2 cortando intervalos ao meio, escolha a metade pelo sinal, defina o critério de parada e calcule quantos passos são precisos. Grátis.",
+   "en": "Approximate √2 by halving intervals, pick the half by the sign, set the stopping criterion and work out how many steps are needed. Free."
+  }
+ },
+ "abertura": {
+  "pt": "A última câmara não tem resposta exata escrita na parede. Delta mostra que dá para cercar um número desconhecido, cada vez mais perto, e saber quanto ainda pode estar errado.",
+  "en": "The last chamber has no exact answer written on the wall. Delta shows you can corner an unknown number, ever closer, and know how wrong you might still be."
+ },
+ "licao": {
+  "ideia": {
+   "pt": "Nem toda equação se resolve com uma fórmula. A bissecção aproxima uma raiz (onde f(x) = 0): se f(a) e f(b) têm sinais opostos e f é contínua, há uma raiz entre a e b. Olhe o meio m: fique com a metade em que o sinal troca. Cada passo divide a largura por 2. O critério de parada é a largura ficar menor ou igual à tolerância. A resposta é o meio do último intervalo, com erro de no máximo metade da largura.",
+   "en": "Not every equation is solved by a formula. Bisection approximates a root (where f(x) = 0): if f(a) and f(b) have opposite signs and f is continuous, there's a root between a and b. Look at the midpoint m: keep the half where the sign changes. Each step halves the width. The stopping criterion is the width being at most the tolerance. The answer is the midpoint of the last interval, with an error of at most half the width."
+  },
+  "exemplo": {
+   "figura": {
+    "tipo": "curva",
+    "coef": [
+     -2,
+     0,
+     1
+    ],
+    "x": [
+     -1,
+     4
+    ],
+    "y": [
+     -3,
+     4
+    ],
+    "ponto": 1.5,
+    "esconder": [
+     "tangente",
+     "inclinacao"
+    ]
+   },
+   "passos": [
+    {
+     "pt": "f(x) = x² − 2; a raiz positiva é √2. f(1) = −1 < 0 e f(2) = 2 > 0: a raiz está em [1, 2].",
+     "en": "f(x) = x² − 2; the positive root is √2. f(1) = −1 < 0 and f(2) = 2 > 0: the root is in [1, 2]."
+    },
+    {
+     "pt": "Meio 1,5: f(1,5) = 0,25 > 0. O sinal troca entre 1 e 1,5: novo intervalo [1; 1,5].",
+     "en": "Midpoint 1.5: f(1.5) = 0.25 > 0. The sign changes between 1 and 1.5: new interval [1, 1.5]."
+    },
+    {
+     "pt": "Meio 1,25: f(1,25) ≈ −0,44 < 0. Novo intervalo [1,25; 1,5].",
+     "en": "Midpoint 1.25: f(1.25) ≈ −0.44 < 0. New interval [1.25, 1.5]."
+    },
+    {
+     "pt": "Largura 1 → 0,5 → 0,25. A cada passo, metade.",
+     "en": "Width 1 → 0.5 → 0.25. Each step, half."
+    }
+   ]
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O intervalo começa com largura 1. Depois de 3 passos de bissecção, qual a largura?",
+    "en": "The interval starts with width 1. After 3 bisection steps, what is the width?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "0,125",
+      "en": "0.125"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: 1 ÷ 2 ÷ 2 ÷ 2 = 1/8.",
+      "en": "Right: 1 ÷ 2 ÷ 2 ÷ 2 = 1/8."
+     }
+    },
+    {
+     "texto": {
+      "pt": "0,25",
+      "en": "0.25"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "0,25 é depois de 2 passos. Mais uma metade.",
+      "en": "0.25 is after 2 steps. One more half."
+     }
+    },
+    {
+     "texto": {
+      "pt": "0,333",
+      "en": "0.333"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não se divide por 3: cada passo corta ao meio.",
+      "en": "You don't divide by 3: each step cuts in half."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "tipo": "iteracao",
+   "coef": [
+    -2,
+    0,
+    1
+   ],
+   "intervalo": [
+    1,
+    2
+   ],
+   "tolerancia": 0.125,
+   "x": [
+    -1,
+    4
+   ],
+   "y": [
+    -3,
+    4
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Palpite numérico: quantos passos até a largura ficar ≤ 0,125?",
+     "en": "Numeric guess: how many steps until the width is ≤ 0.125?"
+    },
+    "resposta": 3
+   },
+   "pedido": {
+    "pt": "Faça a bissecção de f(x) = x² − 2 em [1, 2] até a largura ficar menor ou igual a 0,125. Em cada passo, olhe os sinais e escolha a metade.",
+    "en": "Bisect f(x) = x² − 2 on [1, 2] until the width is at most 0.125. At each step, look at the signs and choose the half."
+   },
+   "pistas": [
+    {
+     "pt": "A raiz fica na metade em que f troca de sinal nas pontas.",
+     "en": "The root is in the half where f changes sign at the ends."
+    },
+    {
+     "pt": "Compare o sinal de f(m) com o de f(a): se forem opostos, fique com [a, m].",
+     "en": "Compare the sign of f(m) with f(a): if they're opposite, keep [a, m]."
+    },
+    {
+     "pt": "[1, 2] → [1; 1,5] → [1,25; 1,5] → [1,375; 1,5].",
+     "en": "[1, 2] → [1, 1.5] → [1.25, 1.5] → [1.375, 1.5]."
+    }
+   ],
+   "concluir": {
+    "pt": "[1,375; 1,5]: √2 está aí dentro, com certeza. A largura diz quanto você ainda não sabe.",
+    "en": "[1.375, 1.5]: √2 is in there, for sure. The width tells you how much you still don't know."
+   }
+  },
+  {
+   "tipo": "numero",
+   "quem": "axiom",
+   "pedido": {
+    "pt": "Começando com largura 1, quantos passos de bissecção são precisos, no mínimo, para a largura ficar ≤ 0,001?",
+    "en": "Starting with width 1, how many bisection steps are needed, at least, for the width to be ≤ 0.001?"
+   },
+   "resposta": 10,
+   "tolerancia": 0,
+   "erros": [
+    {
+     "valor": 1000,
+     "fb": {
+      "pt": "1000 seria dividir em 1000 pedaços de uma vez. Cada passo só divide por 2: procure 2ⁿ ≥ 1000.",
+      "en": "1000 would mean cutting into 1000 pieces at once. Each step only divides by 2: look for 2ⁿ ≥ 1000."
+     }
+    },
+    {
+     "valor": 9,
+     "fb": {
+      "pt": "2⁹ = 512: a largura fica 1/512 ≈ 0,00195, ainda maior que 0,001.",
+      "en": "2⁹ = 512: the width is 1/512 ≈ 0.00195, still bigger than 0.001."
+     }
+    },
+    {
+     "valor": 3,
+     "fb": {
+      "pt": "3 passos seria se cada um dividisse por 10. A bissecção divide por 2.",
+      "en": "3 steps would be if each divided by 10. Bisection divides by 2."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Depois de n passos, a largura é 1 ÷ 2ⁿ.",
+     "en": "After n steps, the width is 1 ÷ 2ⁿ."
+    },
+    {
+     "pt": "Precisa de 2ⁿ ≥ 1000. Quanto vale 2¹⁰?",
+     "en": "You need 2ⁿ ≥ 1000. What is 2¹⁰?"
+    },
+    {
+     "pt": "2¹⁰ = 1024 ≥ 1000, e 2⁹ = 512 não basta: 10 passos.",
+     "en": "2¹⁰ = 1024 ≥ 1000, and 2⁹ = 512 isn't enough: 10 steps."
+    }
+   ],
+   "concluir": {
+    "pt": "10 passos para ganhar 3 casas decimais. Dá para saber o custo antes de começar.",
+    "en": "10 steps to gain 3 decimal places. You can know the cost before starting."
+   }
+  },
+  {
+   "tipo": "escolha",
+   "pedido": {
+    "pt": "A bissecção parou em [1,375; 1,4375]. Qual é a resposta honesta?",
+    "en": "Bisection stopped at [1.375, 1.4375]. What is the honest answer?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "√2 ≈ 1,40625, com erro de no máximo 0,03125",
+      "en": "√2 ≈ 1.40625, with an error of at most 0.03125"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o meio do intervalo, e o erro máximo é metade da largura (0,0625 ÷ 2). Resposta aproximada vem com garantia.",
+      "en": "Right: the interval's midpoint, and the maximum error is half the width (0.0625 ÷ 2). An approximate answer comes with a guarantee."
+     }
+    },
+    {
+     "texto": {
+      "pt": "√2 = 1,40625 exatamente",
+      "en": "√2 = 1.40625 exactly"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "√2 é irracional: nenhuma quantidade de passos dá o valor exato. Diga o erro.",
+      "en": "√2 is irrational: no number of steps gives the exact value. State the error."
+     }
+    },
+    {
+     "texto": {
+      "pt": "√2 = 1,4, porque arredondado fica bonito",
+      "en": "√2 = 1.4, because rounded it looks nice"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Arredondar sem dizer o erro esconde informação. E 1,4 até está no intervalo, mas a resposta precisa da garantia.",
+      "en": "Rounding without stating the error hides information. 1.4 is even in the interval, but the answer needs the guarantee."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que a bissecção garante: um valor exato ou um intervalo?",
+     "en": "What does bisection guarantee: an exact value or an interval?"
+    },
+    {
+     "pt": "Um intervalo. O melhor chute é o meio; o pior erro é metade da largura.",
+     "en": "An interval. The best guess is the midpoint; the worst error is half the width."
+    },
+    {
+     "pt": "Meio 1,40625; erro ≤ 0,0625 ÷ 2 = 0,03125.",
+     "en": "Midpoint 1.40625; error ≤ 0.0625 ÷ 2 = 0.03125."
+    }
+   ],
+   "concluir": {
+    "pt": "Resposta aproximada honesta = estimativa + limite de erro.",
+    "en": "Honest approximate answer = estimate + error bound."
+   }
+  }
+ ],
+ "transferencia": {
+  "tipo": "iteracao",
+  "coef": [
+   -1,
+   -1,
+   0,
+   1
+  ],
+  "intervalo": [
+   1,
+   2
+  ],
+  "tolerancia": 0.0625,
+  "x": [
+   -1,
+   3
+  ],
+  "y": [
+   -3,
+   4
+  ],
+  "quem": "axiom",
+  "pedido": {
+   "pt": "Uma equação sem fórmula simples: x³ − x − 1 = 0. Aproxime a raiz em [1, 2] até a largura ficar ≤ 0,0625.",
+   "en": "An equation with no simple formula: x³ − x − 1 = 0. Approximate the root in [1, 2] until the width is ≤ 0.0625."
+  },
+  "pistas": [
+   {
+    "pt": "Mesmo método: confira o sinal em a, m e b.",
+    "en": "Same method: check the sign at a, m and b."
+   },
+   {
+    "pt": "f(1) = −1, f(2) = 5, f(1,5) = 0,875 > 0: fique com [1; 1,5].",
+    "en": "f(1) = −1, f(2) = 5, f(1.5) = 0.875 > 0: keep [1, 1.5]."
+   },
+   {
+    "pt": "[1; 1,5] → [1,25; 1,5] → [1,25; 1,375] → [1,3125; 1,375].",
+    "en": "[1, 1.5] → [1.25, 1.5] → [1.25, 1.375] → [1.3125, 1.375]."
+   }
+  ],
+  "concluir": {
+   "pt": "A raiz (≈ 1,3247) está em [1,3125; 1,375]. O método não precisou de fórmula: só de sinais e paciência.",
+   "en": "The root (≈ 1.3247) is in [1.3125, 1.375]. The method needed no formula: only signs and patience."
+  }
+ }
+}

@@ -174,7 +174,7 @@ export function camaraSVG(estado, numero) {
     `<circle cx="${f1((o1x + i1x) / 2 + 6)}" cy="${f1((o1y + i1y) / 2)}" r="4" fill="${estado === 'selada' ? '#0a1424' : '#0f2036'}" stroke="${borda}" stroke-width="1.2"/>` +
     (estado === 'acesa' ? `<path d="M${f1(o0x + 18)} ${f1(o0y + 14)} A${R - 14} ${R - 14} 0 0 1 ${f1(cx)} ${f1(cy - R + 14)}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>` : '') +
     (estado === 'selada' ? `<g transform="translate(${f1(sx - 9)} ${f1(sy - 34)})" opacity=".6"><rect x="1" y="9" width="16" height="12" rx="3" fill="#3a4d68"/><path d="M4 9 V6 a5 5 0 0 1 10 0 V9" fill="none" stroke="#3a4d68" stroke-width="2.4"/></g>` : '') +
-    `<text x="100" y="${estado === 'selada' ? 88 : 70}" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="${estado === 'selada' ? 28 : 34}" fill="${estado === 'acesa' ? '#5a4116' : estado === 'selada' ? '#4d6382' : '#f5f0de'}">${String(numero).padStart(2, '0')}</text>`;
+    `<text x="100" y="${estado === 'selada' ? 88 : 70}" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="${estado === 'selada' ? 28 : 34}" fill="${estado === 'acesa' ? '#5a4116' : estado === 'selada' ? '#4d6382' : '#f5f0de'}">${typeof numero === 'number' ? String(numero).padStart(2, '0') : numero}</text>`;
   return el;
 }
 

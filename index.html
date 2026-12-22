@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Curso de matemática para programação grátis, jogando · Nautilus.math</title>
-<meta name="description" content="Curso de matemática para programação grátis em forma de jogo: conjuntos, vetores e matrizes do zero, arrastando e prevendo antes de calcular. Sem instalar nada, sem precisar de conta, com certificado.">
+<meta name="description" content="Curso de matemática para programação grátis em forma de jogo: lógica, vetores, matrizes, grafos, derivadas e otimização do zero, arrastando e prevendo antes de calcular. Sem instalar nada, sem precisar de conta, com certificado.">
 <link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/nautilus-math/">
 <meta name="theme-color" content="#14233A">
 <meta name="color-scheme" content="dark light">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Code Fauna">
 <meta property="og:title" content="Nautilus.math · curso de matemática para programação grátis, jogando">
-<meta property="og:description" content="Conjuntos, vetores e matrizes com laboratórios que se arrastam. Gratuito, open source e bilíngue.">
+<meta property="og:description" content="Dez mundos de matemática computacional com laboratórios que se arrastam. Gratuito, open source e bilíngue.">
 <meta property="og:url" content="https://yucavalcante.com/nautilus-math/">
 <meta property="og:image" content="https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png">
 <meta property="og:image:width" content="1200">
@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="css/jogo.css?v=3">
 <link rel="stylesheet" href="css/mascotes.css?v=1">
 <link rel="stylesheet" href="css/mar.css?v=1">
+<link rel="stylesheet" href="css/oficinas.css?v=1">
 <link rel="modulepreload" href="js/jogo/app.js">
 <script src="js/arte.js" defer></script>
 <script src="js/mascotes.js" defer></script>
@@ -37,7 +38,7 @@
  "@type": "Course",
  "name": "Matemática para programação grátis · Nautilus.math",
  "alternateName": "Nautilus.math · Code Fauna",
- "description": "Matemática computacional jogando: conjuntos, vetores e matrizes com laboratórios interativos, previsões antes de calcular e pistas em degraus. Três laboratórios e seis missões no ar; dez mundos planejados.",
+ "description": "Matemática computacional jogando: conjuntos, lógica, vetores, matrizes, espaços, geometria, grafos, derivadas, otimização e métodos numéricos, com laboratórios interativos, previsões antes de calcular e pistas em degraus. Dez mundos, vinte missões e um projeto final.",
  "url": "https://yucavalcante.com/nautilus-math/",
  "inLanguage": [
   "pt-BR",
@@ -89,13 +90,48 @@
   },
   {
    "@type": "Syllabus",
-   "name": "Laboratório 2: Vetores",
+   "name": "Laboratório 2: Lógica",
+   "description": "Tabela-verdade e conectivos lógicos; Combinatória"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Laboratório 3: Vetores",
    "description": "Soma de vetores e norma; Distância euclidiana e similaridade de cosseno"
   },
   {
    "@type": "Syllabus",
-   "name": "Laboratório 3: Matrizes",
+   "name": "Laboratório 4: Matrizes",
    "description": "Matrizes 2×2 como transformações lineares do plano; Composição de transformações"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Laboratório 5: Espaços",
+   "description": "Base, coordenadas e dimensão de um espaço vetorial, jogando; Distância euclidiana e distância de Manhattan (táxi), comparadas"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Laboratório 6: Geometria",
+   "description": "Interseção de segmentos e produto vetorial; Mediatriz e distância de ponto a reta, com coordenadas"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Laboratório 7: Grafos",
+   "description": "Grafos com peso; Algoritmo de Dijkstra passo a passo, num grafo interativo"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Laboratório 8: Mudança",
+   "description": "Derivada como inclinação; Gradiente descendente"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Laboratório 9: Otimização",
+   "description": "Otimização linear; Minimizar custo com restrições"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Laboratório 10: Aproximação",
+   "description": "Método da bissecção; Erro absoluto, erro relativo e tolerância"
   }
  ]
 }
@@ -109,12 +145,19 @@
 <main id="app" tabindex="-1">
   <div class="envelope carregando">
     <h1>Nautilus.math: curso de matemática para programação grátis, jogando</h1>
-    <p>Conjuntos, vetores e matrizes do zero, com laboratórios que se arrastam, previsões antes de calcular e pistas em degraus. Dez mundos planejados, três já jogáveis, com certificado. Preparando o mar abstrato…</p>
+    <p>De conjuntos a métodos numéricos, com laboratórios que se arrastam, previsões antes de calcular e pistas em degraus. Dez mundos jogáveis, projeto final e certificado. Preparando o mar abstrato…</p>
     <!-- seo:texto -->
     <ul class="seo-aulas">
       <li><b>Conjuntos</b>: <a href="aulas/uniao-e-intersecao-de-conjuntos/">União e interseção de conjuntos</a> · <a href="aulas/diferenca-complemento-e-leis-de-de-morgan/">Diferença, complemento e Leis de De Morgan com diagramas de Venn</a></li>
+      <li><b>Lógica</b>: <a href="aulas/tabela-verdade-e-conectivos-logicos/">Tabela-verdade e conectivos lógicos</a> · <a href="aulas/combinatoria-arranjos-e-combinacoes/">Combinatória</a></li>
       <li><b>Vetores</b>: <a href="aulas/soma-de-vetores-e-norma/">Soma de vetores e norma</a> · <a href="aulas/distancia-euclidiana-e-similaridade-de-cosseno/">Distância euclidiana e similaridade de cosseno</a></li>
       <li><b>Matrizes</b>: <a href="aulas/matrizes-como-transformacoes-lineares/">Matrizes 2×2 como transformações lineares do plano</a> · <a href="aulas/composicao-de-transformacoes-e-produto-de-matrizes/">Composição de transformações</a></li>
+      <li><b>Espaços</b>: <a href="aulas/base-coordenadas-e-dimensao/">Base, coordenadas e dimensão de um espaço vetorial, jogando</a> · <a href="aulas/distancia-euclidiana-e-manhattan/">Distância euclidiana e distância de Manhattan (táxi), comparadas</a></li>
+      <li><b>Geometria</b>: <a href="aulas/intersecao-de-segmentos-geometria-computacional/">Interseção de segmentos e produto vetorial</a> · <a href="aulas/mediatriz-e-distancia-de-ponto-a-reta/">Mediatriz e distância de ponto a reta, com coordenadas</a></li>
+      <li><b>Grafos</b>: <a href="aulas/grafos-caminho-de-menor-custo/">Grafos com peso</a> · <a href="aulas/algoritmo-de-dijkstra-passo-a-passo/">Algoritmo de Dijkstra passo a passo, num grafo interativo</a></li>
+      <li><b>Mudança</b>: <a href="aulas/derivada-inclinacao-e-taxa-de-variacao/">Derivada como inclinação</a> · <a href="aulas/gradiente-descendente-e-minimo-de-funcao/">Gradiente descendente</a></li>
+      <li><b>Otimização</b>: <a href="aulas/otimizacao-linear-regiao-viavel/">Otimização linear</a> · <a href="aulas/otimizacao-minimizar-custo-com-restricoes/">Minimizar custo com restrições</a></li>
+      <li><b>Aproximação</b>: <a href="aulas/metodo-da-bisseccao-raiz-aproximada/">Método da bissecção</a> · <a href="aulas/erro-absoluto-erro-relativo-e-tolerancia/">Erro absoluto, erro relativo e tolerância</a></li>
     </ul>
 <!-- /seo:texto -->
     <p><a href="ementa/">Ver a ementa completa</a></p>

@@ -1,0 +1,590 @@
+{
+ "id": "rotas",
+ "quem": "nautilus",
+ "titulo": {
+  "pt": "A rota de menor custo",
+  "en": "The cheapest route"
+ },
+ "seo": {
+  "slug": "grafos-caminho-de-menor-custo",
+  "titulo": {
+   "pt": "Grafos com peso: o caminho de menor custo, jogando",
+   "en": "Weighted graphs: the cheapest path, by playing"
+  },
+  "descricao": {
+   "pt": "Monte rotas num grafo com pesos e descubra por que o caminho com menos arestas pode ser o mais caro. Grafos e caminho mínimo para programação, grátis.",
+   "en": "Build routes on a weighted graph and discover why the path with fewer edges can be the most expensive. Graphs and shortest paths for programming, free."
+  }
+ },
+ "abertura": {
+  "pt": "A câmara 7 é uma malha de túneis. Cada túnel tem um custo: correnteza, escuridão, tempo. Nautilus quer chegar do outro lado gastando o mínimo, não pulando o mínimo de túneis.",
+  "en": "Chamber 7 is a web of tunnels. Each tunnel has a cost: current, darkness, time. Nautilus wants to reach the other side spending the least, not jumping through the fewest tunnels."
+ },
+ "licao": {
+  "ideia": {
+   "pt": "Um grafo tem vértices (pontos) e arestas (ligações). Num grafo com peso, cada aresta tem um custo. O custo de uma rota é a soma dos pesos das arestas que ela usa. Por isso, uma rota com menos arestas pode custar mais que uma rota mais longa em etapas: o que importa é a soma, não a contagem.",
+   "en": "A graph has vertices (points) and edges (links). In a weighted graph, each edge has a cost. A route's cost is the sum of the weights of the edges it uses. That's why a route with fewer edges can cost more than a route with more steps: what matters is the sum, not the count."
+  },
+  "exemplo": {
+   "figura": {
+    "tipo": "grafo",
+    "grafo": {
+     "nos": [
+      {
+       "id": "A",
+       "x": 70,
+       "y": 200
+      },
+      {
+       "id": "B",
+       "x": 410,
+       "y": 200
+      },
+      {
+       "id": "C",
+       "x": 240,
+       "y": 60
+      }
+     ],
+     "arestas": [
+      [
+       "A",
+       "B",
+       5
+      ],
+      [
+       "A",
+       "C",
+       1
+      ],
+      [
+       "C",
+       "B",
+       2
+      ]
+     ]
+    },
+    "destacar": [
+     "A",
+     "C",
+     "B"
+    ]
+   },
+   "passos": [
+    {
+     "pt": "De A até B há duas rotas.",
+     "en": "From A to B there are two routes."
+    },
+    {
+     "pt": "Direta: A → B, 1 aresta, custo 5.",
+     "en": "Direct: A → B, 1 edge, cost 5."
+    },
+    {
+     "pt": "Pelo desvio: A → C → B, 2 arestas, custo 1 + 2 = 3.",
+     "en": "Via the detour: A → C → B, 2 edges, cost 1 + 2 = 3."
+    },
+    {
+     "pt": "A rota mais barata é a que tem mais arestas.",
+     "en": "The cheapest route is the one with more edges."
+    }
+   ]
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "No exemplo, quanto custa a rota A → C → B?",
+    "en": "In the example, how much does the route A → C → B cost?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "3",
+      "en": "3"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: 1 + 2 = 3. O custo soma os pesos.",
+      "en": "Right: 1 + 2 = 3. The cost adds the weights."
+     }
+    },
+    {
+     "texto": {
+      "pt": "2",
+      "en": "2"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "2 é o número de arestas. O custo soma os pesos delas.",
+      "en": "2 is the number of edges. The cost adds their weights."
+     }
+    },
+    {
+     "texto": {
+      "pt": "5",
+      "en": "5"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "5 é o peso da aresta direta A–B, que essa rota não usa.",
+      "en": "5 is the weight of the direct edge A–B, which this route doesn't use."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "tipo": "numero",
+   "figura": {
+    "tipo": "grafo",
+    "grafo": {
+     "nos": [
+      {
+       "id": "A",
+       "x": 50,
+       "y": 150,
+       "rotulo": {
+        "pt": "saída",
+        "en": "start"
+       }
+      },
+      {
+       "id": "B",
+       "x": 190,
+       "y": 55
+      },
+      {
+       "id": "C",
+       "x": 160,
+       "y": 245
+      },
+      {
+       "id": "D",
+       "x": 330,
+       "y": 55
+      },
+      {
+       "id": "E",
+       "x": 310,
+       "y": 245
+      },
+      {
+       "id": "F",
+       "x": 430,
+       "y": 150,
+       "rotulo": {
+        "pt": "chegada",
+        "en": "finish"
+       }
+      }
+     ],
+     "arestas": [
+      [
+       "A",
+       "B",
+       7
+      ],
+      [
+       "B",
+       "F",
+       8
+      ],
+      [
+       "A",
+       "C",
+       2
+      ],
+      [
+       "C",
+       "E",
+       3
+      ],
+      [
+       "E",
+       "D",
+       2
+      ],
+      [
+       "D",
+       "F",
+       3
+      ],
+      [
+       "C",
+       "B",
+       4
+      ],
+      [
+       "E",
+       "F",
+       6
+      ],
+      [
+       "B",
+       "D",
+       3
+      ]
+     ]
+    },
+    "destacar": [
+     "A",
+     "B",
+     "F"
+    ]
+   },
+   "pedido": {
+    "pt": "A rota destacada vai de A a F com só 2 arestas: A → B → F. Quanto ela custa?",
+    "en": "The highlighted route goes from A to F with only 2 edges: A → B → F. How much does it cost?"
+   },
+   "resposta": 15,
+   "tolerancia": 0,
+   "erros": [
+    {
+     "valor": 2,
+     "fb": {
+      "pt": "2 é a quantidade de arestas. O custo soma os pesos: 7 + 8.",
+      "en": "2 is the number of edges. The cost adds the weights: 7 + 8."
+     }
+    },
+    {
+     "valor": 56,
+     "fb": {
+      "pt": "Os pesos se somam, não se multiplicam: 7 + 8.",
+      "en": "Weights are added, not multiplied: 7 + 8."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quais arestas a rota usa?",
+     "en": "Which edges does the route use?"
+    },
+    {
+     "pt": "A–B e B–F. Leia o peso de cada uma.",
+     "en": "A–B and B–F. Read each one's weight."
+    },
+    {
+     "pt": "7 + 8 = 15.",
+     "en": "7 + 8 = 15."
+    }
+   ],
+   "concluir": {
+    "pt": "Poucas etapas, custo 15. Será que dá para pagar menos?",
+    "en": "Few steps, cost 15. Can we pay less?"
+   }
+  },
+  {
+   "tipo": "grafo",
+   "grafo": {
+    "nos": [
+     {
+      "id": "A",
+      "x": 50,
+      "y": 150,
+      "rotulo": {
+       "pt": "saída",
+       "en": "start"
+      }
+     },
+     {
+      "id": "B",
+      "x": 190,
+      "y": 55
+     },
+     {
+      "id": "C",
+      "x": 160,
+      "y": 245
+     },
+     {
+      "id": "D",
+      "x": 330,
+      "y": 55
+     },
+     {
+      "id": "E",
+      "x": 310,
+      "y": 245
+     },
+     {
+      "id": "F",
+      "x": 430,
+      "y": 150,
+      "rotulo": {
+       "pt": "chegada",
+       "en": "finish"
+      }
+     }
+    ],
+    "arestas": [
+     [
+      "A",
+      "B",
+      7
+     ],
+     [
+      "B",
+      "F",
+      8
+     ],
+     [
+      "A",
+      "C",
+      2
+     ],
+     [
+      "C",
+      "E",
+      3
+     ],
+     [
+      "E",
+      "D",
+      2
+     ],
+     [
+      "D",
+      "F",
+      3
+     ],
+     [
+      "C",
+      "B",
+      4
+     ],
+     [
+      "E",
+      "F",
+      6
+     ],
+     [
+      "B",
+      "D",
+      3
+     ]
+    ]
+   },
+   "origem": "A",
+   "destino": "F",
+   "previsao": {
+    "pergunta": {
+     "pt": "Palpite: a rota mais barata de A até F terá…",
+     "en": "Guess: the cheapest route from A to F will have…"
+    },
+    "opcoes": [
+     {
+      "pt": "2 arestas, como A → B → F",
+      "en": "2 edges, like A → B → F"
+     },
+     {
+      "pt": "mais de 2 arestas",
+      "en": "more than 2 edges"
+     }
+    ],
+    "resposta": 1
+   },
+   "pedido": {
+    "pt": "Monte a rota mais barata de A até F. Toque nos vértices vizinhos (ou use os botões) e acompanhe o custo ao lado.",
+    "en": "Build the cheapest route from A to F. Tap neighbouring vertices (or use the buttons) and follow the cost beside it."
+   },
+   "pistas": [
+    {
+     "pt": "Comece pelas arestas mais leves que saem de A.",
+     "en": "Start with the lightest edges leaving A."
+    },
+    {
+     "pt": "A–C custa 2 e C–E custa 3. De E, compare ir direto a F (6) ou passar por D (2 + 3).",
+     "en": "A–C costs 2 and C–E costs 3. From E, compare going straight to F (6) or via D (2 + 3)."
+    },
+    {
+     "pt": "A → C → E → D → F: 2 + 3 + 2 + 3 = 10.",
+     "en": "A → C → E → D → F: 2 + 3 + 2 + 3 = 10."
+    }
+   ],
+   "concluir": {
+    "pt": "Custo 10 com 4 arestas, contra 15 com 2. Menos etapas não quer dizer menor custo.",
+    "en": "Cost 10 with 4 edges, against 15 with 2. Fewer steps doesn't mean lower cost."
+   }
+  },
+  {
+   "tipo": "escolha",
+   "quem": "axiom",
+   "pedido": {
+    "pt": "Axiom pede a justificativa. Por que a rota de 4 arestas ganhou da de 2?",
+    "en": "Axiom asks for the justification. Why did the 4-edge route beat the 2-edge one?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porque o custo é a soma dos pesos, e as arestas dela são leves",
+      "en": "Because the cost is the sum of the weights, and its edges are light"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: 2 + 3 + 2 + 3 = 10 < 7 + 8 = 15. Contar arestas não mede custo.",
+      "en": "Right: 2 + 3 + 2 + 3 = 10 < 7 + 8 = 15. Counting edges doesn't measure cost."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque rotas longas sempre são mais baratas",
+      "en": "Because long routes are always cheaper"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não sempre: uma rota longa com arestas pesadas seria cara. Compare as somas.",
+      "en": "Not always: a long route with heavy edges would be expensive. Compare the sums."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque ela passa por mais vértices",
+      "en": "Because it visits more vertices"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Passar por mais vértices não barateia nada por si só. O que decide são os pesos.",
+      "en": "Visiting more vertices doesn't make anything cheaper by itself. The weights decide."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que exatamente estamos minimizando?",
+     "en": "What exactly are we minimising?"
+    },
+    {
+     "pt": "O custo total = soma dos pesos.",
+     "en": "The total cost = sum of the weights."
+    },
+    {
+     "pt": "10 < 15, mesmo com mais arestas.",
+     "en": "10 < 15, even with more edges."
+    }
+   ],
+   "concluir": {
+    "pt": "Justificar é comparar somas, não contar passos.",
+    "en": "Justifying means comparing sums, not counting steps."
+   }
+  }
+ ],
+ "transferencia": {
+  "tipo": "grafo",
+  "grafo": {
+   "nos": [
+    {
+     "id": "A",
+     "x": 50,
+     "y": 150,
+     "rotulo": {
+      "pt": "saída",
+      "en": "start"
+     }
+    },
+    {
+     "id": "B",
+     "x": 190,
+     "y": 55
+    },
+    {
+     "id": "C",
+     "x": 160,
+     "y": 245
+    },
+    {
+     "id": "D",
+     "x": 330,
+     "y": 55
+    },
+    {
+     "id": "E",
+     "x": 310,
+     "y": 245
+    },
+    {
+     "id": "F",
+     "x": 430,
+     "y": 150,
+     "rotulo": {
+      "pt": "chegada",
+      "en": "finish"
+     }
+    }
+   ],
+   "arestas": [
+    [
+     "A",
+     "B",
+     7
+    ],
+    [
+     "B",
+     "F",
+     8
+    ],
+    [
+     "A",
+     "C",
+     2
+    ],
+    [
+     "C",
+     "E",
+     3
+    ],
+    [
+     "E",
+     "D",
+     2
+    ],
+    [
+     "D",
+     "F",
+     3
+    ],
+    [
+     "C",
+     "B",
+     4
+    ],
+    [
+     "E",
+     "F",
+     6
+    ],
+    [
+     "B",
+     "D",
+     3
+    ]
+   ]
+  },
+  "origem": "A",
+  "destino": "F",
+  "evitar": [
+   "D"
+  ],
+  "quem": "delta",
+  "pedido": {
+   "pt": "Desabou o túnel em D: o vértice D está fechado. Monte a nova rota mais barata de A até F.",
+   "en": "The tunnel at D collapsed: vertex D is closed. Build the new cheapest route from A to F."
+  },
+  "pistas": [
+   {
+    "pt": "Sem D, quais caminhos ainda chegam a F?",
+    "en": "Without D, which paths still reach F?"
+   },
+   {
+    "pt": "Só por B–F (8) ou por E–F (6). Qual é mais barato chegar a E?",
+    "en": "Only via B–F (8) or E–F (6). What is the cheapest way to reach E?"
+   },
+   {
+    "pt": "A → C → E → F: 2 + 3 + 6 = 11.",
+    "en": "A → C → E → F: 2 + 3 + 6 = 11."
+   }
+  ],
+  "concluir": {
+   "pt": "Custo 11. Quando a rede muda, a rota ótima muda: é por isso que redes recalculam rotas o tempo todo.",
+   "en": "Cost 11. When the network changes, the best route changes: that's why networks recompute routes all the time."
+  }
+ }
+}

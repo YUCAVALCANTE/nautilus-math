@@ -207,9 +207,9 @@ function vennClassificar(et, rot, aoMudar) {
 // ====================================================================================
 // Grade cartesiana comum a vetores e matrizes
 // ====================================================================================
-function grade({ xmin, xmax, ymin, ymax, u, pad = 18, rotulosCada = 1 }) {
-  const W = (xmax - xmin) * u + pad * 2, H = (ymax - ymin) * u + pad * 2;
-  const X = x => pad + (x - xmin) * u, Y = y => pad + (ymax - y) * u;
+function grade({ xmin, xmax, ymin, ymax, u, uy = u, pad = 18, rotulosCada = 1 }) {
+  const W = (xmax - xmin) * u + pad * 2, H = (ymax - ymin) * uy + pad * 2;
+  const X = x => pad + (x - xmin) * u, Y = y => pad + (ymax - y) * uy;
   const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'lab-svg grade', role: 'group' });
   const g = s('g', { class: 'g-linhas' });
   for (let x = Math.ceil(xmin); x <= xmax; x++) g.append(s('line', { x1: X(x), y1: Y(ymin), x2: X(x), y2: Y(ymax), class: x === 0 ? 'eixo' : '' }));
@@ -219,7 +219,7 @@ function grade({ xmin, xmax, ymin, ymax, u, pad = 18, rotulosCada = 1 }) {
   for (let y = Math.ceil(ymin); y <= ymax; y++) if (y && y % rotulosCada === 0 && xmin <= 0 && xmax >= 0) r.append(s('text', { x: X(0) - 6, y: Y(y) + 4, 'text-anchor': 'end' }, f(y)));
   svg.append(g, r);
   const limitar = (v, a, b) => Math.max(a, Math.min(b, v));
-  return { svg, X, Y, W, H, deTela: p => [limitar(xmin + (p.x - pad) / u, xmin, xmax), limitar(ymax - (p.y - pad) / u, ymin, ymax)] };
+  return { svg, X, Y, W, H, deTela: p => [limitar(xmin + (p.x - pad) / u, xmin, xmax), limitar(ymax - (p.y - pad) / uy, ymin, ymax)] };
 }
 
 // Alça arrastável que também anda pelas setas do teclado (papel de controle deslizante, valor = coordenada x)
@@ -302,6 +302,15 @@ export function vetor(et, { somenteLeitura = false, aoMudar = () => {} } = {}) {
     if (mostrar.includes('soma')) out.push([[...fixos, ...livres].map(v => v.nome).join(' + '), par(M.soma(...fixos.map(v => v.v), ...livres.map(v => v.v)))]);
     if (mostrar.includes('escalar') && ref) out.push([`${fixos[0].nome} · ${livres[0].nome}`, f(M.escalar(ref, u))]);
     if (mostrar.includes('cosseno') && ref) { const c = M.cosseno(u, ref); out.push([`cos(${livres[0].nome}, ${fixos[0].nome})`, c == null ? L('indefinido (vetor nulo)', 'undefined (zero vector)') : f(c)]); }
+    const raizTxt = d2 => { const ex = M.raizExata(d2); return ex && ex !== f(Math.sqrt(d2)) ? `${ex} ≈ ${f(Math.sqrt(d2))}` : f(Math.sqrt(d2)); };
+    const nomeP = livres[0]?.nome;
+    if (mostrar.includes('taxi')) fixos.forEach(fx => { const q = M.pontaDe(fx); out.push([L(`táxi(${nomeP}, ${fx.nome})`, `taxi(${nomeP}, ${fx.nome})`), f(M.distL1(u, q))], [`d(${nomeP}, ${fx.nome})`, raizTxt(M.norma2(M.sub(u, q)))]); });
+    if (mostrar.includes('pontas')) fixos.forEach(fx => { const q = M.pontaDe(fx); out.push([`d(${nomeP}, ${fx.nome})`, raizTxt(M.norma2(M.sub(u, q)))]); });
+    if (mostrar.includes('base') && fixos.length >= 2) {
+      const [b1, b2] = fixos.map(x => x.v), d = M.vetorial(b1, b2);
+      if (d) out.push([L(`${nomeP} na base (${fixos[0].nome}, ${fixos[1].nome})`, `${nomeP} in basis (${fixos[0].nome}, ${fixos[1].nome})`), par([M.vetorial(u, b2) / d, M.vetorial(b1, u) / d])]);
+    }
+    if (mostrar.includes('lado') && fixos[0]) { const a = fixos[0].de || [0, 0], c = M.vetorial(fixos[0].v, M.sub(u, a)); out.push([L(`lado de ${fixos[0].nome}`, `side of ${fixos[0].nome}`), c > 0 ? L('esquerda', 'left') : c < 0 ? L('direita', 'right') : L('em cima da reta', 'on the line')], [L(`distância à reta ${fixos[0].nome}`, `distance to line ${fixos[0].nome}`), f(M.distanciaReta(u, a, M.pontaDe(fixos[0])))]); }
     if (mostrar.includes('distancia') && ref) { const d2 = M.norma2(M.sub(u, ref)); const ex = M.raizExata(d2); out.push([`d(${livres[0].nome}, ${fixos[0].nome})`, ex && ex !== f(Math.sqrt(d2)) ? `${ex} ≈ ${f(Math.sqrt(d2))}` : f(Math.sqrt(d2))]); }
     return out;
   }
@@ -318,12 +327,22 @@ export function vetor(et, { somenteLeitura = false, aoMudar = () => {} } = {}) {
     if (encadeado && livres.length) camada.append(seta(X(0), Y(0), X(fim[0]), Y(fim[1]), 'resultante', 2.5));
     fixos.forEach((v, k) => {
       const de = fx[k], ate = M.soma(de, v.v);
+      if (v.segmento) {
+        camada.append(s('line', { x1: X(de[0]), y1: Y(de[1]), x2: X(ate[0]), y2: Y(ate[1]), class: 'segmento' }),
+          s('circle', { cx: X(de[0]), cy: Y(de[1]), r: 4.5, class: 'seg-ponta' }), s('circle', { cx: X(ate[0]), cy: Y(ate[1]), r: 4.5, class: 'seg-ponta' }),
+          s('text', { x: X(ate[0]) + 8, y: Y(ate[1]) - 8, class: 'v-nome fixo-txt' }, v.nome));
+        return;
+      }
+      if (v.ponto) {
+        camada.append(s('circle', { cx: X(ate[0]), cy: Y(ate[1]), r: 6, class: 'seg-ponta marco' }), s('text', { x: X(ate[0]) + 10, y: Y(ate[1]) - 10, class: 'v-nome fixo-txt' }, v.nome));
+        return;
+      }
       camada.append(seta(X(de[0]), Y(de[1]), X(ate[0]), Y(ate[1]), 'fixo'),
         s('text', { x: X((de[0] + ate[0]) / 2) + 8, y: Y((de[1] + ate[1]) / 2) - 8, class: 'v-nome fixo-txt' }, v.nome));
     });
     livres.forEach((v, k) => {
       const de = lv[k], ate = M.soma(de, v.v);
-      camada.append(seta(X(de[0]), Y(de[1]), X(ate[0]), Y(ate[1]), `livre cor-${k}`, 3.5),
+      camada.append(et.comoPonto ? s('circle', { cx: X(ate[0]), cy: Y(ate[1]), r: 7, class: `ponto-livre cor-${k}` }) : seta(X(de[0]), Y(de[1]), X(ate[0]), Y(ate[1]), `livre cor-${k}`, 3.5),
         s('text', { x: X(ate[0]) + (ate[0] > lim - 3 ? -12 : 12), y: Y(ate[1]) + (v.v[1] >= 0 ? -12 : 22), 'text-anchor': ate[0] > lim - 3 ? 'end' : 'start', class: `v-nome cor-${k}` }, `${v.nome} ${par(v.v)}`));
       ctrl[k].g.setAttribute('transform', `translate(${X(ate[0])} ${Y(ate[1])})`);
       ctrl[k].atualizarAria();
@@ -344,7 +363,7 @@ export function vetor(et, { somenteLeitura = false, aoMudar = () => {} } = {}) {
   }));
   desenhar();
 
-  const args = () => ({ livres: livres.map(v => v.v), fixos: fixos.map(v => v.v), alvo: et.alvo, valor: et.valor });
+  const args = () => ({ livres: livres.map(v => v.v), fixos: fixos.map(v => v.v), segs: fixos, alvo: et.alvo, valor: et.valor });
   return {
     el: h('div', { class: 'oficina vetor-lab' }, h('div', { class: 'lab-grade' }, svg), h('div', { class: 'lab-lado' }, entradas, leituras)),
     conferir() {
@@ -365,6 +384,28 @@ export function vetor(et, { somenteLeitura = false, aoMudar = () => {} } = {}) {
           return L(`Aponta como ${fixos[0].nome} (cos = 1), mas está a só ${f(M.distancia(u, a.fixos[0]))} de distância.`, `It points like ${fixos[0].nome} (cos = 1), but it's only ${f(M.distancia(u, a.fixos[0]))} away.`);
         },
         ortogonal: () => M.norma(u) === 0 ? L('O vetor nulo não vale: ele não tem direção.', 'The zero vector doesn\'t count: it has no direction.') : L(`${fixos[0].nome} · ${livres[0].nome} = ${f(M.escalar(a.fixos[0], u))}; para ser perpendicular, precisa dar 0.`, `${fixos[0].nome} · ${livres[0].nome} = ${f(M.escalar(a.fixos[0], u))}; to be perpendicular it must be 0.`),
+        na_base: () => {
+          const [b1, b2] = a.fixos, d = M.vetorial(b1, b2), c = [M.vetorial(u, b2) / d, M.vetorial(a.fixos[0], u) / d];
+          return L(`Hoje ${livres[0].nome} = ${f(c[0])}·${fixos[0].nome} + ${f(c[1])}·${fixos[1].nome}. Pedido: ${f(et.alvo[0])}·${fixos[0].nome} + ${f(et.alvo[1])}·${fixos[1].nome}.`, `Right now ${livres[0].nome} = ${f(c[0])}·${fixos[0].nome} + ${f(c[1])}·${fixos[1].nome}. Asked: ${f(et.alvo[0])}·${fixos[0].nome} + ${f(et.alvo[1])}·${fixos[1].nome}.`);
+        },
+        taxi: () => {
+          const q = M.pontaDe(et.fixos[0]), t = M.distL1(u, q);
+          return M.perto(t, et.valor, 1e-9) ? L(`A distância de táxi é ${f(t)}, mas a reta também mede ${f(M.distancia(u, q))}. Saia da linha reta: ande nas duas direções.`, `The taxi distance is ${f(t)}, but the straight line also measures ${f(M.distancia(u, q))}. Leave the straight line: move in both directions.`) : L(`Distância de táxi agora: ${f(t)}. Precisa ser ${f(et.valor)}.`, `Taxi distance now: ${f(t)}. It needs to be ${f(et.valor)}.`);
+        },
+        ordem_muda: () => L('Ainda não: pela régua e pelo táxi, o mesmo marco continua sendo o mais perto. Procure um ponto onde as duas medidas discordem.', 'Not yet: by ruler and by taxi, the same marker is still the closest. Look for a point where both measures disagree.'),
+        cruzamento: () => {
+          const dentro = et.fixos.slice(0, 2).map(fx => M.noSegmento(u, fx.de, M.pontaDe(fx)));
+          return dentro[0] || dentro[1] ? L(`${livres[0].nome} já está sobre ${dentro[0] ? et.fixos[0].nome : et.fixos[1].nome}, mas não sobre o outro.`, `${livres[0].nome} is already on ${dentro[0] ? et.fixos[0].nome : et.fixos[1].nome}, but not on the other one.`) : L(`${livres[0].nome} = ${par(u)} não está sobre nenhum dos dois segmentos.`, `${livres[0].nome} = ${par(u)} is on neither segment.`);
+        },
+        a_esquerda: () => {
+          const fx = et.fixos[0], c = M.vetorial(fx.v, M.sub(u, fx.de || [0, 0]));
+          return c <= 0 ? L(`Andando de ${fx.nome} na direção da seta, ${livres[0].nome} está ${c < 0 ? 'à direita' : 'em cima da reta'}.`, `Walking along ${fx.nome} in the arrow's direction, ${livres[0].nome} is ${c < 0 ? 'to the right' : 'on the line'}.`) : L(`Está à esquerda, mas a só ${f(M.distanciaReta(u, fx.de || [0, 0], M.pontaDe(fx)))} da reta. Precisa de ${f(et.valor)}.`, `It's on the left, but only ${f(M.distanciaReta(u, fx.de || [0, 0], M.pontaDe(fx)))} from the line. It needs ${f(et.valor)}.`);
+        },
+        equidistante: () => {
+          const A = M.pontaDe(et.fixos[0]), B = M.pontaDe(et.fixos[1]);
+          if (M.iguaisV(u, M.escala(0.5, M.soma(A, B)))) return L('O ponto médio vale, mas é o caso óbvio. Ache outro ponto com a mesma distância às duas antenas.', 'The midpoint works, but it is the obvious case. Find another point at the same distance from both antennas.');
+          return L(`d até ${et.fixos[0].nome} = ${f(M.distancia(u, A))}; d até ${et.fixos[1].nome} = ${f(M.distancia(u, B))}.`, `d to ${et.fixos[0].nome} = ${f(M.distancia(u, A))}; d to ${et.fixos[1].nome} = ${f(M.distancia(u, B))}.`);
+        },
         perto_mas_girado: () => L('Ainda não atende às duas condições ao mesmo tempo.', 'It doesn\'t meet both conditions at once yet.'),
       }[et.condicao]();
       return { ok: false, msg, detalhe: `${et.condicao}:${a.livres.map(v => v.join(',')).join('|')}` };
@@ -568,7 +609,7 @@ export function matriz(et, { somenteLeitura = false, aoMudar = () => {} } = {}) 
 }
 
 // Figura somente leitura para lições e etapas numéricas
-export function figura(fig) {
+export function figuraBase(fig) {
   if (!fig) return null;
   if (fig.tipo === 'venn') return venn(fig, { somenteLeitura: true }).el;
   if (fig.tipo === 'vetores') return vetor(fig, { somenteLeitura: true }).el;
@@ -576,4 +617,5 @@ export function figura(fig) {
   return null;
 }
 
-export const LABS = { venn, vetor, matriz };
+export const LABS_BASE = { venn, vetor, matriz };
+export { grade, alca, campoNumero, arrastavel, seta };

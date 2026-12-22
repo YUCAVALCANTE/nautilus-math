@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Gerado por ferramentas/gerar-paginas.mjs a partir de conteudo/missoes/proposicoes.json. Não edite à mão. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Tabela-verdade e conectivos lógicos: e, ou, não, se… então · Nautilus.math</title>
+<meta name="description" content="Monte tabelas-verdade tocando em cada linha e descubra por que &quot;se P então Q&quot; só é falsa num caso. Lógica para programação, grátis.">
+<meta name="theme-color" content="#14233A">
+<link rel="canonical" href="https://yucavalcante.com/nautilus-math/aulas/tabela-verdade-e-conectivos-logicos/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Tabela-verdade e conectivos lógicos: e, ou, não, se… então · Nautilus.math">
+<meta property="og:description" content="Monte tabelas-verdade tocando em cada linha e descubra por que &quot;se P então Q&quot; só é falsa num caso. Lógica para programação, grátis.">
+<meta property="og:url" content="https://yucavalcante.com/nautilus-math/aulas/tabela-verdade-e-conectivos-logicos/">
+<meta property="og:image" content="https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Tabela-verdade e conectivos lógicos: e, ou, não, se… então",
+  "description": "Monte tabelas-verdade tocando em cada linha e descubra por que \"se P então Q\" só é falsa num caso. Lógica para programação, grátis.",
+  "url": "https://yucavalcante.com/nautilus-math/aulas/tabela-verdade-e-conectivos-logicos/",
+  "inLanguage": [
+    "pt-BR",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Iniciante",
+  "learningResourceType": "Exercício interativo",
+  "teaches": "Tabela-verdade e conectivos lógicos",
+  "image": "https://yucavalcante.com/nautilus-math/img/og-nautilus-math.png",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Matemática para programação grátis · Nautilus.math",
+    "url": "https://yucavalcante.com/nautilus-math/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Code Fauna",
+      "url": "https://yucavalcante.com/code-fauna/"
+    }
+  }
+}
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="envelope topo-linha">
+    <a class="voltar-cf" href="/code-fauna/"><span aria-hidden="true">&lt;</span> Code Fauna</a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="34" height="34"><span>Nautilus<em>.math</em></span></a>
+    <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+<main id="conteudo" class="envelope aula">
+  <nav class="trilha" aria-label="Trilha"><a href="../../">Nautilus.math</a> › <span data-pt="Laboratório 2" data-en="Lab 2">Laboratório 2</span>: <span data-pt="Lógica" data-en="Logic">Lógica</span></nav>
+  <h1 data-pt="Tabela-verdade e conectivos lógicos: e, ou, não, se… então" data-en="Truth tables and logical connectives: and, or, not, if… then">Tabela-verdade e conectivos lógicos: e, ou, não, se… então</h1>
+  <p class="lead" data-pt="Monte tabelas-verdade tocando em cada linha e descubra por que &quot;se P então Q&quot; só é falsa num caso. Lógica para programação, grátis." data-en="Build truth tables row by row and discover why &quot;if P then Q&quot; is false in only one case. Logic for programming, free.">Monte tabelas-verdade tocando em cada linha e descubra por que &quot;se P então Q&quot; só é falsa num caso. Lógica para programação, grátis.</p>
+  <p class="cta"><a class="botao" href="../../#/licao/proposicoes">▶ <span data-pt="Jogar a missão “Tabelas-verdade”" data-en="Play the mission “Truth tables”">Jogar a missão “Tabelas-verdade”</span></a></p>
+  <p class="nota"><span data-pt="Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado." data-en="Free, nothing to install and no account. Everything you can drag also works from the keyboard.">Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado.</span></p>
+
+  <section aria-labelledby="t-ideia">
+    <h2 id="t-ideia"><span data-pt="A ideia" data-en="The idea">A ideia</span></h2>
+    <p><span data-pt="Uma proposição é uma frase que é verdadeira (V) ou falsa (F), como &quot;a maré está alta&quot;. Juntamos proposições com conectivos: ¬P (não P) inverte; P ∧ Q (P e Q) só é V quando as duas são V; P ∨ Q (P ou Q) é V quando pelo menos uma é V; P → Q (se P, então Q) só é F quando P é V e Q é F. A tabela-verdade lista todas as combinações: com 2 proposições são 4 linhas; com 3, são 8." data-en="A proposition is a sentence that is either true (T) or false (F), like &quot;the tide is high&quot;. We join propositions with connectives: ¬P (not P) flips it; P ∧ Q (P and Q) is T only when both are T; P ∨ Q (P or Q) is T when at least one is T; P → Q (if P, then Q) is F only when P is T and Q is F. A truth table lists every combination: with 2 propositions there are 4 rows; with 3, there are 8.">Uma proposição é uma frase que é verdadeira (V) ou falsa (F), como &quot;a maré está alta&quot;. Juntamos proposições com conectivos: ¬P (não P) inverte; P ∧ Q (P e Q) só é V quando as duas são V; P ∨ Q (P ou Q) é V quando pelo menos uma é V; P → Q (se P, então Q) só é F quando P é V e Q é F. A tabela-verdade lista todas as combinações: com 2 proposições são 4 linhas; com 3, são 8.</span></p>
+  </section>
+  <section aria-labelledby="t-exemplo">
+    <h2 id="t-exemplo"><span data-pt="Exemplo resolvido" data-en="Worked example">Exemplo resolvido</span></h2>
+    <ol class="passos">
+      <li><span data-pt="P = &quot;a maré está alta&quot;, Q = &quot;a corrente está fraca&quot;. P ∧ Q = &quot;maré alta e corrente fraca&quot;." data-en="P = &quot;the tide is high&quot;, Q = &quot;the current is weak&quot;. P ∧ Q = &quot;high tide and weak current&quot;.">P = &quot;a maré está alta&quot;, Q = &quot;a corrente está fraca&quot;. P ∧ Q = &quot;maré alta e corrente fraca&quot;.</span></li>
+      <li><span data-pt="São 2 proposições, cada uma V ou F: 2 × 2 = 4 linhas." data-en="There are 2 propositions, each T or F: 2 × 2 = 4 rows.">São 2 proposições, cada uma V ou F: 2 × 2 = 4 linhas.</span></li>
+      <li><span data-pt="Linha 1: P = V e Q = V, então P ∧ Q = V." data-en="Row 1: P = T and Q = T, so P ∧ Q = T.">Linha 1: P = V e Q = V, então P ∧ Q = V.</span></li>
+      <li><span data-pt="Nas outras três falta pelo menos uma: P ∧ Q = F. O &quot;e&quot; é exigente." data-en="In the other three at least one is missing: P ∧ Q = F. &quot;And&quot; is demanding.">Nas outras três falta pelo menos uma: P ∧ Q = F. O &quot;e&quot; é exigente.</span></li>
+    </ol>
+  </section>
+  <section aria-labelledby="t-pratica">
+    <h2 id="t-pratica"><span data-pt="O que você pratica na missão" data-en="What you practise in the mission">O que você pratica na missão</span></h2>
+    <p><span data-pt="Axiom guarda as regras da concha. Ele não aceita &quot;acho que sim&quot;: cada frase do diário de bordo precisa ser verdadeira ou falsa, e quem decide é uma tabela, não a intuição." data-en="Axiom guards the shell&#39;s rules. He doesn&#39;t accept &quot;I think so&quot;: every sentence in the logbook must be true or false, and a table decides, not intuition.">Axiom guarda as regras da concha. Ele não aceita &quot;acho que sim&quot;: cada frase do diário de bordo precisa ser verdadeira ou falsa, e quem decide é uma tabela, não a intuição.</span></p>
+    <ol class="etapas">
+        <li><b data-pt="Etapa 1" data-en="Step 1">Etapa 1</b> <span class="tipo">(<span data-pt="tabela-verdade interativa" data-en="interactive truth table">tabela-verdade interativa</span>)</span> <span data-pt="Preencha a coluna de P ∨ Q (&quot;P ou Q&quot;). Toque em cada célula para alternar entre V e F." data-en="Fill in the column for P ∨ Q (&quot;P or Q&quot;). Tap each cell to switch between T and F.">Preencha a coluna de P ∨ Q (&quot;P ou Q&quot;). Toque em cada célula para alternar entre V e F.</span></li>
+        <li><b data-pt="Etapa 2" data-en="Step 2">Etapa 2</b> <span class="tipo">(<span data-pt="tabela-verdade interativa" data-en="interactive truth table">tabela-verdade interativa</span>)</span> <span data-pt="Agora a implicação P → Q (&quot;se P, então Q&quot;). Pense nela como uma promessa: quando ela é quebrada?" data-en="Now the implication P → Q (&quot;if P, then Q&quot;). Think of it as a promise: when is it broken?">Agora a implicação P → Q (&quot;se P, então Q&quot;). Pense nela como uma promessa: quando ela é quebrada?</span></li>
+        <li><b data-pt="Etapa 3" data-en="Step 3">Etapa 3</b> <span class="tipo">(<span data-pt="escolha justificada" data-en="justified choice">escolha justificada</span>)</span> <span data-pt="Delta provoca: &quot;P → Q e Q → P dizem a mesma coisa&quot;. Qual linha é um contraexemplo, ou seja, uma linha em que as duas dão resultados diferentes?" data-en="Delta teases: &quot;P → Q and Q → P say the same thing&quot;. Which row is a counterexample, that is, a row where the two give different results?">Delta provoca: &quot;P → Q e Q → P dizem a mesma coisa&quot;. Qual linha é um contraexemplo, ou seja, uma linha em que as duas dão resultados diferentes?</span></li>
+        <li><b data-pt="Transferência" data-en="Transfer">Transferência</b> <span class="tipo">(<span data-pt="tabela-verdade interativa" data-en="interactive truth table">tabela-verdade interativa</span>)</span> <span data-pt="Preencha ¬P ∨ Q (&quot;não P, ou Q&quot;). A coluna ¬P já está pronta para ajudar. Depois compare com a coluna de P → Q que você montou antes." data-en="Fill in ¬P ∨ Q (&quot;not P, or Q&quot;). The ¬P column is ready to help. Then compare it with the P → Q column you built before.">Preencha ¬P ∨ Q (&quot;não P, ou Q&quot;). A coluna ¬P já está pronta para ajudar. Depois compare com a coluna de P → Q que você montou antes.</span></li>
+    </ol>
+    <p><span data-pt="Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus." data-en="Before manipulating, you record a guess, then compare it with the result. Answers like √20 or 4.47 both count, different solutions that meet the request are accepted and hints come in three steps.">Antes de manipular, você registra um palpite; depois compara com o resultado. Respostas como √20 ou 4,47 valem as duas, soluções diferentes que atendem ao pedido são aceitas e as pistas vêm em três degraus.</span></p>
+  </section>
+  <p class="cta"><a class="botao" href="../../#/licao/proposicoes">▶ <span data-pt="Jogar agora" data-en="Play now">Jogar agora</span></a></p>
+  <nav class="vizinhas" aria-label="Outras aulas">
+    <a href="../diferenca-complemento-e-leis-de-de-morgan/">← <span data-pt="Diferença, complemento e Leis de De Morgan com diagramas de Venn" data-en="Difference, complement and De Morgan&#39;s laws with Venn diagrams">Diferença, complemento e Leis de De Morgan com diagramas de Venn</span></a>
+    <a href="../combinatoria-arranjos-e-combinacoes/"><span data-pt="Combinatória" data-en="Combinatorics">Combinatória</span> →</a>
+  </nav>
+</main>
+<footer class="rodape">
+  <div class="envelope"><p><a href="/code-fauna/">Code Fauna</a> · <span data-pt="Nautilus.math é gratuito e open source." data-en="Nautilus.math is free and open source.">Nautilus.math é gratuito e open source.</span> <a href="https://github.com/YUCAVALCANTE/nautilus-math">GitHub</a></p>
+  <p><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a> · <a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p></div>
+</footer>
+<script src="../../js/aula.js?v=1"></script>
+</body>
+</html>
