@@ -328,8 +328,8 @@
    },
    {
     "texto": {
-     "pt": "O cálculo falhou e deve ser refeito",
-     "en": "The calculation failed and must be redone"
+     "pt": "O cálculo falhou: um teste de lado nunca pode dar 0, então deve ser refeito",
+     "en": "The calculation failed: a side test can never give 0, so it must be redone"
     },
     "ok": false,
     "fb": {

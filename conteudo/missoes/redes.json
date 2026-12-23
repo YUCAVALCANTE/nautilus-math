@@ -464,8 +464,8 @@
     },
     {
      "texto": {
-      "pt": "Nada muda: o método funciona com qualquer peso",
-      "en": "Nothing changes: the method works with any weight"
+      "pt": "Nada muda: o método funciona com qualquer peso, seja ele positivo ou negativo",
+      "en": "Nothing changes: the method works with any weight, whether positive or negative"
      },
      "ok": false,
      "fb": {

@@ -295,8 +295,8 @@
     },
     {
      "texto": {
-      "pt": "Não: só se tocam, não se cruzam",
-      "en": "No: they only touch, they don't cross"
+      "pt": "Não: eles só se tocam na ponta, e tocar não conta como interseção",
+      "en": "No: they only touch at the tip, and touching doesn't count as intersecting"
      },
      "ok": false,
      "fb": {

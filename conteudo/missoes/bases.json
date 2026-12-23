@@ -296,8 +296,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Serve: são dois vetores diferentes",
-      "en": "Yes: they are two different vectors"
+      "pt": "Serve: são dois vetores diferentes, e isso já basta para uma base",
+      "en": "Yes: they are two different vectors, and that is enough for a basis"
      },
      "ok": false,
      "fb": {

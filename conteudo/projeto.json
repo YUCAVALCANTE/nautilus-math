@@ -303,8 +303,8 @@
       },
       {
        "texto": {
-        "pt": "Nada: isso nunca acontece de verdade",
-        "en": "Nothing: it never really happens"
+        "pt": "Nada: isso nunca acontece de verdade, porque as medidas nunca empatam",
+        "en": "Nothing: it never really happens, because two measurements can never be tied"
        },
        "ok": false,
        "fb": {
@@ -365,8 +365,8 @@
      },
      {
       "texto": {
-       "pt": "Nada: distância decide tudo",
-       "en": "Nothing: distance decides everything"
+       "pt": "Nada: a distância decide tudo, então a antena mais próxima é sempre a melhor escolha",
+       "en": "Nothing: distance decides everything, so the nearest antenna is always the best choice"
       },
       "ok": false,
       "fb": {
@@ -982,8 +982,8 @@
      },
      {
       "texto": {
-       "pt": "Nada: o Dijkstra é sempre exato",
-       "en": "Nothing: Dijkstra is always exact"
+       "pt": "Nada: o Dijkstra é sempre exato, então a rota continua ótima para qualquer tráfego",
+       "en": "Nothing: Dijkstra is always exact, so the route stays optimal whatever the traffic is"
       },
       "ok": false,
       "fb": {
@@ -1336,8 +1336,8 @@
       },
       {
        "texto": {
-        "pt": "O ótimo passa a ser (0, 7)",
-        "en": "The optimum becomes (0, 7)"
+        "pt": "O ótimo passa a ser (0, 7), porque basta trocar as outras amostras por sedimento",
+        "en": "The optimum becomes (0, 7), because you just swap the other samples for sediment"
        },
        "ok": false,
        "fb": {

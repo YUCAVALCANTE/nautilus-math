@@ -38,14 +38,14 @@ const carta = (p, k) => p.locator('.carta').filter({ has: p.locator('b', { hasTe
 
 async function resolverEtapa(p, et) {
   if (et.previsao) {
-    if (et.previsao.opcoes) await p.locator('.prev-opcoes button').nth(et.previsao.resposta).click();
+    if (et.previsao.opcoes) await p.locator(`.prev-opcoes [data-op="${et.previsao.resposta}"]`).click();
     else { await p.fill('.previsao input', String(et.previsao.resposta)); await p.click('.previsao button'); }
   }
   if (et.tipo === 'escolha') {
     const certa = et.opcoes.findIndex(o => o.ok);
     const errada = et.opcoes.findIndex(o => !o.ok);
-    await p.locator('.bancada .opcoes .opcao').nth(errada).click();
-    await p.locator('.bancada .opcoes .opcao').nth(certa).click();
+    await p.locator(`.bancada .opcoes .opcao[data-op="${errada}"]`).click();
+    await p.locator(`.bancada .opcoes .opcao[data-op="${certa}"]`).click();
   } else if (et.tipo === 'numero') {
     if (et.erros?.length) {
       await p.fill('.resp', String(et.erros[0].valor).replace('.', ','));
@@ -185,7 +185,7 @@ async function resolverEtapa(p, et) {
     // acerta conjuntos e vetores e erra pelo menos uma de cada outro mundo
     const certas = [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0];
     for (const k of certas) {
-      await pd.locator('.diag-corpo .opcao').nth(k).click();
+      await pd.locator(`.diag-corpo .opcao[data-op="${k}"]`).click();
       await pd.locator('.diag-corpo .acoes .btn').click();
     }
     await pd.waitForSelector('.diag-lista');

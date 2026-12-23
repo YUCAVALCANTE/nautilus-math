@@ -93,8 +93,8 @@
     },
     {
      "texto": {
-      "pt": "Que a curva sobe 1,5 no total de 0 a 3",
-      "en": "That the curve rises 1.5 in total from 0 to 3"
+      "pt": "Que a curva sobe 1,5 no total, somando tudo de x = 0 até x = 3",
+      "en": "That the curve rises 1.5 in total, adding it all up from x = 0 to x = 3"
      },
      "ok": false,
      "fb": {

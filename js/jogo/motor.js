@@ -8,6 +8,7 @@ import { LABS, figura } from './oficinas.js';
 import { ev } from './metricas.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 import { lerNumero, perto, fmt, nivel, xp } from './logica.js';
+import { ordemNaTela } from './ordem.js';
 
 const f = v => fmt(v, getLang());
 
@@ -172,12 +173,12 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
       };
       let controle;
       if (pv.opcoes) {
-        controle = h('div', { class: 'prev-opcoes', role: 'group', 'aria-label': tx(pv.pergunta) }, pv.opcoes.map((o, k) =>
-          h('button', { type: 'button', class: 'opcao mini', 'aria-pressed': String(valor === k), onclick: e => {
+        controle = h('div', { class: 'prev-opcoes', role: 'group', 'aria-label': tx(pv.pergunta) }, ordemNaTela(pv.opcoes).map(k =>
+          h('button', { type: 'button', class: 'opcao mini', 'data-op': k, 'aria-pressed': String(valor === k), onclick: e => {
             valor = k; E.registrarPrevisao(id, i, k);
             controle.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
             liberar(); focarCorpo();
-          } }, tx(o))));
+          } }, tx(pv.opcoes[k]))));
       } else {
         const inp = h('input', { type: 'text', inputmode: 'decimal', id: `prev-${i}`, value: valor != null ? f(valor) : '', autocomplete: 'off' });
         const b = h('button', { class: 'btn alt mini', type: 'button', onclick: () => {
