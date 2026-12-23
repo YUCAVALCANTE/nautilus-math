@@ -134,7 +134,8 @@
             "en": "Jellyfish"
           },
           "a": true,
-          "b": true
+          "b": true,
+          "img": "agua-viva"
         },
         {
           "nome": {
@@ -142,7 +143,8 @@
             "en": "Lanternfish"
           },
           "a": true,
-          "b": true
+          "b": true,
+          "img": "peixe-lanterna"
         },
         {
           "nome": {
@@ -150,7 +152,8 @@
             "en": "Krill"
           },
           "a": true,
-          "b": true
+          "b": true,
+          "img": "krill"
         },
         {
           "nome": {
@@ -158,7 +161,8 @@
             "en": "Vampire squid"
           },
           "a": true,
-          "b": false
+          "b": false,
+          "img": "lula-vampiro"
         },
         {
           "nome": {
@@ -166,7 +170,8 @@
             "en": "Anglerfish"
           },
           "a": true,
-          "b": false
+          "b": false,
+          "img": "tamboril"
         },
         {
           "nome": {
@@ -174,7 +179,8 @@
             "en": "Sardine"
           },
           "a": false,
-          "b": true
+          "b": true,
+          "img": "sardinha"
         },
         {
           "nome": {
@@ -182,7 +188,8 @@
             "en": "Dolphin"
           },
           "a": false,
-          "b": true
+          "b": true,
+          "img": "golfinho"
         },
         {
           "nome": {
@@ -190,7 +197,8 @@
             "en": "Octopus"
           },
           "a": false,
-          "b": false
+          "b": false,
+          "img": "polvo"
         }
       ],
       "pistas": [

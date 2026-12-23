@@ -53,10 +53,10 @@ function seta(x0, y0, x1, y1, classe, larg = 3) {
 // ====================================================================================
 const VA = { x: 175, y: 125, r: 105 }, VB = { x: 305, y: 125, r: 105 }, VU = { x: 10, y: 10, w: 460, h: 230 };
 const SLOTS = {
-  a: [[105, 80], [140, 80], [105, 110], [140, 110], [105, 140], [140, 140], [105, 170], [140, 170]],
-  ab: [[240, 65], [240, 95], [240, 125], [240, 155], [240, 185], [222, 110], [258, 140], [222, 140]],
-  b: [[340, 80], [375, 80], [340, 110], [375, 110], [340, 140], [375, 140], [340, 170], [375, 170]],
-  fora: [[32, 205], [58, 222], [448, 205], [422, 222], [32, 172], [448, 172], [240, 226], [240, 24]],
+  a: [[112, 92], [112, 160], [160, 125], [166, 60], [166, 190], [100, 126], [140, 92], [140, 160]],
+  ab: [[240, 82], [240, 126], [240, 170], [222, 104], [258, 148], [222, 148], [258, 104], [240, 62]],
+  b: [[368, 92], [368, 160], [320, 125], [314, 60], [314, 190], [380, 126], [340, 92], [340, 160]],
+  fora: [[54, 206], [104, 214], [36, 164], [444, 164], [398, 214], [240, 220], [240, 34], [434, 204]],
 };
 const CENTRO = { a: [112, 128], ab: [240, 128], b: [368, 128], fora: [438, 222] };
 export const nomeRegiao = r => ({ a: L('Só A', 'Only A'), ab: L('A e B', 'A and B'), b: L('Só B', 'Only B'), fora: L('Fora dos dois', 'Outside both') }[r]);
@@ -67,7 +67,7 @@ function regiaoNoPonto(x, y) {
 
 function baseVenn(rotulos, altura) {
   const id = `v${++serie}`;
-  const svg = s('svg', { viewBox: `0 0 480 ${altura}`, class: 'lab-svg venn', role: 'img' });
+  const svg = s('svg', { viewBox: `0 -14 480 ${altura + 14}`, class: 'lab-svg venn', role: 'img' });
   const circ = (c, extra = {}) => s('circle', { cx: c.x, cy: c.y, r: c.r, ...extra });
   const ret = (extra = {}) => s('rect', { x: VU.x, y: VU.y, width: VU.w, height: VU.h, rx: 14, ...extra });
   svg.append(s('defs', {},
@@ -83,8 +83,8 @@ function baseVenn(rotulos, altura) {
   };
   Object.entries(regioes).forEach(([k, el]) => { el.setAttribute('class', `regiao r-${k}`); el.dataset.regiao = k; svg.append(el); });
   svg.append(ret({ class: 'contorno u' }), circ(VA, { class: 'contorno ca' }), circ(VB, { class: 'contorno cb' }),
-    s('text', { x: 24, y: 32, class: 'v-rot ra' }, `A · ${tx(rotulos.a)}`),
-    s('text', { x: 456, y: 32, class: 'v-rot rb', 'text-anchor': 'end' }, `B · ${tx(rotulos.b)}`),
+    s('text', { x: 14, y: 1, class: 'v-rot ra' }, `A · ${tx(rotulos.a)}`),
+    s('text', { x: 466, y: 1, class: 'v-rot rb', 'text-anchor': 'end' }, `B · ${tx(rotulos.b)}`),
     s('text', { x: 456, y: 232, class: 'v-rot ru', 'text-anchor': 'end' }, 'U'));
   return { svg, regioes };
 }
@@ -139,12 +139,17 @@ export function venn(et, { somenteLeitura = false, aoMudar = () => {} } = {}) {
   };
 }
 
+// as criaturas saem de ferramentas/criaturas.js
+const imgCriatura = nome => `img/generativa/criatura-${nome}.webp`;
+
 function vennClassificar(et, rot, aoMudar) {
-  const { svg } = baseVenn(rot, 300);
+  const { svg } = baseVenn(rot, 330);
   const itens = et.itens.map((it, i) => ({ ...it, i, regiao: null }));
-  svg.append(s('text', { x: 20, y: 258, class: 'v-bandeja' }, L('Fichas para posicionar', 'Cards to place')));
+  const legenda = s('text', { x: 20, y: 262, class: 'v-bandeja' });
+  svg.append(legenda);
   const fichas = itens.map(it => {
-    const g = s('g', { class: 'ficha-svg', 'aria-hidden': 'true' }, s('circle', { r: 13 }), s('text', { 'text-anchor': 'middle', y: 5 }, String(it.i + 1)));
+    const g = s('g', { class: 'ficha-svg', 'aria-hidden': 'true' }, s('circle', { class: 'ficha-disco', r: 20 }), s('image', { href: imgCriatura(it.img), x: -18, y: -13, width: 36, height: 26 }),
+      s('circle', { class: 'ficha-num', cx: 15, cy: -15, r: 8 }), s('text', { 'text-anchor': 'middle', x: 15, y: -11.4 }, String(it.i + 1)));
     svg.append(g);
     return g;
   });
@@ -154,10 +159,11 @@ function vennClassificar(et, rot, aoMudar) {
     itens.forEach((it, k) => {
       let x, y;
       if (it.regiao) { const sl = SLOTS[it.regiao]; const n = usados[it.regiao]++; [x, y] = sl[n % sl.length]; if (n >= sl.length) { x += 6; y += 6; } }
-      else { x = 40 + (bandeja++) * 54; y = 280; }
+      else { x = 40 + (bandeja++) * 54; y = 298; }
       fichas[k].setAttribute('transform', `translate(${x} ${y})`);
       fichas[k].classList.toggle('na-bandeja', !it.regiao);
     });
+    legenda.textContent = bandeja ? L('Fichas para posicionar', 'Cards to place') : L('Todas no diagrama', 'All on the diagram');
     const n = M.contarRegioes(itens.filter(i => i.regiao).map(i => ({ a: i.regiao === 'a' || i.regiao === 'ab', b: i.regiao === 'b' || i.regiao === 'ab' })));
     svg.setAttribute('aria-label', L(
       `Diagrama de Venn: A (${tx(rot.a)}) e B (${tx(rot.b)}). Só A: ${n.a}, A e B: ${n.ab}, só B: ${n.b}, fora: ${n.fora}. ${itens.filter(i => !i.regiao).length} por posicionar.`,
@@ -183,8 +189,8 @@ function vennClassificar(et, rot, aoMudar) {
   const lista = h('ul', { class: 'fichas' }, itens.map(it => {
     botoes[it.i] = M.REGIOES.map(k => [k, h('button', { type: 'button', class: 'mini-reg', 'aria-pressed': 'false', onclick: () => { definir(it, k); anunciar(`${tx(it.nome)}: ${nomeRegiao(k)}`); } }, nomeRegiao(k))]);
     return h('li', { class: 'ficha' },
-      h('span', { class: 'ficha-n', 'aria-hidden': 'true' }, String(it.i + 1)),
-      h('div', { class: 'ficha-txt' }, h('b', {}, tx(it.nome)), h('span', { class: 'ficha-attr' }, `A · ${tx(rot.a)}: ${sim(it.a)} · B · ${tx(rot.b)}: ${sim(it.b)}`)),
+      h('span', { class: 'ficha-foto', 'aria-hidden': 'true' }, h('img', { src: imgCriatura(it.img), alt: '', width: 300, height: 220 })),
+      h('div', { class: 'ficha-txt' }, h('div', { class: 'ficha-nome' }, h('span', { class: 'ficha-n', 'aria-hidden': 'true' }, String(it.i + 1)), h('b', {}, tx(it.nome))), h('span', { class: 'ficha-attr' }, `A · ${tx(rot.a)}: ${sim(it.a)}`), h('span', { class: 'ficha-attr' }, `B · ${tx(rot.b)}: ${sim(it.b)}`)),
       h('div', { class: 'ficha-reg', role: 'group', 'aria-label': L(`Onde fica: ${tx(it.nome)}`, `Where it goes: ${tx(it.nome)}`) }, botoes[it.i].map(([, b]) => b)));
   }));
   posicionar();
