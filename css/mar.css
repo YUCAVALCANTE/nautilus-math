@@ -312,3 +312,14 @@ html.alto-contraste .opcao { background: #fff; box-shadow: none; }
 .ficha-txt { color: #d3deea; }
 .ficha-txt b { color: #fffaf0; }
 html.alto-contraste .ficha { background: #000; border-color: #fff; }
+/* cada criatura do recife com o próprio desenho: grande na ficha, pequena no disco que vai para o diagrama */
+.ficha-foto { display: block; width: 104px; }
+.ficha-foto img { display: block; width: 104px; height: auto; }
+.ficha-nome { display: flex; align-items: center; gap: 8px; }
+.ficha-nome .ficha-n { width: 22px; height: 22px; flex: none; }
+.ficha-svg .ficha-disco { fill: #12294a; stroke: var(--ouro); stroke-width: 2; }
+.ficha-svg.na-bandeja .ficha-disco { stroke-dasharray: 4 3; }
+.ficha-svg .ficha-num { fill: var(--marfim); stroke: none; }
+.ficha-svg text { font-size: 10.5px; }
+@media (max-width: 380px) { .ficha-foto, .ficha-foto img { width: 80px; } }
+.venn-lab .ficha-attr { display: block; line-height: 1.5; }

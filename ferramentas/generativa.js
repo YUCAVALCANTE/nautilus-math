@@ -333,5 +333,5 @@
     var rnd = semente(77);
     for (var i = 0; i < 1300; i++) { var x = rnd() * W * 1.2 - W * .1, y = rnd() * H, l = [], z = rnd(); for (var k = 0; k < 74; k++) { l.push([x, y]); var a = (ruido(x / 300, y / 210) - .5) * 2.2 + .5 * Math.sin(y / 190); x += Math.cos(a) * 4.6; y += Math.sin(a) * 4.6; } c.strokeStyle = cor(z < .62 ? NEVOA : z < .93 ? AGUA : OURO, .07 + .2 * rnd()); c.lineWidth = .8 + rnd() * .9; linha(c, l); }
   }
-  window.NMGenerativa = { nautilus: nautilus, serrado: function (c) { nautilus(c, 0, 0, true); }, tentaculos: tentaculos, axiom: axiom, delta: delta, olho: olho, MUNDOS: MUNDOS, mar: mar };
+  window.NMGenerativa = { util: { cor: cor, mix: mix, lerp: lerp, ruido: ruido, linha: linha, forma: forma, curva: curva, tecido: tecido, olho: olho }, nautilus: nautilus, serrado: function (c) { nautilus(c, 0, 0, true); }, tentaculos: tentaculos, axiom: axiom, delta: delta, olho: olho, MUNDOS: MUNDOS, mar: mar };
 })();
