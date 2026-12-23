@@ -212,7 +212,12 @@ html.alto-contraste .conq { background: none; }
 .pl-fill { position: relative; min-width: 14px; border-radius: 0 6px 6px 0; background: linear-gradient(90deg, #7aa9a2, #f1d48e); box-shadow: 0 0 10px rgba(241,212,142,.55); }
 .pl-fill::after { content: ""; position: absolute; right: -11px; top: 50%; width: 22px; height: 22px; transform: translateY(-50%); border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff, #f6ead6 40%, #d9c3b8 75%, #aab9c2); box-shadow: 0 0 0 2px #c19c55, 0 0 12px rgba(255,240,200,.8); }
-.pl-rodape { background: linear-gradient(180deg, rgba(11,24,48,0), rgba(11,24,48,.92) 30%); border-top: 0; }
+.pl-rodape { background: #0f2440; border-top: 1px solid rgba(226,187,112,.35); }
+/* enquanto a etapa não foi resolvida, o botão fica no fim da página, sem cobrir a missão; resolvida, a barra acompanha a tela */
+.missao .pl-rodape:has(.btn:disabled) { position: static; background: none; border-top: 0; box-shadow: none; }
+.missao .pl-corpo { padding-bottom: 32px; }
+/* o que recebe foco nunca para atrás do topo nem da barra do botão (WCAG 2.4.11) */
+html:has(body.em-player) { scroll-padding: 96px 0 116px; }
 .pl-rodape .btn.primario { background: radial-gradient(circle at 30% 25%, #f6dd9c, #c9a15a 55%, #a57d3a); box-shadow: 0 5px 0 #6b4c18; }
 .passos li { background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.18), rgba(255,255,255,.03)); }
 .passos li.feito { background: radial-gradient(circle at 35% 30%, #fff, #f6ead6 40%, #d9c3b8 80%); border-color: #c19c55; color: #1b2d49; }
@@ -302,3 +307,8 @@ html.alto-contraste .opcao { background: #fff; box-shadow: none; }
 .licao .chip { align-self: flex-start; }
 /* quem fala olha para o balão */
 .fala > .retrato-svg .m-svg, .jr-mascote .m-svg { transform: scaleX(-1); }
+/* fichas de criaturas com fundo cheio: as linhas do quadro do mundo não passam por trás do texto */
+.ficha { background: #12294a; border-color: rgba(163, 190, 214, .35); }
+.ficha-txt { color: #d3deea; }
+.ficha-txt b { color: #fffaf0; }
+html.alto-contraste .ficha { background: #000; border-color: #fff; }
