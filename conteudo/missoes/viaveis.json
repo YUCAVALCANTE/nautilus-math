@@ -70,8 +70,8 @@
      "en": "Hold: each pearl takes 1, each shell 2; 10 fit: x + 2y ≤ 10."
     },
     {
-     "pt": "Tempo: 1 hora por item, 7 horas de maré: x + y ≤ 7.",
-     "en": "Time: 1 hour per item, 7 hours of tide: x + y ≤ 7."
+     "pt": "Tempo: 1 hora por item, 7 horas de maré: x + y ≤ 7. E ninguém leva carga negativa: x ≥ 0 e y ≥ 0.",
+     "en": "Time: 1 hour per item, 7 hours of tide: x + y ≤ 7. And nobody carries a negative load: x ≥ 0 and y ≥ 0."
     },
     {
      "pt": "Valor: pérola vale 3, concha vale 4: objetivo 3x + 4y, maior é melhor.",
@@ -265,8 +265,8 @@
     }
    ],
    "concluir": {
-    "pt": "24, o melhor valor entre as cargas viáveis: os outros cantos dão 20 e 21.",
-    "en": "24, the best value among the feasible loads: the other corners give 20 and 21."
+    "pt": "24, o melhor valor entre as cargas viáveis: os outros cantos dão 0, 20 e 21.",
+    "en": "24, the best value among the feasible loads: the other corners give 0, 20 and 21."
    }
   },
   {

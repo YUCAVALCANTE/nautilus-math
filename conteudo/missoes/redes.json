@@ -439,8 +439,8 @@
     }
    ],
    "concluir": {
-    "pt": "Custo 10. O método fixou B, A, C e só então T, sempre pelo mais barato.",
-    "en": "Cost 10. The method fixed B, A, C and only then T, always by the cheapest."
+    "pt": "Custo 10. O método fixou B (1), A (3), C (8), D (9) e só então T (10), sempre pelo mais barato.",
+    "en": "Cost 10. The method fixed B (1), A (3), C (8), D (9) and only then T (10), always by the cheapest."
    }
   },
   {

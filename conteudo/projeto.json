@@ -1298,12 +1298,12 @@
      },
      "pistas": [
       {
-       "pt": "Compare os cantos da região.",
-       "en": "Compare the region's corners."
+       "pt": "Compare os quatro cantos da região.",
+       "en": "Compare the region's four corners."
       },
       {
-       "pt": "(0, 6) = 30; (3, 4) = 32; (6, 2) = 34; (7, 1) = 33.",
-       "en": "(0, 6) = 30; (3, 4) = 32; (6, 2) = 34; (7, 1) = 33."
+       "pt": "(0, 1) = 5; (0, 6) = 30; (6, 2) = 34; (7, 1) = 33.",
+       "en": "(0, 1) = 5; (0, 6) = 30; (6, 2) = 34; (7, 1) = 33."
       },
       {
        "pt": "P = (6, 2), informação 34.",
