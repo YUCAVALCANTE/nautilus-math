@@ -426,8 +426,8 @@
     },
     {
      "texto": {
-      "pt": "Porque rotas longas sempre são mais baratas",
-      "en": "Because long routes are always cheaper"
+      "pt": "Porque rotas com mais arestas sempre saem mais baratas que as curtas",
+      "en": "Because routes with more edges always come out cheaper than short ones"
      },
      "ok": false,
      "fb": {

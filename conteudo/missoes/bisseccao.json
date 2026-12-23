@@ -241,8 +241,8 @@
     },
     {
      "texto": {
-      "pt": "√2 = 1,4, porque arredondado fica bonito",
-      "en": "√2 = 1.4, because rounded it looks nice"
+      "pt": "√2 = 1,4, porque o valor arredondado fica mais bonito no relatório",
+      "en": "√2 = 1.4, because the rounded value looks nicer in the report"
      },
      "ok": false,
      "fb": {

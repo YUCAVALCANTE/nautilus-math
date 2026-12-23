@@ -192,8 +192,8 @@
     },
     {
      "texto": {
-      "pt": "O computador errou a conta; é um defeito",
-      "en": "The computer got it wrong; it's a bug"
+      "pt": "O computador errou a conta; é um defeito da máquina",
+      "en": "The computer got the sum wrong; it's a hardware defect"
      },
      "ok": false,
      "fb": {
