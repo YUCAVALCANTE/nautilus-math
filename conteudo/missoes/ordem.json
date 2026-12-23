@@ -37,7 +37,7 @@
         { "pt": "A silhueta está em pé e esticada na horizontal depois do giro. Experimente as duas ordens e compare.", "en": "The outline stands upright and is stretched horizontally after the turn. Try both orders and compare." },
         { "pt": "Primeiro R, depois E. A matriz é E·R = [[0, −2], [1, 0]].", "en": "First R, then E. The matrix is E·R = [[0, −2], [1, 0]]." }
       ],
-      "concluir": { "pt": "Só uma ordem chega lá. Na outra, quem estica é a altura da concha já girada.", "en": "Only one order gets there. In the other, what gets stretched is the height of the already rotated shell." }
+      "concluir": { "pt": "Só uma ordem chega lá. Na ordem certa, a esticada pega a concha já girada; na outra, a largura é esticada antes e só depois gira.", "en": "Only one order gets there. In the right order, the stretch acts on the already rotated shell; in the other, the width is stretched first and only then rotated." }
     },
     {
       "tipo": "matriz", "modo": "sequencia", "cartas": ["S", "R"], "alvoSequencia": ["S", "R"], "maxCartas": 2,

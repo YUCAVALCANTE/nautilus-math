@@ -80,8 +80,8 @@
      "en": "At least 4 dives: x + y ≥ 4, or −x − y ≤ −4."
     },
     {
-     "pt": "Oxigênio: 2x + y ≥ 6. Guia: pelo menos 1 mergulho curto, x ≥ 1.",
-     "en": "Oxygen: 2x + y ≥ 6. Guide: at least 1 short dive, x ≥ 1."
+     "pt": "Oxigênio: 2x + y ≥ 6. Guia: pelo menos 1 mergulho curto, x ≥ 1. E não existe mergulho negativo: x ≥ 0 e y ≥ 0.",
+     "en": "Oxygen: 2x + y ≥ 6. Guide: at least 1 short dive, x ≥ 1. And there is no such thing as a negative dive: x ≥ 0 and y ≥ 0."
     },
     {
      "pt": "Custo 2x + 3y, menor é melhor. Em (3, 3): 6 + 9 = 15.",
@@ -206,8 +206,8 @@
     "resposta": 0
    },
    "pedido": {
-    "pt": "Ache o plano viável de menor custo 2x + 3y. Empurre a linha tracejada para baixo até ela quase sair da região.",
-    "en": "Find the feasible plan with the lowest cost 2x + 3y. Push the dashed line down until it almost leaves the region."
+    "pt": "Ache o plano viável de menor custo 2x + 3y, com x ≥ 0 e y ≥ 0. Empurre a linha tracejada para baixo até ela quase sair da região.",
+    "en": "Find the feasible plan with the lowest cost 2x + 3y, with x ≥ 0 and y ≥ 0. Push the dashed line down until it almost leaves the region."
    },
    "pistas": [
     {
@@ -224,8 +224,8 @@
     }
    ],
    "concluir": {
-    "pt": "(4, 0), custo 8: quatro mergulhos curtos cumprem tudo pelo menor preço.",
-    "en": "(4, 0), cost 8: four short dives meet everything at the lowest price."
+    "pt": "(4, 0), custo 8: quatro mergulhos curtos cumprem tudo pelo menor preço. Esse canto está no eixo x, onde y = 0: não dá para descer mais.",
+    "en": "(4, 0), cost 8: four short dives meet everything at the lowest price. This corner is on the x axis, where y = 0: you can't go any lower."
    }
   },
   {
@@ -267,8 +267,8 @@
     }
    ],
    "concluir": {
-    "pt": "Custo 8. Nenhum outro plano viável sai mais barato.",
-    "en": "Cost 8. No other feasible plan is cheaper."
+    "pt": "Custo 8. Com x ≥ 0 e y ≥ 0, nenhum outro plano viável sai mais barato.",
+    "en": "Cost 8. With x ≥ 0 and y ≥ 0, no other feasible plan is cheaper."
    }
   },
   {
@@ -286,8 +286,8 @@
      },
      "ok": true,
      "fb": {
-      "pt": "Isso: 4 + 0 = 4, exatamente o mínimo. É ela que segura o custo: com menos mergulhos, ficaria inviável.",
-      "en": "Right: 4 + 0 = 4, exactly the minimum. It holds the cost up: with fewer dives, it would be infeasible."
+      "pt": "Isso: 4 + 0 = 4, exatamente o mínimo. É ela que segura o custo: com menos mergulhos, ficaria inviável. Junto com ela, y ≥ 0 também está ativa, porque y = 0.",
+      "en": "Right: 4 + 0 = 4, exactly the minimum. It holds the cost up: with fewer dives, it would be infeasible. Along with it, y ≥ 0 is active too, because y = 0."
      }
     },
     {
@@ -328,8 +328,8 @@
     }
    ],
    "concluir": {
-    "pt": "Justificar o ótimo é apontar quem está ativa e mostrar que nenhum vizinho viável é melhor.",
-    "en": "Justifying the optimum means pointing out what's active and showing no feasible neighbour is better."
+    "pt": "Em (4, 0) há duas restrições ativas: a de mergulhos e y ≥ 0. Sem y ≥ 0, a conta aceitaria (5, −1), com custo 7, um plano que não existe. Justificar o ótimo é apontar quem está ativa e mostrar que nenhum vizinho viável é melhor.",
+    "en": "At (4, 0) two constraints are active: the dives one and y ≥ 0. Without y ≥ 0, the maths would accept (5, −1), with cost 7, a plan that doesn't exist. Justifying the optimum means pointing out what's active and showing no feasible neighbour is better."
    }
   }
  ],
