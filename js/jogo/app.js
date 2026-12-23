@@ -12,7 +12,7 @@ import { secaoConquistas, calcularConquistas } from './conquistas.js';
 import { iniciarConta, botaoConta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
-import { montarOceano, instrumento, medalhao } from './mar.js';
+import { mundoNoFundo, montarOceano, instrumento, medalhao } from './mar.js';
 import { telaProjeto } from './projeto.js';
 
 const raiz = document.getElementById('app');
@@ -172,6 +172,8 @@ function rota() {
   if (hudVelho && C) hudVelho.replaceWith(hud());
   const [, tela, id] = (location.hash || '').match(/^#\/([\w-]+)(?:\/([\w-]+))?/) || [];
   const st = E.estado();
+  const doMundo = (tela === 'licao' || tela === 'missao') && C.mundos.find(m => m.lab && C.labs.find(l => l.id === m.lab)?.missoes.includes(id));
+  mundoNoFundo(doMundo ? doMundo.numero : tela === 'projeto' ? 11 : 0);
   document.title = t('titulo');
   if (tela === 'antes') telaAntes();
   else if ((tela === 'licao' || tela === 'missao') && C.missoes[id] && !E.liberada(C, id)) {

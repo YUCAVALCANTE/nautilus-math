@@ -180,7 +180,7 @@ html.alto-contraste .lab { background: #000; border-color: #fff; }
 .resp-linha { margin: 14px 0 6px; }
 .resp-linha label { font-weight: 700; }
 .previsao .small { margin: 6px 0 0; }
-.travado { opacity: .45; filter: saturate(.4); transition: opacity .3s, filter .3s; }
+.travado { opacity: .62; filter: saturate(.6); transition: opacity .3s, filter .3s; }
 
 .retorno-area:empty { display: none; }
 .retorno { border-radius: 14px; padding: 12px 16px; margin: 12px 0; border-left: 5px solid; color: var(--painel-texto); }

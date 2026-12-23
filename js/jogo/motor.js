@@ -88,7 +88,7 @@ export function mostrarLicao(C, id, raiz, { aoComecar }) {
       rotulo();
     } else {
       const confRet = h('div', { 'aria-live': 'polite' });
-      partes.push(chip(L('Confira', 'Check')), h('h1', { tabindex: '-1' }, t('confira')), h('p', { class: 'pl-pergunta' }, tx(L0.confira.pergunta)),
+      partes.push(chip(L('Confira', 'Check')), h('h1', { tabindex: '-1' }, t('confira')), fala(def.quem, h('p', { class: 'pl-pergunta' }, tx(L0.confira.pergunta))),
         escolha(L0.confira.opcoes, (o, i, b) => {
           b.classList.add(o.ok ? 'certa' : 'errada');
           limpar(confRet).append(retorno(o.ok ? 'ok' : 'nao', o.ok ? t('ok') : t('nao'), tx(o.fb)));

@@ -167,7 +167,7 @@ async function resolverEtapa(p, et) {
   ok(await p.locator('.cena-mar .cm-camara').count() === 10, 'a cena tem as dez câmaras da concha');
   await p.keyboard.press('Tab');
   ok(await p.evaluate(() => document.activeElement.className) === 'pular', 'primeiro Tab vai para "Pular para o conteúdo"');
-  ok(await p.locator('.jr-mascote svg .m-olhos').count() === 1, 'o mascote Nautilus aparece em SVG, com olhos');
+  ok(await p.locator('.cm-mascote svg .m-palpebra').count() === 1, 'o Nautilus aparece na cena, com pálpebras que piscam');
   await p.goto(BASE + '#/antes'); await p.waitForSelector('.antes h1');
   ok(await p.textContent('.antes h1') === 'Antes de começar', '"Antes de começar" continua no menu');
 
