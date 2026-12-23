@@ -46,7 +46,25 @@ async function auditar(p, nome) {
     const r = e.getBoundingClientRect();
     return r.width > 0 && (r.width < 24 || r.height < 24) && !e.closest('p, li, td, dd') && getComputedStyle(e).visibility !== 'hidden';
   }).map(e => (e.getAttribute('aria-label') || e.textContent || e.tagName).trim().slice(0, 30)));
-  const erros = [...v, ...(sobra > 0 ? [`rolagem horizontal de ${sobra}px`] : []), ...pequenos.map(x => `alvo menor que 24px: ${x}`)];
+  // foco à vista (WCAG 2.4.11): o que recebe foco não pode ficar atrás do topo nem da barra do botão, e a barra só fica
+  // presa embaixo depois que há para onde seguir (antes disso, fica no fim da página e não cobre nada)
+  const cobertos = await p.evaluate(async () => {
+    const barras = [...document.querySelectorAll('.pl-rodape, .pl-topo, .pl-barra, #topo')].filter(e => e.getBoundingClientRect().height && ['sticky', 'fixed'].includes(getComputedStyle(e).position));
+    const antes = document.activeElement, y = scrollY, out = [];
+    document.documentElement.style.scrollBehavior = 'auto';
+    for (const e of document.querySelectorAll('.player a, .player button, .player input, .player select, .player summary, .player [tabindex="0"]')) {
+      if (e.disabled || !e.getClientRects().length) continue;
+      e.focus();
+      if (document.activeElement !== e) continue;
+      const r = e.getBoundingClientRect(), meio = r.top + r.height / 2;
+      if (barras.some(b => { const q = b.getBoundingClientRect(); return !b.contains(e) && meio > q.top && meio < q.bottom; })) out.push((e.getAttribute('aria-label') || e.textContent || e.tagName).trim().slice(0, 30));
+    }
+    antes?.focus?.(); scrollTo(0, y); document.documentElement.style.scrollBehavior = '';
+    const bt = document.querySelector('.missao .pl-rodape .btn');
+    if (bt?.disabled && getComputedStyle(bt.closest('.pl-rodape')).position !== 'static') out.push('barra do botão desligado presa sobre a missão');
+    return out;
+  });
+  const erros = [...v, ...cobertos.map(x => `foco coberto: ${x}`), ...(sobra > 0 ? [`rolagem horizontal de ${sobra}px`] : []), ...pequenos.map(x => `alvo menor que 24px: ${x}`)];
   problemas += erros.length;
   console.log(`${erros.length ? '✗' : '✓'} ${nome}`); erros.forEach(e => console.log('    ' + e));
 }

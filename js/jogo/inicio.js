@@ -1,12 +1,12 @@
 // Nautilus.math: tela inicial, no formato dos outros jogos da Code Fauna (Coral, Silk), como um lugar do mar abstrato:
-// no alto, a concha serrada ao meio com dez câmaras (uma por mundo) e o Nautilus chamando para a próxima missão;
+// no alto, o Nautilus com a concha serrada ao meio, dez câmaras (uma por mundo), chamando para a próxima missão;
 // depois o painel de bordo (instrumentos de latão: nível, dias seguidos, revisão, meta, conquistas)
 // e a descida pela concha, com cada mundo como uma câmara e as missões como pérolas no sifão.
 import { t, tx, L } from './i18n.js';
 import { h, s, limpar, fala, retrato } from './ui.js';
 import * as E from './estado.js';
 import { nivel, xp } from './logica.js';
-import { instrumento, profundimetro, cronometro, camaraSVG, perolaSVG, vigiarSifao, reagirAoRedor } from './mar.js';
+import { quadroDaCamara, instrumento, profundimetro, cronometro, camaraSVG, perolaSVG, vigiarSifao, reagirAoRedor } from './mar.js';
 
 export const NIVEIS = [
   { xp: 0, pt: 'Primeira câmara', en: 'First chamber' },
@@ -32,78 +32,47 @@ export function sequencia(st) {
 }
 export const minutos = def => 6 + def.etapas.length * 3;
 
-// ---------- a cena: a concha serrada ao meio, dez câmaras numa espiral logarítmica ----------
-// As câmaras acendem em nácar conforme os mundos são concluídos; a atual brilha como água iluminada; as futuras
-// ficam escuras. O sifão (o tubo de verdade que liga as câmaras do náutilo) atravessa todas. O Nautilus nada na abertura.
+// ---------- a cena: a concha do próprio Nautilus, serrada ao meio, com dez câmaras ----------
+// As câmaras seguem a mesma espiral do desenho do bicho (ver ferramentas/generativa.js: r = R·e^(b·θ)). A maior, junto da
+// cabeça, é a câmara de moradia, onde ele vive; atrás dela, uma câmara por mundo, da mais nova (10) à mais antiga (1).
+// Cada uma mostra o quadro do seu mundo: aceso quando concluído, apagado enquanto não chega a vez.
 function cena(C, st) {
-  const W = 440, H = 330, cx = 282, cy = 160, b = 0.2;
-  const voltas = 1.3, th1 = 2 * Math.PI * 3 + Math.PI, th0 = th1 - 2 * Math.PI * voltas;
-  const a = 150 / Math.exp(b * th1);
-  const R = th => a * Math.exp(b * th);
-  const P = (th, r = R(th)) => [cx + Math.cos(th) * r, cy + Math.sin(th) * r];
-  const n = 10;
+  const cx = 300, cy = 196, R0 = 206, b = 0.172, f1 = 112 * Math.PI / 180, G = Math.PI / 180;
+  const R = f => R0 * Math.exp(b * (f - f1));
+  const P = (f, r) => [cx + Math.cos(f) * r, cy + Math.sin(f) * r];
   const pts = arr => arr.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L');
-  const feitos = mundoFeito(C, st);
-  const atual = mundoAtual(C, st);
-  const svg = s('svg', { class: 'cena-mar', viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true', focusable: 'false' });
-  let corpo = '<g class="cm-luz"><path d="M150 -10 L210 -10 L120 340 L40 340Z"/><path d="M260 -10 L292 -10 L246 340 L196 340Z"/><path d="M360 -10 L380 -10 L360 340 L330 340Z"/></g>';
-  // sombra suave sob a concha
-  corpo += `<ellipse cx="${cx - 10}" cy="${cy + 150}" rx="140" ry="12" fill="#000" opacity=".22"/>`;
-  // parede externa da concha (faixa creme com listras de tigre do lado de fora)
-  const voltaExt = th => R(th) * 1.075;
-  const ext = [], int_ = [];
-  for (let j = 0; j <= 120; j++) { const th = th1 - 2 * Math.PI + 2 * Math.PI * j / 120; ext.push(P(th, voltaExt(th))); int_.push(P(th)); }
-  corpo += `<path d="M${pts(ext)} L${pts(int_.slice().reverse())}Z" fill="#f3e6c8" stroke="#7a5c24" stroke-width="1.4"/>`;
-  for (let k = 0; k < 16; k++) {
-    const th = th1 - 2 * Math.PI + .25 + k * .33;
-    if (th > th1 - .9) break;
-    const [x1, y1] = P(th, R(th) * 1.0), [x2, y2] = P(th - .12, voltaExt(th) + 1);
-    corpo += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="#b05a30" stroke-width="${(3 + (k % 3)).toFixed(1)}" stroke-linecap="round" opacity=".8"/>`;
-  }
-  // miolo: as voltas mais antigas, pequenas e escuras
-  for (let k = 0; k < 9; k++) {
-    const ta = th0 - 2 * Math.PI + 2 * Math.PI * k / 9, tb = ta + 2 * Math.PI / 9;
-    const fora = [], dentro = [];
-    for (let j = 0; j <= 6; j++) { const th = ta + (tb - ta) * j / 6; fora.push(P(th)); dentro.push(P(th, R(th - 2 * Math.PI))); }
-    corpo += `<path d="M${pts(fora)} L${pts(dentro.reverse())}Z" fill="#d9c7a6" stroke="#9a7a45" stroke-width=".8" opacity=".9"/>`;
-  }
-  // câmaras dos dez mundos
+  const feitos = mundoFeito(C, st), atual = mundoAtual(C, st);
+  const ini = 38 * G, fim = -300 * G, n = 10;
+  const dentroDe = f => Math.max(15, R(f - 2 * Math.PI) * 1.02), foraDe = f => R(f) * .93;
+  // septos curvos, como na concha de verdade: a parede avança para a abertura no meio
+  const septo = (f, ida) => { const l = []; for (let j = 0; j <= 10; j++) { const u = ida ? j / 10 : 1 - j / 10; l.push(P(f - Math.sin(u * Math.PI) * .13, dentroDe(f) + (foraDe(f) - dentroDe(f)) * u)); } return l; };
+  let corpo = '';
   const centros = [];
   for (let k = 0; k < n; k++) {
-    const ta = th0 + (th1 - th0) * k / n, tb = th0 + (th1 - th0) * (k + 1) / n;
+    const ta = fim + (ini - fim) * k / n, tb = fim + (ini - fim) * (k + 1) / n;
     const fora = [], dentro = [];
-    for (let j = 0; j <= 10; j++) { const th = ta + (tb - ta) * j / 10; fora.push(P(th)); dentro.push(P(th, R(th - 2 * Math.PI))); }
-    const d = 'M' + pts(fora) + ' L' + pts(dentro.reverse()) + 'Z';
+    for (let j = 0; j <= 12; j++) { const f = ta + (tb - ta) * j / 12; fora.push(P(f, foraDe(f))); dentro.push(P(f, dentroDe(f))); }
+    const contorno = [...septo(ta, true), ...fora, ...septo(tb, false), ...dentro.reverse()];
+    const d = 'M' + pts(contorno) + 'Z';
     const mundo = C.mundos[k];
-    const feito = feitos.has(mundo.numero), ehAtual = atual === mundo.numero, futuro = !mundo.lab;
-    const cls = feito ? 'cm-camara acesa' : ehAtual ? 'cm-camara atual' : futuro ? 'cm-camara futura' : 'cm-camara';
-    const fill = feito ? 'url(#nm-nacar)' : ehAtual ? 'url(#nm-agua)' : futuro ? 'url(#nm-selada)' : 'url(#nm-agua)';
-    corpo += `<path class="${cls}" d="${d}" fill="${fill}" stroke="${feito ? '#9a7a45' : '#c9b58c'}" stroke-opacity="${futuro ? 0.35 : 0.9}" stroke-width="1.6" stroke-linejoin="round"/>`;
-    const tm = (ta + tb) / 2, rm = (R(tm) + R(tm - 2 * Math.PI)) / 2;
-    const [x, y] = P(tm, rm);
-    centros.push(P(ta, rm - (R(tm) - R(tm - 2 * Math.PI)) * .18));
-    const fs = Math.max(8, Math.min(18, (R(tm) - R(tm - 2 * Math.PI)) * 0.4));
-    corpo += `<text x="${x.toFixed(1)}" y="${(y + fs * 0.35).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="600" font-family="Cormorant Garamond, Georgia, serif" fill="${feito ? '#5a4116' : futuro ? '#4d6382' : '#F5F0DE'}">${mundo.numero}</text>`;
+    const feito = feitos.has(mundo.numero), ehAtual = atual === mundo.numero;
+    const cls = feito ? 'cm-camara acesa' : ehAtual ? 'cm-camara atual' : 'cm-camara';
+    corpo += `<path class="${cls}" d="${d}" fill="${feito ? 'url(#nm-acesa)' : ehAtual ? 'url(#nm-agua)' : '#1b3a5c'}"/>`;
+    const xs = contorno.map(p => p[0]), ys = contorno.map(p => p[1]);
+    const x0 = Math.min(...xs), y0 = Math.min(...ys), lx = Math.max(...xs) - x0, ly = Math.max(...ys) - y0;
+    corpo += `<clipPath id="nm-cm-${k}"><path d="${d}"/></clipPath><image class="cam-quadro" href="${quadroDaCamara(k + 1)}" x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${lx.toFixed(1)}" height="${ly.toFixed(1)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#nm-cm-${k})" opacity="${feito ? 1 : ehAtual ? .95 : .5}"/>`;
+    corpo += `<path d="${d}" fill="none" stroke="#fbf0d8" stroke-width="3.4" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#8a5a34" stroke-width=".8" stroke-linejoin="round" opacity=".7"/>`;
+    const tm = (ta + tb) / 2 - .09, larg = foraDe(tm) - dentroDe(tm), rm = dentroDe(tm) + larg * .56;
+    centros.push(P(tb - .13 * .7, dentroDe(tb) + (foraDe(tb) - dentroDe(tb)) * .3));
+    const [x, y] = P(tm, rm), fs = Math.max(13, Math.min(24, larg * .3));
+    corpo += `<text x="${x.toFixed(1)}" y="${(y + fs * 0.35).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="600" font-family="Cormorant Garamond, Georgia, serif" fill="#FFFAF0" stroke="#0b1830" stroke-width="${(fs * .2).toFixed(1)}" stroke-opacity=".75" paint-order="stroke" stroke-linejoin="round">${mundo.numero}</text>`;
   }
-  // sifão
-  corpo += `<path d="M${pts(centros)}" fill="none" stroke="#7a5c24" stroke-width="3.4" stroke-linecap="round" opacity=".55"/>`;
-  corpo += centros.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="#f3dca0" stroke="#7a5c24" stroke-width=".8"/>`).join('');
-  // brilho do nácar na borda
-  const brilho = [];
-  for (let j = 0; j <= 40; j++) brilho.push(P(th1 - 2 * Math.PI + 1.2 + j * .045, R(th1 - 2 * Math.PI + 1.2 + j * .045) * 1.04));
-  corpo += `<path d="M${pts(brilho)}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>`;
-  corpo += `<path d="M${pts([P(th1, voltaExt(th1)), P(th1, R(th1 - 2 * Math.PI))])}" stroke="#7a5c24" stroke-width="2"/>`;
-  // bolhas que sobem da abertura
-  corpo += '<g class="cm-bolhas" fill="none" stroke="#dff0f5" stroke-width="1.3">' + [[96, 120, 5], [110, 96, 3.4], [88, 76, 2.4], [104, 52, 4], [92, 30, 2]].map(([x, y, r], i) => `<circle class="cm-b cm-b${i}" cx="${x}" cy="${y}" r="${r}"/>`).join('') + '</g>';
-  svg.innerHTML = corpo;
-  // o Nautilus sai nadando da abertura da concha
-  const m = window.NMMascotes?.svg('nautilus');
-  if (m) {
-    const g = s('g', { class: 'mascote m-nautilus cm-mascote' });
-    g.innerHTML = m.replace('<svg class="m-svg"', '<svg class="m-svg" x="-4" y="112" width="178" height="164"');
-    svg.append(g);
-  }
-  return svg;
+  // os furos do sifão em cada septo
+  corpo += centros.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#0f2036" stroke="#f3dca0" stroke-width="1.6"/>`).join('');
+  const fig = h('div', { class: 'cena-mar mascote m-nautilus cm-mascote', 'aria-hidden': 'true' });
+  const bicho = window.NMMascotes?.svg('nautilus') || '<svg class="m-svg" viewBox="4 62 456 382"><g class="m-corpo"><g class="m-palpebra"></g></g></svg>';
+  fig.innerHTML = bicho.replace('nautilus.webp', 'nautilus-serrado.webp').replace('<g class="m-palpebra">', `<g class="cm-camaras">${corpo}</g><g class="m-palpebra">`);
+  return fig;
 }
 
 function mundoFeito(C, st) {

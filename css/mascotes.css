@@ -1,52 +1,34 @@
-/* Nautilus.math: animações dos personagens (SVG de js/mascotes.js).
-   Calmo por padrão: flutua, pisca, mexe os tentáculos, solta bolhas e a concha brilha.
-   .feliz = pulinho + olhos sorrindo + brilhos; .hmm = inclina e faz "o".
+/* Nautilus.math: animações dos personagens (imagens de arte generativa + pálpebras em SVG; ver js/mascotes.js).
+   Calmo por padrão: flutua, pisca, balança os tentáculos e solta bolhas.
+   .feliz = pulinho + olhos sorrindo + brilhos; .hmm = inclina.
    Com animações desligadas (html.sem-movimento no jogo, html.parado na ementa) tudo fica parado. */
 .mascote { display: inline-block; line-height: 0; }
 .mascote .m-svg { width: 100%; height: auto; overflow: visible; }
 .mascote .m-svg * { transform-box: fill-box; }
 .mascote .m-corpo { transform-origin: 50% 60%; animation: m-flutua 5.2s ease-in-out infinite; }
-.mascote .m-sombra { transform-origin: 50% 50%; animation: m-sombra 5.2s ease-in-out infinite; }
-.mascote .m-olhos { transform-origin: 50% 50%; animation: m-pisca 6s infinite; }
-.mascote .m-pupila { animation: m-olha 9s ease-in-out infinite; }
-.mascote .m-t { transform-origin: 50% 0; animation: m-tentaculo 3.4s ease-in-out infinite; }
-.mascote .m-t2 { animation-delay: -.6s; } .mascote .m-t3 { animation-delay: -1.2s; }
-.mascote .m-t4 { animation-delay: -1.8s; } .mascote .m-t5 { animation-delay: -2.3s; animation-duration: 3s; }
-.mascote .m-t6 { animation-delay: -2.8s; animation-duration: 3.8s; }
+.mascote .m-tent { transform-origin: 46% 68%; animation: m-tentaculo 4.4s ease-in-out infinite; }
+.mascote .m-palpebra { opacity: 0; animation: m-pisca 6.4s linear infinite; }
 .mascote .m-b { transform-origin: 50% 50%; animation: m-bolha 4.6s ease-in infinite; opacity: 0; }
 .mascote .m-b2 { animation-delay: 1.5s; } .mascote .m-b3 { animation-delay: 3s; }
-.mascote .m-reflexo { animation: m-reflexo 7s ease-in-out infinite; }
-.mascote .m-anel { transform-origin: 50% 50%; animation: m-anel 6s ease-in-out infinite; }
-.mascote .m-lupa { transform-origin: 30% 80%; animation: m-lupa 4s ease-in-out infinite; }
-.mascote .m-feliz, .mascote .m-boca-o, .mascote .m-brilhos { opacity: 0; }
+.mascote .m-brilhos { opacity: 0; }
 .mascote .m-brilhos path { transform-origin: 50% 50%; }
-
-.mascote.m-axiom .m-corpo { animation-name: m-flutua-giro; animation-duration: 6s; }
-.mascote.m-delta .m-corpo { animation-name: m-balanca; animation-duration: 4.4s; transform-origin: 50% 90%; }
+.mascote.m-axiom .m-corpo { animation-name: m-paira; animation-duration: 6s; }
+.mascote.m-delta .m-corpo { animation-name: m-plana; animation-duration: 7s; }
 
 /* reações */
 .mascote.feliz .m-corpo { animation: m-pulo .7s cubic-bezier(.3, 1.6, .5, 1) 2; }
-.mascote.feliz .m-olhos { opacity: 0; animation: none; }
-.mascote.feliz .m-feliz { opacity: 1; }
+.mascote.feliz .m-palpebra { opacity: 1; animation: none; }
 .mascote.feliz .m-brilhos { opacity: 1; }
 .mascote.feliz .m-brilhos path { animation: m-cintila .9s ease-out 2; }
-.mascote.feliz .m-t { animation-duration: .7s; }
+.mascote.feliz .m-tent { animation-duration: .8s; }
 .mascote.hmm .m-corpo { animation: m-inclina .5s ease-out forwards; }
-.mascote.hmm .m-boca { opacity: 0; }
-.mascote.hmm .m-boca-o { opacity: 1; }
-.mascote.hmm .m-pupila { animation: none; transform: translate(2px, -2px); }
 
+@keyframes m-paira { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(-1.5%, -3%); } 65% { transform: translate(1%, 1.5%); } }
+@keyframes m-plana { 0%, 100% { transform: translateY(0) rotate(-2deg) scaleX(1); } 50% { transform: translateY(-5%) rotate(3deg) scaleX(.95); } }
+@keyframes m-pisca { 0%, 46%, 49%, 93%, 96%, 100% { opacity: 0; } 47%, 48%, 94%, 95% { opacity: 1; } }
+@keyframes m-tentaculo { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
 @keyframes m-flutua { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-6%) rotate(1.5deg); } }
-@keyframes m-flutua-giro { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-5%) rotate(3deg); } }
-@keyframes m-balanca { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-@keyframes m-sombra { 0%, 100% { transform: scaleX(1); opacity: .18; } 50% { transform: scaleX(.8); opacity: .1; } }
-@keyframes m-pisca { 0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); } 46%, 94% { transform: scaleY(.08); } }
-@keyframes m-olha { 0%, 30%, 100% { transform: translate(0, 0); } 40%, 60% { transform: translate(-1.5px, 1px); } 70%, 85% { transform: translate(1.5px, -.5px); } }
-@keyframes m-tentaculo { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
 @keyframes m-bolha { 0% { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-260%) scale(1.1); opacity: 0; } }
-@keyframes m-reflexo { 0%, 55% { transform: translateX(-60px); opacity: 0; } 65% { opacity: 1; } 85%, 100% { transform: translateX(170px); opacity: 0; } }
-@keyframes m-anel { 0%, 100% { transform: rotate(-6deg) scaleY(1); } 50% { transform: rotate(6deg) scaleY(.7); } }
-@keyframes m-lupa { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
 @keyframes m-pulo { 0% { transform: translateY(0) scale(1); } 35% { transform: translateY(-14%) scale(1.04, .97); } 70% { transform: translateY(2%) scale(.98, 1.03); } 100% { transform: translateY(0) scale(1); } }
 @keyframes m-inclina { to { transform: rotate(-9deg) translateX(-2%); } }
 @keyframes m-cintila { 0% { transform: scale(0) rotate(0); } 60% { transform: scale(1.3) rotate(45deg); } 100% { transform: scale(1) rotate(90deg); } }
@@ -54,4 +36,3 @@
 /* animações desligadas: um quadro parado e bonito */
 html.sem-movimento .mascote *, html.parado .mascote * { animation: none !important; }
 html.sem-movimento .mascote .m-b, html.parado .mascote .m-b { opacity: .7; }
-html.sem-movimento .mascote .m-reflexo, html.parado .mascote .m-reflexo { opacity: 0; }
