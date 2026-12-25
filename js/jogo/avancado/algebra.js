@@ -151,6 +151,7 @@ export function ler(texto, { vars = [], exib = false } = {}) {
     }
     if (f.t === 'id') return identificador(f.s);
     if (f.t === ')') throw new Erro('Há um parêntese fechando sem abrir.', 'A parenthesis closes without opening.');
+    if (exib && f.t === 'sep' && f.s === '…') return { t: 'cte', n: '…', v: NaN };
     if (f.t === 'sep') throw new Erro(`Falta algo antes de “${f.s}”.`, `Something is missing before “${f.s}”.`);
     throw new Erro(`Falta algo antes de “${f.t}”.`, `Something is missing before “${f.t}”.`);
   }
@@ -160,7 +161,7 @@ export function ler(texto, { vars = [], exib = false } = {}) {
     if (exib && SO_TEXTO.has(min) && ve('(')) return { t: 'esp', n: min, args: argumentos() };
     const fn = FUNCOES[min];
     if (fn && !(min === 'c' && !ve('(')) && !(exib && nome === 'c')) {
-      if (fn === 'C') { const args = argumentos(); if (args.length !== 2) throw new Erro('C pede dois números: C(n; k).', 'C needs two numbers: C(n; k).'); return { t: 'fn', n: 'C', args }; }
+      if (fn === 'C') { const args = argumentos(); if (args.length !== 2 && exib) return { t: 'op', o: '*', imp: true, a: { t: 'var', n: nome }, b: { t: 'par', a: args[0] } }; if (args.length !== 2) throw new Erro('C pede dois números: C(n; k).', 'C needs two numbers: C(n; k).'); return { t: 'fn', n: 'C', args }; }
       if (ve('^') && !exib) throw new Erro(`Escreva a potência por fora: (${nome}(x))^2.`, `Write the power outside: (${nome}(x))^2.`);
       if (ve('(')) { const args = argumentos(); if (args.length !== 1) throw new Erro(`${nome} pede um valor só.`, `${nome} takes a single value.`); return { t: 'fn', n: fn, args }; }
       if (!comecaFator() && !ve('-')) throw new Erro(`Falta o valor dentro de ${nome}.`, `The value inside ${nome} is missing.`);

@@ -21,7 +21,7 @@ function no(a) {
   switch (a.t) {
     case 'num': return nu(a.s);
     case 'txt': return m('mtext', null, a.s);
-    case 'var': return mi(PALAVRAS[a.n]?.[idioma] || a.n);
+    case 'var': if (a.n === 'mod') return mo('mod', { lspace: '0.3em', rspace: '0.3em' }); return mi(PALAVRAS[a.n]?.[idioma] || a.n);
     case 'cte': return mi(a.n);
     case 'par': return paren(no(a.a));
     case 'chaves': return m('mrow', null, mo('{'), no(a.a), mo('}'));
@@ -70,15 +70,17 @@ export function formula(texto, lang, bloco = false) {
   catch (e) { throw new Error(`fórmula do conteúdo com erro: ${texto} (${e.msg?.pt || e.message})`); }
 }
 
+// no texto corrido em português, 0.5 aparece como 0,5
+export const numeros = (s, lang) => (lang === 'en' ? s : s.replace(/(\d)\.(?=\d)/g, '$1,'));
 // Texto rico: $fórmula$, $$fórmula em destaque$$ e **negrito**. Devolve nós prontos para o h().
 export function rico(texto, lang) {
   return String(texto ?? '').split(/(\$\$[^$]+\$\$|\$[^$]+\$|\*\*[^*]+\*\*|`[^`]+`)/).filter(Boolean).map(p => {
     if (p.startsWith('$$')) { const d = document.createElement('span'); d.className = 'f-bloco'; d.append(formula(p.slice(2, -2), lang, true)); return d; }
     if (p.startsWith('$')) return formula(p.slice(1, -1), lang);
-    if (p.startsWith('**')) { const b = document.createElement('b'); b.textContent = p.slice(2, -2); return b; }
+    if (p.startsWith('**')) { const b = document.createElement('b'); b.textContent = numeros(p.slice(2, -2), lang); return b; }
     if (p.startsWith('`')) { const c = document.createElement('code'); c.textContent = p.slice(1, -1); return c; }
-    return document.createTextNode(p);
+    return document.createTextNode(numeros(p, lang));
   });
 }
 // Para avisos falados e títulos: a fórmula em texto corrido
-export const corrido = texto => String(texto ?? '').replace(/\$+([^$]+)\$+/g, (_, f) => f.replace(/\*/g, '·').replace(/-/g, '−')).replace(/\*\*|`/g, '');
+export const corrido = (texto, lang = 'en') => numeros(String(texto ?? ''), lang).replace(/\$+([^$]+)\$+/g, (_, f) => f.replace(/\*/g, '·').replace(/-/g, '−')).replace(/\*\*|`/g, '');
