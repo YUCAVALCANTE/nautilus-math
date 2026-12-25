@@ -1,0 +1,84 @@
+// Nautilus.math · nível avançado: fórmulas na tela em MathML nativo (o navegador desenha e o leitor de tela lê a conta).
+// Nos textos do curso, o que está entre cifrões é fórmula: "a inclinação é $f'(x) = 2x$". A gramática é a mesma das
+// respostas (algebra.js), então a leitura do que a pessoa digitou sai desenhada do mesmo jeito.
+import { ler } from './algebra.js';
+
+const NS = 'http://www.w3.org/1998/Math/MathML';
+const m = (tag, attrs, ...f) => { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v); for (const x of f.flat()) if (x != null) el.append(x); return el; };
+const mo = (s, a) => m('mo', a, s);
+const mi = s => m('mi', [...s].length > 1 ? { mathvariant: 'normal' } : null, s);
+const NOME = { sin: 'sen', cos: 'cos', tan: 'tan', exp: 'exp', ln: 'ln', log2: 'log', log10: 'log', det: 'det' };
+const PALAVRAS = { sen: { en: 'sin' }, mod: { en: 'mod' } };
+let idioma = 'pt';
+
+const nu = s => m('mn', null, idioma === 'en' ? s : s.replace('.', ','));
+const semPar = a => (a.t === 'par' ? a.a : a);
+const paren = x => m('mrow', null, mo('('), x, mo(')'));
+const forca = a => (a.t === 'op' ? { '+': 1, '-': 1, '*': 2, '/': 3, '^': 4 }[a.o] : a.t === 'neg' ? 1 : a.t === 'seq' ? 0 : 5);
+const dentro = (a, min) => (forca(a) < min ? paren(no(a)) : no(a));
+
+function no(a) {
+  switch (a.t) {
+    case 'num': return nu(a.s);
+    case 'txt': return m('mtext', null, a.s);
+    case 'var': return mi(PALAVRAS[a.n]?.[idioma] || a.n);
+    case 'cte': return mi(a.n);
+    case 'par': return paren(no(a.a));
+    case 'chaves': return m('mrow', null, mo('{'), no(a.a), mo('}'));
+    case 'neg': return m('mrow', null, mo('−', { form: 'prefix' }), dentro(a.a, 2));
+    case 'fat': return m('mrow', null, dentro(a.a, 5), mo('!', { form: 'postfix' }));
+    case 'pct': return m('mrow', null, no(a.a), mo('%', { form: 'postfix' }));
+    case 'linha': return m('msup', null, no(a.a), mo('′'));
+    case 'sub': return m('msub', null, no(a.a), no(a.b));
+    case 'seq': return m('mrow', null, a.itens.map(x => (x.t === 'sep' ? mo(x.s, x.s === ',' ? { separator: 'true' } : null) : no(x))));
+    case 'mat': return m('mrow', null, mo('['), m('mtable', null, a.linhas.map(l => m('mtr', null, l.map(c => m('mtd', null, no(c)))))), mo(']'));
+    case 'fn':
+      if (a.n === 'sqrt') return m('msqrt', null, no(semPar(a.args[0])));
+      if (a.n === 'abs') return m('mrow', null, mo('|', { form: 'prefix' }), no(semPar(a.args[0])), mo('|', { form: 'postfix' }));
+      if (a.n === 'ceil') return m('mrow', null, mo('⌈'), no(semPar(a.args[0])), mo('⌉'));
+      if (a.n === 'floor') return m('mrow', null, mo('⌊'), no(semPar(a.args[0])), mo('⌋'));
+      if (a.n === 'C') return m('mrow', null, mo('('), m('mfrac', { linethickness: '0' }, no(a.args[0]), no(a.args[1])), mo(')'));
+      if (a.n === 'exp') return m('msup', null, mi('e'), no(semPar(a.args[0])));
+      { const nome = a.n === 'sin' && idioma === 'en' ? 'sin' : NOME[a.n], base = { log2: '2', log10: '10' }[a.n];
+        return m('mrow', null, base ? m('msub', null, mi(nome), nu(base)) : mi(nome), mo('\u2061'), paren(no(semPar(a.args[0])))); }
+    case 'esp': {
+      const [x, y, z, w] = a.args.map(no);
+      if (a.n === 'soma') return m('mrow', null, m('munderover', null, mo('∑'), x, y), z);
+      if (a.n === 'int') return m('mrow', null, m('msubsup', null, mo('∫'), x, y), z, m('mspace', { width: '0.17em' }), mi('d'), w);
+      if (a.n === 'lim') return m('mrow', null, m('munder', null, mo('lim'), x), y);
+      if (a.n === 'vec') return m('mover', { accent: 'true' }, x, mo('→'));
+      if (a.n === 'antes') return m('mmultiscripts', null, y, m('mprescripts'), x, m('none'));
+      return m('mover', { accent: 'true' }, x, mo('^'));
+    }
+    case 'op': {
+      const { o, a: x, b: y } = a;
+      if (o === '/') return m('mfrac', null, no(semPar(x)), no(semPar(y)));
+      if (o === '^') return m('msup', null, x.t === 'fn' && x.n !== 'C' ? paren(no(x)) : dentro(x, 5), no(semPar(y)));
+      if (o === '*') return m('mrow', null, dentro(x, 2), mo(a.imp ? '\u2062' : '·'), y.t === 'neg' ? paren(no(y)) : dentro(y, 2));
+      return m('mrow', null, no(x), mo(o === '-' ? '−' : '+', { form: 'infix' }), o === '-' ? dentro(y, 2) : y.t === 'neg' ? paren(no(y)) : no(y));
+    }
+    default: return m('mtext', null, '?');
+  }
+}
+
+export function daArvore(arv, lang, bloco = false) {
+  idioma = lang;
+  return m('math', bloco ? { display: 'block' } : null, no(arv));
+}
+export function formula(texto, lang, bloco = false) {
+  try { return daArvore(ler(texto, { exib: true }), lang, bloco); }
+  catch (e) { throw new Error(`fórmula do conteúdo com erro: ${texto} (${e.msg?.pt || e.message})`); }
+}
+
+// Texto rico: $fórmula$, $$fórmula em destaque$$ e **negrito**. Devolve nós prontos para o h().
+export function rico(texto, lang) {
+  return String(texto ?? '').split(/(\$\$[^$]+\$\$|\$[^$]+\$|\*\*[^*]+\*\*|`[^`]+`)/).filter(Boolean).map(p => {
+    if (p.startsWith('$$')) { const d = document.createElement('span'); d.className = 'f-bloco'; d.append(formula(p.slice(2, -2), lang, true)); return d; }
+    if (p.startsWith('$')) return formula(p.slice(1, -1), lang);
+    if (p.startsWith('**')) { const b = document.createElement('b'); b.textContent = p.slice(2, -2); return b; }
+    if (p.startsWith('`')) { const c = document.createElement('code'); c.textContent = p.slice(1, -1); return c; }
+    return document.createTextNode(p);
+  });
+}
+// Para avisos falados e títulos: a fórmula em texto corrido
+export const corrido = texto => String(texto ?? '').replace(/\$+([^$]+)\$+/g, (_, f) => f.replace(/\*/g, '·').replace(/-/g, '−')).replace(/\*\*|`/g, '');
