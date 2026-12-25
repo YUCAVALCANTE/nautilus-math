@@ -154,7 +154,7 @@ body[data-estrato="7"] .oc-mundo { background-image: url(../img/generativa/estra
 .av-missao .btn.primario { background: radial-gradient(circle at 30% 25%, #f6dd9c, #c9a15a 55%, #a57d3a); color: #1b2d49; }
 /* no nível avançado o botão clareia em vez de descer: com o ponteiro na borda, descer o tirava de baixo do ponteiro e ele tremia */
 .av-missao .btn.primario:hover { transform: none; filter: brightness(1.08); }
-.av-dicas { list-style: none; counter-reset: d; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.av-dicas { list-style: none; counter-reset: d; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .av-dicas li { counter-increment: d; padding: 2px 0 2px 18px; border-left: 3px solid var(--mar); } .av-dicas li::before { content: counter(d) ". "; font-weight: 700; color: var(--mar-claro); }
 .av-ja { color: #ffe3a1; font-weight: 700; margin: 18px 0 0; }
 .av-gabarito { padding-left: 1.3em; margin: 6px 0; } .retorno math { color: inherit; }

@@ -83,5 +83,5 @@ node testes/acessibilidade.mjs http://localhost:8000/
 - Todo campo tem rótulo, e o retorno de cada tentativa é anunciado. O campo errado recebe `aria-invalid` e o foco. A leitura do que foi digitado ("Li: …") fica ligada ao campo.
 - Nada depende de arrastar: o escalonamento usa listas e botões, a prova se monta com botões de subir, descer e tirar, e as réguas aceitam as setas. Um exercício inteiro é resolvido só com o teclado nos testes.
 - Cada figura tem uma descrição em texto. Os fósseis são decorativos; o estado de cada missão ("2 de 6 exercícios", "Abre quando você acender…") está escrito ao lado.
-- Conta comprida quebra a linha no sinal de igual, para não criar rolagem lateral em 320 px.
+- Conta comprida quebra a linha no sinal de igual ou entre parcelas e, se ainda não couber com a fonte do aparelho, encolhe até caber. Não há rolagem lateral em 320 px.
 - `testes/avancado.e2e.mjs` audita 205 telas em cada tamanho (computador, celular e 320 px): todas as páginas das 14 missões, com e sem resposta, dicas e consulta abertas, e quatro com alto contraste e texto maior. Resultado: 0 problemas. Falta, como no resto do jogo, o teste com pessoas que usam leitor de tela.

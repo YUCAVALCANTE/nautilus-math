@@ -8,7 +8,7 @@ import { ordemNaTela } from '../ordem.js';
 import * as E from '../estado.js';
 import { ler } from './algebra.js';
 import * as K from './conferir.js';
-import { rico, corrido, daArvore, numeros } from './formula.js';
+import { rico, corrido, daArvore, numeros, caberNaLinha } from './formula.js';
 import { desenhar, figura } from './figura.js';
 import { fossil, fracao, seguinte } from './parede.js';
 import { CAMADAS, FOSSEIS } from '../../../conteudo/avancado/indice.js';
@@ -310,5 +310,12 @@ export async function abrirAvancada(C, id, pagina, montar) {
   }
   ir(atual, false);
   montar(artigo);
-  return guardar;
+  // dicas, retornos e consultas abertas também trazem fórmulas; e o celular pode virar de lado
+  const ajustar = () => { vez = 0; caberNaLinha(artigo); };
+  let vez = 0; const marcar = () => { vez ||= requestAnimationFrame(ajustar); };
+  const olho = new MutationObserver(marcar), regua = new ResizeObserver(marcar);
+  olho.observe(artigo, { childList: true, subtree: true }); regua.observe(artigo);
+  artigo.addEventListener('toggle', marcar, true); document.fonts?.ready.then(marcar);
+  ajustar();
+  return () => { guardar(); olho.disconnect(); regua.disconnect(); cancelAnimationFrame(vez); };
 }

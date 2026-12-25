@@ -100,5 +100,17 @@ export function rico(texto, lang) {
     return document.createTextNode(numeros(p, lang));
   });
 }
+// A largura de uma fórmula depende da fonte que o aparelho tem. A que ainda não couber na linha encolhe até caber.
+export function caberNaLinha(raiz) {
+  const larga = [];
+  for (const el of raiz.querySelectorAll('math')) {
+    if (el.style.fontSize) el.style.fontSize = '';
+    const caixa = el.closest('.f-bloco, p, li, h2, h3, legend, label, button, td, th');
+    if (!caixa || el.closest('.av-rola, .av-previa')) continue;
+    const c = getComputedStyle(caixa), cabe = caixa.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight), w = caixa.classList.contains('f-bloco') ? caixa.scrollWidth : el.getBoundingClientRect().width;
+    if (cabe > 0 && w > cabe) larga.push([el, parseFloat(getComputedStyle(el).fontSize) * cabe / w * .97]);
+  }
+  for (const [el, px] of larga) el.style.fontSize = `${px.toFixed(2)}px`;
+}
 // Para avisos falados e títulos: a fórmula em texto corrido
 export const corrido = (texto, lang = 'en') => numeros(String(texto ?? ''), lang).replace(/\$+([^$]+)\$+/g, (_, f) => f.replace(/\*/g, '·').replace(/-/g, '−')).replace(/\*\*|`/g, '');
