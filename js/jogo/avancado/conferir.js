@@ -124,6 +124,7 @@ export const provaCerta = pr => { const l = pr.linhas.filter(x => !x.falsa && !x
 // resp: { campo: texto | [textos], ops: [...], prova: [...], op: índice da escolha }
 export function corrigir(ex, p, resp) {
   if (ex.tipo === 'escolha') { const o = resolve(ex.opcoes, p)[resp.op]; return o?.ok ? { ok: true, fb: o.fb, campos: {} } : { ok: false, fb: o?.fb || GENERICO, campos: {}, motivo: `escolha:${resp.op}` }; }
+  if (ex.tipo === 'relatorio') return corrigirRelatorio(ex, p, resp);
   const marcas = {};
   if (ex.linhas) {
     const L = resolve(ex.linhas, p);
@@ -156,9 +157,27 @@ export function corrigir(ex, p, resp) {
   return { ok: true, campos: marcas };
 }
 
+// ---------- relatório ----------
+// O texto é livre. O que se confere são os números: cada campo pede que certos valores do caso da pessoa estejam lá.
+export const numerosDe = s => (String(s ?? '').match(/-?\d+(?:[.,]\d+)?/g) || []).map(x => Number(x.replace(',', '.')));
+function corrigirRelatorio(ex, p, resp) {
+  const marcas = {};
+  for (const c of camposDe(ex, p)) {
+    const t = String(resp[c.id] ?? '').trim(), palavras = new Set(normaliza(t).match(/\p{L}{3,}/gu) || []);
+    marcas[c.id] = false;
+    if (palavras.size < 12) return { ok: false, campo: c.id, campos: marcas, motivo: `curto:${c.id}`, fb: B('Está curto demais para convencer alguém. Escreva pelo menos duas frases com as suas palavras.', 'That is too short to convince anyone. Write at least two sentences in your own words.') };
+    const f = c.exige?.(p, numerosDe(t));
+    if (f) return { ok: false, campo: c.id, campos: marcas, motivo: `numeros:${c.id}`, fb: f };
+    marcas[c.id] = true;
+  }
+  return { ok: true, campos: marcas };
+}
+
 // ---------- sorteio ----------
 // Refaz o sorteio quando um erro típico dá, por acaso, o mesmo valor da resposta: aí o retorno enganaria.
+// `dados`: sorteio comum a vários exercícios (o projeto usa a mesma tabela do começo ao fim).
 export function sortear(ex, semente, rodada = 0) {
+  if (ex.dados) return { ...sortear(ex.dados, semente, 0), ...(ex.gerar ? sortear({ id: ex.id, gerar: ex.gerar }, semente, rodada) : {}) };
   if (!ex.gerar) return {};
   for (let k = 0; k < 400; k++) {
     const p = ex.gerar(sorteador(`${semente}:${ex.id}:${rodada}:${k}`));
@@ -170,7 +189,7 @@ const escrito = (c, v) => (c.t === 'vet' || c.t === 'mat' ? comoLista(v).map(tex
 export const texto = v => (typeof v === 'number' ? (Number.isInteger(v) ? String(v) : String(Number(v.toPrecision(15)))) : String(v));
 function semColisao(ex, p) {
   const erros = ex.erros?.(p) || [], certo = ex.certo?.(p) || {};
-  return camposDe(ex, p).every(c => {
+  return ex.tipo === 'relatorio' || camposDe(ex, p).every(c => {
     const seus = erros.filter(e => e.c === c.id);
     return seus.every((e, i) => {
       let l; try { l = lerCampo(c, escrito(c, e.v)); } catch { return false; }
@@ -182,6 +201,7 @@ function semColisao(ex, p) {
 export function respostaCerta(ex, p) {
   if (ex.tipo === 'escolha') return { op: resolve(ex.opcoes, p).findIndex(o => o.ok) };
   const certo = ex.certo?.(p) || {}, r = {};
+  if (ex.tipo === 'relatorio') return { ...certo };
   for (const c of camposDe(ex, p)) r[c.id] = c.id in certo ? escrito(c, certo[c.id]) : c.t === 'regua' ? String(c.inicio) : '';
   if (ex.linhas) r.ops = escalonar(resolve(ex.linhas, p));
   if (ex.prova) r.prova = provaCerta(resolve(ex.prova, p));

@@ -43,6 +43,7 @@ function no(a) {
         return m('mrow', null, base ? m('msub', null, mi(nome), nu(base)) : mi(nome), mo('\u2061'), paren(no(semPar(a.args[0])))); }
     case 'esp': {
       const [x, y, z, w] = a.args.map(no);
+      if (a.n === 'soma' && !a.args[0].itens?.length && a.args[0].t === 'seq') return m('mrow', null, mo('∑'), z);
       if (a.n === 'soma') return m('mrow', null, m('munderover', null, mo('∑'), x, y), z);
       if (a.n === 'int') return m('mrow', null, m('msubsup', null, mo('∫'), x, y), z, m('mspace', { width: '0.17em' }), mi('d'), w);
       if (a.n === 'lim') return m('mrow', null, m('munder', null, mo('lim'), x), y);
