@@ -16,6 +16,9 @@ import { CAMADAS, FOSSEIS } from '../../../conteudo/avancado/indice.js';
 const R = b => rico(tx(b), getLang());
 const resolve = (x, p) => (typeof x === 'function' ? x(p) : x);
 const fecharCaixa = (rotulo, ...f) => h('details', { class: 'av-rever' }, h('summary', {}, rotulo), ...f);
+// fórmula em rótulo não vira nome para o leitor de tela em todo navegador: nesses casos o nome vai por escrito
+const nomeDe = b => (tx(b).includes('$') ? corrido(tx(b), getLang()) : null);
+const falado = b => (nomeDe(b) ? [h('span', { 'aria-hidden': 'true' }, R(b)), h('span', { class: 'visualmente-oculto' }, nomeDe(b))] : R(b));
 const letras = v => v.map(x => String(x)).join(', ');
 const AJUDA = {
   num: () => L('Um número. Fração, raiz e potência valem: 3/4, sqrt(2), 2^10.', 'A number. Fractions, roots and powers count: 3/4, sqrt(2), 2^10.'),
@@ -55,25 +58,25 @@ function campo(c, valor, aoMudar, uid) {
   if (c.t === 'op') {
     const nome = `${uid}-${c.id}`, ins = [];
     const caixa = h('fieldset', { class: 'av-campo av-op largo', 'data-campo': c.id }, h('legend', { class: 'av-rot' }, R(c.rot)), ordemNaTela(c.ops).map(i => {
-      const e = h('input', { type: 'radio', name: nome, value: c.ops[i][0], checked: valor === c.ops[i][0], onchange: aoMudar }); ins.push(e);
+      const e = h('input', { type: 'radio', 'aria-label': nomeDe(c.ops[i][1]), name: nome, value: c.ops[i][0], checked: valor === c.ops[i][0], onchange: aoMudar }); ins.push(e);
       return h('label', { 'data-op': i }, e, h('span', {}, R(c.ops[i][1])));
     }));
     return { el: caixa, valor: () => ins.find(e => e.checked)?.value || '', foco: ins[0], marcar: ok => caixa.classList.toggle('errado', ok === false) };
   }
   if (c.t === 'regua') {
-    const saida = h('output', { class: 'av-regua-v' }), e = h('input', { type: 'range', class: 'av-regua', min: c.min, max: c.max, step: c.passo, id: `${uid}-${c.id}` });
+    const saida = h('output', { class: 'av-regua-v' }), e = h('input', { type: 'range', class: 'av-regua', min: c.min, max: c.max, step: c.passo, 'aria-label': nomeDe(c.rot), id: `${uid}-${c.id}` });
     e.value = valor === undefined || valor === '' ? c.inicio : valor;
     const diz = () => { const t = numeros(e.value, getLang()) + (c.sufixo || ''); saida.textContent = t; e.setAttribute('aria-valuetext', t); };
     diz(); e.addEventListener('input', () => { diz(); aoMudar(); });
     return { el: h('div', { class: 'av-campo largo', 'data-campo': c.id }, h('label', { class: 'av-rot', for: e.id }, R(c.rot)), h('div', { class: 'av-regua-l' }, e, saida)), valor: () => e.value, foco: e, marcar() {} };
   }
   if (c.t === 'area') {
-    const id = `${uid}-${c.id}`, e = h('textarea', { id, class: 'av-area', rows: 4, maxlength: 1500, 'aria-describedby': c.ajuda ? `${id}-a` : null });
+    const id = `${uid}-${c.id}`, e = h('textarea', { id, class: 'av-area', rows: 4, maxlength: 1500, 'aria-label': nomeDe(c.rot), 'aria-describedby': c.ajuda ? `${id}-a` : null });
     e.value = valor ?? ''; e.addEventListener('input', aoMudar);
     return { el: h('div', { class: 'av-campo largo', 'data-campo': c.id }, h('label', { class: 'av-rot', for: id }, R(c.rot)), c.ajuda ? h('p', { class: 'av-ajuda', id: `${id}-a` }, R(c.ajuda)) : null, e), valor: () => e.value, foco: e, marcar: ok => (ok === false ? e.setAttribute('aria-invalid', 'true') : e.removeAttribute('aria-invalid')) };
   }
   // num, expr, int, conj, txt: uma linha de texto, com a leitura da conta desenhada embaixo
-  const id = `${uid}-${c.id}`, e = entrada(valor, null, c.t === 'num' ? '' : 'longo'); e.id = id; e.dataset.t = c.t;
+  const id = `${uid}-${c.id}`, e = entrada(valor, c.rot ? nomeDe(c.rot) : null, c.t === 'num' ? '' : 'longo'); e.id = id; e.dataset.t = c.t;
   if (c.vars) e.dataset.vars = c.vars.join('');
   const previa = h('span', { class: 'av-previa', id: `${id}-p` });
   e.setAttribute('aria-describedby', previa.id);
@@ -127,7 +130,7 @@ function montador(pr, r0, aoMudar) {
   const banco = h('ul', { class: 'pv-banco' }), prova = h('ol', { class: 'pv-prova' });
   const caixa = h('div', { class: 'av-prova' }, h('div', {}, h('h3', {}, L('Linhas disponíveis', 'Available lines')), banco), h('div', {}, h('h3', {}, L('Sua prova', 'Your proof')), prova));
   function pintar(foco) {
-    banco.replaceChildren(...ordem.map(i => pr.linhas[i]).filter(l => !r.some(x => x[0] === l.id)).map(l => h('li', {}, h('button', { type: 'button', class: 'pv-linha', 'data-linha': l.id, onclick: () => { r.push([l.id, '']); som.encaixe(); pintar(`r-${l.id}`); aoMudar(); } }, R(l.tx)))));
+    banco.replaceChildren(...ordem.map(i => pr.linhas[i]).filter(l => !r.some(x => x[0] === l.id)).map(l => h('li', {}, h('button', { type: 'button', class: 'pv-linha', 'data-linha': l.id, onclick: () => { r.push([l.id, '']); som.encaixe(); pintar(`r-${l.id}`); aoMudar(); } }, falado(l.tx)))));
     prova.replaceChildren(...(r.length ? r.map(([id, z], k) => {
       const texto = corrido(tx(por[id].tx), getLang());
       const mover = (d, s, rot) => h('button', { type: 'button', class: 'pv-b', 'data-foco': `${d}-${id}`, disabled: k + d < 0 || k + d >= r.length, 'aria-label': `${rot}: ${texto}`, onclick: () => { [r[k], r[k + d]] = [r[k + d], r[k]]; pintar(`${d}-${id}`); aoMudar(); } }, s);
@@ -232,7 +235,7 @@ export async function abrirAvancada(C, id, pagina, montar) {
     const teclado = h('div', { class: 'av-teclas', role: 'group', 'aria-label': L('Símbolos para o campo em uso', 'Symbols for the current field'), hidden: true });
     let foco = null;
     const form = h('form', { class: 'av-form', novalidate: true, onsubmit: e => { e.preventDefault(); corrigir(); } },
-      linhas?.el, prova?.el, h('div', { class: 'av-campos' }, lista.filter(c => !naTabela.has(c.id)).map(c => U[c.id].el)), teclado,
+      t ? tabela(t, U) : null, linhas?.el, prova?.el, h('div', { class: 'av-campos' }, lista.filter(c => !naTabela.has(c.id)).map(c => U[c.id].el)), teclado,
       tipos.length ? h('p', { class: 'av-ajuda' }, tipos.map((q, i) => [i ? h('br') : null, AJUDA[q](lista.find(c => c.t === q) || {})])) : null,
       h('div', { class: 'av-botoes' }, conferir, h('button', { type: 'button', class: 'btn alt av-dica', onclick: dar }, ''), podeSortear ? h('button', { type: 'button', class: 'btn alt av-outros', onclick: () => sortearOutro() }, L('Outros números', 'Other numbers')) : null));
     form.addEventListener('focusin', e => {
@@ -284,7 +287,7 @@ export async function abrirAvancada(C, id, pagina, montar) {
     const lateral = fig ? null : fossil(id, fracao(id), 'av-grande');
     return h('section', { class: `av-ex${fig ? ' com-fig' : ''}` },
       h('div', { class: 'av-enunciado' }, h('p', { class: 'sobre' }, L(`Exercício ${n + 1} de ${exs.length}`, `Exercise ${n + 1} of ${exs.length}`)), h('h2', { tabindex: '-1' }, R(ex.titulo)), h('p', { class: 'av-pedido' }, R(ex.pedido(p)))),
-      h('div', { class: 'av-mesa' }, t ? tabela(t, U) : null, form, pistas, saida, depois),
+      h('div', { class: 'av-mesa' }, form, pistas, saida, depois),
       h('aside', { class: 'av-lado', 'aria-label': L('Figura e consulta', 'Figure and reference') }, fig ? h('div', { class: 'av-vidro' }, fig) : lateral,
         fecharCaixa(L('Rever a ideia', 'Review the idea'), textoIdeia()), fecharCaixa(L('Rever o exemplo resolvido', 'Review the worked example'), h('p', {}, h('b', {}, R(m.exemplo.titulo))), textoExemplo())));
   }

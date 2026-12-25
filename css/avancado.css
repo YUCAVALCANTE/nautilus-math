@@ -99,7 +99,7 @@ body[data-estrato="7"] .oc-mundo { background-image: url(../img/generativa/estra
 .av-trilho button[aria-current] { background: var(--latao-claro); color: #1b2d49; border-color: #fff3cf; box-shadow: 0 0 0 3px rgba(241,212,142,.35); }
 .av-missao h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); margin: 0 0 12px; }
 .av-missao h3 { font-size: 1.35rem; margin: 22px 0 4px; }
-.av-missao math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "DejaVu Math TeX Gyre", "Libertinus Math", math, serif; font-size: 1.14em; }
+.av-missao math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "DejaVu Math TeX Gyre", "Libertinus Math", math, serif; font-size: 1.14em; margin: 0 .06em; }
 /* letras em itálico e números da mesma família, com ou sem fonte matemática instalada; os colchetes da matriz são bordas */
 .av-missao mi { text-transform: none; font-style: italic; font-family: "STIX Two Text", Cambria, "Times New Roman", serif; } .av-missao mi[mathvariant] { font-style: normal; }
 .f-mat { border: solid currentColor; border-width: 0 1.5px; border-radius: 7px; padding: 1px 4px; margin: 0 .2em; vertical-align: middle; } .f-mat mtd { padding: .16em .42em; }
@@ -113,7 +113,7 @@ body[data-estrato="7"] .oc-mundo { background-image: url(../img/generativa/estra
 .av-voz.fala { align-items: flex-start; gap: 20px; margin: 0 0 20px; }
 .av-voz > .retrato-svg { width: 170px; height: 150px; }
 .av-voz .fala-balao { flex: 1; padding: 18px 24px; } .av-voz .fala-balao p + p:not(.fala-quem + p) { margin-top: .9em; }
-.av-passos { counter-reset: p; list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 16px; }
+.av-passos { counter-reset: p; list-style: none; padding: 0; margin: 0 0 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .av-passos li { counter-increment: p; position: relative; padding-left: 52px; }
 .av-passos li::before { content: counter(p); position: absolute; left: 0; top: -2px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; font: 600 1.1rem var(--serifa); color: #1b2d49; background: radial-gradient(circle at 35% 30%, #fff, #f6ead6 45%, #dcc7bd); }
 .av-passos li:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 38px; bottom: -12px; width: 2px; background: rgba(241,212,142,.4); }
@@ -127,7 +127,7 @@ body[data-estrato="7"] .oc-mundo { background-image: url(../img/generativa/estra
 .av-tabela th, .av-tabela td { padding: 9px 14px; border-bottom: 1px solid rgba(241,212,142,.3); text-align: right; white-space: nowrap; }
 .av-tabela th:first-child { text-align: left; } .av-tabela thead th { font-size: .88rem; color: #f0dfb8; border-bottom-color: rgba(241,212,142,.7); } .av-tabela tbody th { font-weight: 600; }
 .av-campos { display: flex; flex-wrap: wrap; gap: 18px 24px; align-items: flex-start; }
-.av-campo { display: grid; gap: 6px; min-width: 0; align-content: start; border: 0; margin: 0; padding: 0; flex: 0 1 200px; }
+.av-campo { display: grid; gap: 6px; min-width: 0; align-content: start; border: 0; margin: 0; padding: 0; flex: 0 1 240px; }
 .av-campo.medio { flex: 1 1 300px; max-width: 460px; } .av-campo.largo { flex: 1 1 100%; }
 .av-rot { font-weight: 600; line-height: 1.4; padding: 0; }
 .av-in, .av-op-linha select, .pv-prova select, .av-area { font: 500 1.05rem var(--mono); color: #1b2d49; background: #fbf4e6; border: 2px solid #b48a45; border-radius: 12px; padding: 9px 12px; min-height: 46px; width: 100%; min-width: 0; }
@@ -151,6 +151,8 @@ body[data-estrato="7"] .oc-mundo { background-image: url(../img/generativa/estra
 .av-teclas button { min-width: 42px; min-height: 38px; border-radius: 10px; border: 1px solid rgba(241,212,142,.55); background: rgba(10,22,42,.85); color: #fff3cf; font: 600 1.02rem var(--mono); cursor: pointer; }
 .av-botoes, .av-depois { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 0; } .av-depois:empty { display: none; }
 .av-missao .btn.primario { background: radial-gradient(circle at 30% 25%, #f6dd9c, #c9a15a 55%, #a57d3a); color: #1b2d49; }
+/* no nível avançado o botão clareia em vez de descer: com o ponteiro na borda, descer o tirava de baixo do ponteiro e ele tremia */
+.av-missao .btn.primario:hover { transform: none; filter: brightness(1.08); }
 .av-dicas { list-style: none; counter-reset: d; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
 .av-dicas li { counter-increment: d; padding: 2px 0 2px 18px; border-left: 3px solid var(--mar); } .av-dicas li::before { content: counter(d) ". "; font-weight: 700; color: var(--mar-claro); }
 .av-ja { color: #ffe3a1; font-weight: 700; margin: 18px 0 0; }

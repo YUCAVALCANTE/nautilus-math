@@ -74,11 +74,23 @@ export function formula(texto, lang, bloco = false) {
 
 // no texto corrido em português, 0.5 aparece como 0,5
 export const numeros = (s, lang) => (lang === 'en' ? s : s.replace(/(\d)\.(?=\d)/g, '$1,'));
+// O navegador não quebra linha dentro de uma fórmula. Uma conta comprida vira pedaços, um por sinal de igual, e no celular
+// ela desce para a linha seguinte em vez de vazar da tela.
+function emPedacos(f, lang) {
+  if (f.length < 24 && (f.match(/\[/g) || []).length < 2) return formula(f, lang);
+  const ps = ['']; let nivel = 0;
+  for (const x of f.split(/( = |[()[\]{}])/)) {
+    if ('([{'.includes(x) && x) nivel++; else if (')]}'.includes(x) && x) nivel--;
+    if (x === ' = ' && !nivel) ps.push(''); else ps[ps.length - 1] += x;
+  }
+  try { return ps.map((x, i) => { const el = formula(x, lang); if (i) el.prepend(mo('=', { form: 'infix' })); return i ? [document.createElement('wbr'), el] : el; }).flat(); }
+  catch { return formula(f, lang); }
+}
 // Texto rico: $fórmula$, $$fórmula em destaque$$ e **negrito**. Devolve nós prontos para o h().
 export function rico(texto, lang) {
-  return String(texto ?? '').split(/(\$\$[^$]+\$\$|\$[^$]+\$|\*\*[^*]+\*\*|`[^`]+`)/).filter(Boolean).map(p => {
+  return String(texto ?? '').split(/(\$\$[^$]+\$\$|\$[^$]+\$|\*\*[^*]+\*\*|`[^`]+`)/).filter(Boolean).flatMap(p => {
     if (p.startsWith('$$')) { const d = document.createElement('span'); d.className = 'f-bloco'; d.append(formula(p.slice(2, -2), lang, true)); return d; }
-    if (p.startsWith('$')) return formula(p.slice(1, -1), lang);
+    if (p.startsWith('$')) return emPedacos(p.slice(1, -1), lang);
     if (p.startsWith('**')) { const b = document.createElement('b'); b.textContent = numeros(p.slice(2, -2), lang); return b; }
     if (p.startsWith('`')) { const c = document.createElement('code'); c.textContent = p.slice(1, -1); return c; }
     return document.createTextNode(numeros(p, lang));
