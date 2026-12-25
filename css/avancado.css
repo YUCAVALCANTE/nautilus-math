@@ -103,6 +103,7 @@ body[data-estrato="7"] .oc-mundo { background-image: url(../img/generativa/estra
 /* letras em itálico e números da mesma família, com ou sem fonte matemática instalada; os colchetes da matriz são bordas */
 .av-missao mi { text-transform: none; font-style: italic; font-family: "STIX Two Text", Cambria, "Times New Roman", serif; } .av-missao mi[mathvariant] { font-style: normal; }
 .f-mat { border: solid currentColor; border-width: 0 1.5px; border-radius: 7px; padding: 1px 4px; margin: 0 .2em; vertical-align: middle; } .f-mat mtd { padding: .16em .42em; }
+.f-linha { font-family: "Times New Roman", serif; font-weight: 700; } /* o traço da derivada já vem elevado nesta fonte; como expoente ele encolhia até sumir */
 .f-bloco { display: block; margin: 14px 0; overflow-x: auto; overflow-y: hidden; }
 .av-missao code { font: 500 .9em var(--mono); background: rgba(241,212,142,.14); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
 .av-leitura { max-width: 860px; font-size: 1.09rem; line-height: 1.72; }
@@ -215,6 +216,7 @@ html.alto-contraste .av-op label, html.alto-contraste .av-matriz td, html.alto-c
   .av-leitura { font-size: 1.04rem; line-height: 1.66; } .av-trilho { gap: 6px; } .av-trilho button { padding: 4px 11px; font-size: .86rem; }
   .av-campo, .av-campo.medio { flex: 1 1 100%; max-width: none; } .av-grade { padding: 6px 8px; } .av-grade .av-in { width: 4.6em; font-size: 1rem; } .av-gl { gap: 5px; }
   .av-tabela th, .av-tabela td { padding: 8px 9px; } .av-matriz td { min-width: 2.8em; padding: 8px 6px; }
+  .pv-prova select { grid-column: 1 / -1; } .pv-bs { grid-column: 1 / -1; }
   .fo-link .fossil { width: 128px; } .fo-link .fo-baculites, .fo-link .fo-turrilites, .fo-link .fo-manticoceras { width: 138px; }
 }
 @media print {

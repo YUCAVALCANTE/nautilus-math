@@ -28,7 +28,7 @@ function no(a) {
     case 'neg': return m('mrow', null, mo('−', { form: 'prefix' }), dentro(a.a, 2));
     case 'fat': return m('mrow', null, dentro(a.a, 5), mo('!', { form: 'postfix' }));
     case 'pct': return m('mrow', null, no(a.a), mo('%', { form: 'postfix' }));
-    case 'linha': return m('msup', null, no(a.a), mo('′'));
+    case 'linha': return m('mrow', null, no(a.a), mo('′', { class: 'f-linha', form: 'postfix', lspace: '0', rspace: '0.08em' }));
     case 'sub': return m('msub', null, no(a.a), no(a.b));
     case 'seq': return m('mrow', null, a.itens.map(x => (x.t === 'sep' ? mo(x.s, x.s === ',' ? { separator: 'true' } : null) : no(x))));
     case 'mat': return m('mtable', { class: 'f-mat' }, a.linhas.map(l => m('mtr', null, l.map(c => m('mtd', null, no(c))))));
@@ -74,16 +74,20 @@ export function formula(texto, lang, bloco = false) {
 
 // no texto corrido em português, 0.5 aparece como 0,5
 export const numeros = (s, lang) => (lang === 'en' ? s : s.replace(/(\d)\.(?=\d)/g, '$1,'));
-// O navegador não quebra linha dentro de uma fórmula. Uma conta comprida vira pedaços, um por sinal de igual, e no celular
-// ela desce para a linha seguinte em vez de vazar da tela.
+// O navegador não quebra linha dentro de uma fórmula. Uma conta comprida vira pedaços, um por sinal de igual (e por parcela,
+// se ainda assim for longa), e no celular ela desce para a linha seguinte em vez de vazar da tela.
+function cortar(f, sinais) {
+  const ps = [['', '']]; let nivel = 0;
+  for (const x of f.split(/( [=+-] |[()[\]{}])/)) {
+    if ('([{'.includes(x) && x) nivel++; else if (')]}'.includes(x) && x) nivel--;
+    if (!nivel && x.length === 3 && sinais.includes(x[1]) && x[0] === ' ') ps.push([x[1], '']); else ps[ps.length - 1][1] += x;
+  }
+  return ps;
+}
 function emPedacos(f, lang) {
   if (f.length < 24 && (f.match(/\[/g) || []).length < 2) return formula(f, lang);
-  const ps = ['']; let nivel = 0;
-  for (const x of f.split(/( = |[()[\]{}])/)) {
-    if ('([{'.includes(x) && x) nivel++; else if (')]}'.includes(x) && x) nivel--;
-    if (x === ' = ' && !nivel) ps.push(''); else ps[ps.length - 1] += x;
-  }
-  try { return ps.map((x, i) => { const el = formula(x, lang); if (i) el.prepend(mo('=', { form: 'infix' })); return i ? [document.createElement('wbr'), el] : el; }).flat(); }
+  const ps = cortar(f, '=').flatMap(([s, x]) => (x.length > 20 ? cortar(x, '+-').map(([t, y], i) => [i ? t : s, y]) : [[s, x]]));
+  try { return ps.flatMap(([s, x], i) => { const el = formula(x, lang); if (i) el.prepend(mo(s === '-' ? '−' : s, { form: 'infix' })); return i ? [document.createElement('wbr'), el] : [el]; }); }
   catch { return formula(f, lang); }
 }
 // Texto rico: $fórmula$, $$fórmula em destaque$$ e **negrito**. Devolve nós prontos para o h().

@@ -172,6 +172,8 @@ if (roda('telas')) {
     const auditar = async (p, nome) => {
       n++;
       await p.waitForTimeout(150); await p.evaluate(AXE);
+      // do começo da página, para o topo fixo não contar como cobertura de um botão no meio da rolagem
+      await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 0); });
       const r = await p.evaluate(async () => {
         const v = (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] } })).violations.map(x => `${x.impact} ${x.id}: ${x.nodes.slice(0, 3).map(q => q.target.join(' ')).join(', ')}`);
         const sobra = document.documentElement.scrollWidth - document.documentElement.clientWidth;
@@ -187,7 +189,8 @@ if (roda('telas')) {
     let p = await abrir(estado(0), { ...opts, bypassCSP: true });
     await p.ir('#/avancado', '.parede'); await auditar(p, 'parede fechada');
     await p.context().close();
-    p = await abrir(estado(20, { avancado: cheio }), { ...opts, bypassCSP: true });
+    // os números das telas auditadas são sempre os mesmos, para o resultado não depender do sorteio do dia
+    p = await abrir(estado(20, { avancado: { ...Object.fromEntries(ORDEM.map(id => [id, { s: `tela-${id}`, passo: 0, ex: {}, rod: {}, resp: {} }])), ...cheio } }), { ...opts, bypassCSP: true });
     await p.ir('#/avancado', '.parede'); await auditar(p, 'parede com fósseis prontos');
     await p.ir('#/mapa', '.jornada'); await auditar(p, 'início com a entrada');
     for (const id of ORDEM) {
