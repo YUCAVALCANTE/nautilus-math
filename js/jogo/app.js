@@ -1,5 +1,6 @@
 // Nautilus.math: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço:
-// #/antes, #/mapa, #/revisao, #/certificado, #/projeto[/missao|escolher|editar|feito], #/licao/<missao>, #/missao/<missao>.
+// #/antes, #/mapa, #/revisao, #/certificado, #/projeto[/missao|escolher|editar|feito], #/licao/<missao>, #/missao/<missao>,
+// #/avancado[/<missao>[/<parte>]].
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, anunciar, limpar, retrato, redesenharRetratos } from './ui.js';
 import { telaDiagnostico } from './diagnostico.js';
@@ -14,6 +15,7 @@ import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
 import { mundoNoFundo, montarOceano, instrumento, medalhao } from './mar.js';
 import { telaProjeto } from './projeto.js';
+import { telaParede, entradaParede, falta, textoFalta, camadaDe } from './avancado/parede.js';
 
 const raiz = document.getElementById('app');
 const GLIFO = { conjuntos: 'sets', vetores: 'vectors', matrizes: 'matrices' };
@@ -70,7 +72,7 @@ function montarTopo() {
     h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
     h('a', { class: 'marca', href: '#/mapa', 'aria-label': L('Nautilus.math, início', 'Nautilus.math, home') }, retrato('nautilus', 'marca-icone'), h('span', {}, 'Nautilus', h('b', {}, '.math'))),
     h('nav', { class: 'menu', 'aria-label': L('Jogo', 'Game') },
-      h('a', { href: '#/mapa' }, L('Mapa', 'Map')), h('a', { href: '#/revisao' }, L('Revisão', 'Review')), h('a', { href: '#/antes' }, t('rever'))),
+      h('a', { href: '#/mapa' }, L('Mapa', 'Map')), h('a', { href: '#/revisao' }, L('Revisão', 'Review')), h('a', { href: '#/antes' }, t('rever')), h('a', { href: '#/avancado' }, L('Avançado', 'Advanced'))),
     h('div', { class: 'controles' },
       hud(),
       botaoConta(),
@@ -144,6 +146,7 @@ function telaMapa() {
   const ganhas = conq.filter(c => c.ganha).length;
   const atalhos = [
     cursoCompleto(C) ? h('a', { class: 'btn alt mini cert-cta', href: '#/certificado' }, '🎓 ', L('Certificado', 'Certificate')) : null,
+    h('a', { class: 'btn alt mini av-cta', href: '#/avancado' }, L('Nível avançado', 'Advanced level')),
     travadas && !st.diagnostico ? h('a', { class: 'btn alt mini diag-cta', href: '#/diagnostico' }, L('Já sei um pouco: teste rápido', 'I know some: quick test')) : null,
   ];
   const conquistas = instrumento({
@@ -155,7 +158,7 @@ function telaMapa() {
     statusMissao,
     atalhos,
     instrumentos: [instrumentoRevisao(C), instrumentoMeta(), conquistas],
-    depois: [secaoConquistas(C, st),
+    depois: [entradaParede(C, st), secaoConquistas(C, st),
       h('footer', { class: 'fundo-mar' },
         h('p', { class: 'rodape-jogo' }, t('rodape'), ' ', h('a', { href: 'ementa/' }, L('Ementa completa', 'Full syllabus')), ' · ',
           h('a', { href: '/code-fauna/privacidade/' + L('', '#en') }, L('Privacidade', 'Privacy')), ' · ',
@@ -165,15 +168,19 @@ function telaMapa() {
 const semMov = () => document.documentElement.classList.contains('sem-movimento');
 
 // ---------- rotas ----------
+let giro = 0;
 function rota() {
   encerrarTela?.(); encerrarTela = null;
   document.body.classList.remove('em-player');
   const hudVelho = document.querySelector('#topo .hud');
   if (hudVelho && C) hudVelho.replaceWith(hud());
-  const [, tela, id] = (location.hash || '').match(/^#\/([\w-]+)(?:\/([\w-]+))?/) || [];
+  const vez = ++giro;
+  const [, tela, id, parte] = (location.hash || '').match(/^#\/([\w-]+)(?:\/([\w-]+))?(?:\/([\w-]+))?/) || [];
   const st = E.estado();
   const doMundo = (tela === 'licao' || tela === 'missao') && C.mundos.find(m => m.lab && C.labs.find(l => l.id === m.lab)?.missoes.includes(id));
   mundoNoFundo(doMundo ? doMundo.numero : tela === 'projeto' ? 11 : 0);
+  const camada = tela === 'avancado' && id ? camadaDe(id) : -1;
+  if (camada >= 0) document.body.dataset.estrato = String(camada + 1); else delete document.body.dataset.estrato;
   document.title = t('titulo');
   if (tela === 'antes') telaAntes();
   else if ((tela === 'licao' || tela === 'missao') && C.missoes[id] && !E.liberada(C, id)) {
@@ -194,6 +201,24 @@ function rota() {
       aoTerminar: () => { location.hash = '#/mapa'; },
       aoProxima: prox ? () => { location.hash = `#/missao/${prox}`; } : null,
     });
+  } else if (tela === 'avancado' && camada >= 0) {
+    const f = falta(C, id);
+    if (f) { location.replace('#/avancado'); anunciar(textoFalta(f)); return; }
+    limpar(raiz).append(h('p', { class: 'envelope' }, L('Abrindo o fóssil…', 'Opening the fossil…')));
+    // o módulo da missão só é baixado aqui; se a pessoa trocar de tela antes de chegar, ele não entra por cima
+    import('./avancado/missao.js').then(async m => {
+      if (vez !== giro) return;
+      const fim = await m.abrirAvancada(C, id, parte, el => { if (vez === giro) limpar(raiz).append(el); });
+      if (vez !== giro) { fim(); return; }
+      encerrarTela = fim;
+      document.title = `${raiz.querySelector('h1').textContent} · Nautilus.math`;
+      if (document.activeElement === document.body) raiz.querySelector('h1').focus();
+    }).catch(() => { if (vez === giro) limpar(raiz).append(h('p', { class: 'envelope' }, t('erroCarregar'))); });
+    scrollTo(0, 0); primeiraTela = false;
+    return;
+  } else if (tela === 'avancado') {
+    document.title = `${L('A parede dos amonites', 'The ammonite wall')} · Nautilus.math`;
+    telaParede(C, raiz);
   } else if (tela === 'projeto') {
     document.title = `${L('Projeto final', 'Final project')} · Nautilus.math`;
     encerrarTela = telaProjeto(C, raiz, id);
@@ -226,7 +251,7 @@ async function iniciar() {
   iniciarConta(() => {
     montarTopo();
     const tela = (location.hash.match(/^#\/([\w-]+)/) || [])[1];
-    if (tela !== 'missao' && tela !== 'revisao') rota();
+    if (tela !== 'missao' && tela !== 'revisao' && !/^#\/avancado\/./.test(location.hash)) rota();
   });
 }
 iniciar();

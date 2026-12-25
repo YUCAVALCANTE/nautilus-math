@@ -1,0 +1,147 @@
+import { B, pol, r as red, faixa, milhar } from './_base.js';
+
+const soma = l => l.reduce((a, b) => a + b, 0);
+
+export default {
+  id: 'av-integral', estrato: 'mudanca', mundo: 8, quem: 'axiom', minutos: 45,
+  titulo: B('Somar fatias', 'Adding up slices'),
+  resumo: B('Retângulos, trapézios e erro medido, a soma que vira limite, a primitiva e um tanque com vazamento.', 'Rectangles, trapezoids and measured error, the sum that becomes a limit, the antiderivative and a leaking tank.'),
+  caso: [
+    B('Um navio perdeu óleo durante uma hora. O sensor não mede o total perdido: mede a **vazão**, de dez em dez minutos, em litros por minuto. O órgão ambiental quer saber quantos litros foram ao mar, e com que margem de erro.', 'A ship leaked oil for an hour. The sensor does not measure the total lost: it measures the **flow rate**, every ten minutes, in litres per minute. The environmental agency wants to know how many litres went into the sea, and with what margin of error.'),
+    B('Se a vazão fosse constante, bastaria multiplicar. Como ela muda, a saída é cortar o tempo em fatias curtas, em que ela quase não muda, e somar.', 'If the rate were constant, multiplying would do. Since it changes, the way out is to cut time into short slices, where it barely changes, and add up.'),
+  ],
+  ideia: [
+    B('A **integral** é o total acumulado de uma taxa: a área entre a curva e o eixo, contada com sinal de menos onde a curva fica abaixo dele. Cada fatia de largura $Δ$ contribui com altura vezes largura. As unidades também se multiplicam: L/min vezes min dá L.', 'The **integral** is the accumulated total of a rate: the area between the curve and the axis, counted as negative where the curve lies below it. Each slice of width $Δ$ contributes height times width. Units multiply as well: L/min times min gives L.'),
+    B('Com retângulos, a altura vem de uma das pontas da fatia. Com **trapézios**, vem da média das duas pontas, e o erro cai muito mais depressa quando as fatias afinam.', 'With rectangles, the height comes from one end of the slice. With **trapezoids**, it comes from the average of both ends, and the error falls much faster as slices get thinner.'),
+    B('**O teorema que liga tudo.** Seja $f$ contínua e $A(x)$ a área acumulada até $x$. Se $x$ avança $h$, a área ganha uma fatia de altura perto de $f(x)$ e largura $h$. Então $(A(x + h) - A(x))/h$ se aproxima de $f(x)$: a derivada da área é a própria função.', '**The theorem that ties it together.** Let $f$ be continuous and $A(x)$ the area accumulated up to $x$. If $x$ advances by $h$, the area gains a slice of height near $f(x)$ and width $h$. So $(A(x + h) - A(x))/h$ approaches $f(x)$: the derivative of the area is the function itself.'),
+    B('Por isso, se $F$ é uma **primitiva** de $f$, isto é, $F\' = f$, vale $$int(a; b; f(x); x) = F(b) - F(a)$$ Somar infinitas fatias vira uma subtração.', 'So if $F$ is an **antiderivative** of $f$, that is, $F\' = f$, then $$int(a; b; f(x); x) = F(b) - F(a)$$ Adding infinitely many slices becomes one subtraction.'),
+  ],
+  exemplo: {
+    titulo: B('Área sob $x^2$ de 0 a 2, por três caminhos', 'Area under $x^2$ from 0 to 2, in three ways'),
+    passos: [
+      B('Quatro fatias de largura 0.5. Pelas pontas esquerdas: $0.5*(0 + 0.25 + 1 + 2.25) = 1.75$. Falta área, porque a função cresce.', 'Four slices of width 0.5. By the left ends: $0.5*(0 + 0.25 + 1 + 2.25) = 1.75$. Area is missing, because the function increases.'),
+      B('Por trapézios, as pontas de fora valem metade: $0.5*(0/2 + 0.25 + 1 + 2.25 + 4/2) = 2.75$.', 'By trapezoids, the outer ends count half: $0.5*(0/2 + 0.25 + 1 + 2.25 + 4/2) = 2.75$.'),
+      B('Pela primitiva: a derivada de $x^3/3$ é $x^2$. Logo a área é $2^3/3 - 0 = 8/3 ≈ 2.667$.', 'By the antiderivative: the derivative of $x^3/3$ is $x^2$. So the area is $2^3/3 - 0 = 8/3 ≈ 2.667$.'),
+      B('Os trapézios erraram 0.083. Com oito fatias o erro seria perto de um quarto disso.', 'The trapezoids missed by 0.083. With eight slices the error would be about a quarter of that.'),
+    ],
+  },
+  exercicios: [
+    {
+      id: 'vazao',
+      titulo: B('Quanto óleo foi ao mar', 'How much oil went into the sea'),
+      gerar: r => { let v = r.int(30, 60); return { v: [v, ...faixa(6, i => (v += r.int(i < 2 ? 1 : -14, i < 2 ? 12 : -2)))], d: r.um([5, 10, 15]) }; },
+      vale: p => p.v.every(x => x > 1) && p.v[0] !== p.v[6],
+      pedido: p => B(`A vazão foi lida a cada ${p.d} **minutos**, em litros por **segundo**. Estime o total em litros pelas pontas esquerdas, pelas pontas direitas e por trapézios.`, `The rate was read every ${p.d} **minutes**, in litres per **second**. Estimate the total in litres by left ends, by right ends and by trapezoids.`),
+      tabela: p => ({ cab: [B('Minuto', 'Minute'), ...p.v.map((_, i) => B(String(i * p.d), String(i * p.d)))], linhas: [[B('Vazão (L/s)', 'Rate (L/s)'), ...p.v.map(String)]] }),
+      figura: p => ({ x: [0, 6 * p.d], y: [0, Math.max(...p.v) * 1.15], desc: B('Leituras da vazão ao longo do tempo, com um trapézio por fatia.', 'Flow readings over time, with one trapezoid per slice.'), rotX: 'min', rotY: 'L/s', itens: [...faixa(6, i => ({ k: 'poli', pts: [[i * p.d, 0], [i * p.d, p.v[i]], [(i + 1) * p.d, p.v[i + 1]], [(i + 1) * p.d, 0]], cor: 'mar', cheio: true })), ...p.v.map((y, i) => ({ k: 'ponto', p: [i * p.d, y], cor: 'ouro' }))] }),
+      campos: [{ id: 'e', t: 'num', rot: B('Pontas esquerdas (L)', 'Left ends (L)') }, { id: 'd', t: 'num', rot: B('Pontas direitas (L)', 'Right ends (L)') }, { id: 't', t: 'num', rot: B('Trapézios (L)', 'Trapezoids (L)') }],
+      certo: p => { const s = p.d * 60; return { e: s * soma(p.v.slice(0, 6)), d: s * soma(p.v.slice(1)), t: s * (soma(p.v) - (p.v[0] + p.v[6]) / 2) }; },
+      erros: p => { const s = p.d * 60; return [
+        { c: 'e', v: p.d * soma(p.v.slice(0, 6)), fb: B('A vazão está em litros por segundo e a largura em minutos. Converta a largura para segundos antes de multiplicar.', 'The rate is in litres per second and the width in minutes. Convert the width to seconds before multiplying.') },
+        { c: 'e', v: s * soma(p.v), fb: B('Você usou sete alturas para seis fatias. Na soma pelas esquerdas, a última leitura fica fora.', 'You used seven heights for six slices. In the left sum, the last reading is left out.') },
+        { c: 'e', v: soma(p.v.slice(0, 6)), fb: B('Falta multiplicar pela largura da fatia. Somar vazões não dá litros.', 'You still have to multiply by the width of the slice. Adding rates does not give litres.') },
+        { c: 'd', v: s * soma(p.v.slice(0, 6)), fb: B('Essa é a soma pelas esquerdas. Pelas direitas, sai a primeira leitura e entra a última.', 'That is the left sum. For the right ends, drop the first reading and include the last.') },
+        { c: 't', v: s * soma(p.v), fb: B('Nos trapézios, a primeira e a última leitura contam metade: cada uma pertence a uma fatia só.', 'In trapezoids, the first and last readings count half: each belongs to only one slice.') },
+      ]; },
+      dicas: p => [
+        B('Sete leituras formam quantas fatias? E qual é a largura de cada uma na unidade da vazão?', 'Seven readings make how many slices? And how wide is each one, in the unit used by the rate?'),
+        B(`São 6 fatias de ${p.d * 60} segundos. Some as seis primeiras leituras e multiplique.`, `There are 6 slices of ${p.d * 60} seconds. Add the first six readings and multiply.`),
+        B('Os trapézios são a média entre a soma pelas esquerdas e a soma pelas direitas.', 'The trapezoid value is the average of the left sum and the right sum.'),
+      ],
+      concluir: p => { const s = p.d * 60, f = q => s * soma(faixa(6, i => q(p.v[i], p.v[i + 1]))); return B(`Cuidado com a margem: as duas somas por retângulos só cercam o valor verdadeiro quando a vazão só sobe ou só desce, e aqui ela sobe e depois desce. Some o menor valor de cada fatia e depois o maior: se entre duas leituras a vazão não mudou de rumo, o total está entre ${milhar(f(Math.min))} e ${milhar(f(Math.max))} litros. Essa margem você pode defender num laudo.`, `Careful with the margin: the two rectangle sums only bracket the true value when the rate only rises or only falls, and here it rises and then falls. Add the smaller value of each slice, then the larger: if the rate did not turn around between readings, the total lies between ${milhar(f(Math.min))} and ${milhar(f(Math.max))} litres. That is a margin you can defend in a report.`); },
+    },
+    {
+      id: 'limite',
+      titulo: B('Da soma ao limite', 'From sum to limit'),
+      gerar: r => ({ b: r.int(2, 6), a: r.int(2, 7) }),
+      vale: p => p.a !== p.b,
+      pedido: p => B(`Divida o intervalo de 0 a ${p.b} em $n$ fatias iguais e use as pontas direitas para a função $f(x) = ${p.a}x$. Escreva a soma $S(n)$ sem somatório. Depois, o valor quando $n$ cresce sem parar, e o menor $n$ com erro abaixo de 1% desse valor.`, `Split the interval from 0 to ${p.b} into $n$ equal slices and use right ends for $f(x) = ${p.a}x$. Write the sum $S(n)$ with no summation sign. Then the value as $n$ grows without bound, and the smallest $n$ with an error below 1% of that value.`),
+      campos: [{ id: 's', t: 'expr', vars: ['n'], inteiro: true, dominio: { n: [1, 14] }, rot: B('$S(n)$', '$S(n)$') }, { id: 'l', t: 'num', rot: B('Limite', 'Limit') }, { id: 'n', t: 'num', rot: B('Menor $n$ com erro abaixo de 1%', 'Smallest $n$ with error below 1%') }],
+      certo: p => ({ s: `${p.a * p.b * p.b}(n+1)/(2n)`, l: `${p.a * p.b * p.b}/2`, n: 101 }),
+      erros: p => [
+        { c: 's', v: `${p.a * p.b}(n+1)/2`, fb: B(`As alturas estão somadas. Falta multiplicar pela largura de cada fatia, $${p.b}/n$.`, `The heights are added. You still have to multiply by the width of each slice, $${p.b}/n$.`) },
+        { c: 's', v: `${p.a * p.b * p.b}(n-1)/(2n)`, fb: B('Essa é a soma pelas pontas esquerdas, que começa em zero. Pelas direitas, a primeira altura é a do fim da primeira fatia.', 'That is the left sum, which starts at zero. For the right ends, the first height is at the end of the first slice.') },
+        { c: 's', v: `${p.a}n(n+1)/2`, fb: B(`As pontas ficam em $k*${p.b}/n$, não em $k$.`, `The ends are at $k*${p.b}/n$, not at $k$.`) },
+        { c: 'l', v: p.a * p.b * p.b, fb: B('Essa é a área do retângulo inteiro. A região sob a reta é um triângulo.', 'That is the area of the whole rectangle. The region under the line is a triangle.') },
+        { c: 'n', v: 100, fb: B('Com 100 fatias o erro é exatamente 1%. O pedido é abaixo de 1%.', 'With 100 slices the error is exactly 1%. The request is below 1%.') },
+      ],
+      dicas: p => [
+        B(`Cada fatia tem largura $${p.b}/n$. A ponta direita da fatia $k$ está em $k*${p.b}/n$. Qual é a altura aí?`, `Each slice has width $${p.b}/n$. The right end of slice $k$ is at $k*${p.b}/n$. What is the height there?`),
+        B(`$S(n) = soma(k = 1; n; ${p.a}*(k*${p.b}/n)*(${p.b}/n)) = (${p.a * p.b * p.b}/n^2)(1 + 2 + … + n)$.`, `$S(n) = soma(k = 1; n; ${p.a}*(k*${p.b}/n)*(${p.b}/n)) = (${p.a * p.b * p.b}/n^2)(1 + 2 + … + n)$.`),
+        B('$1 + … + n = n(n + 1)/2$. Sobra $(n + 1)/n = 1 + 1/n$: o $1/n$ é o erro relativo.', '$1 + … + n = n(n + 1)/2$. What remains is $(n + 1)/n = 1 + 1/n$: the $1/n$ is the relative error.'),
+      ],
+      concluir: p => B(`O limite, ${p.a * p.b * p.b / 2}, é a área do triângulo de base ${p.b} e altura ${p.a * p.b}. O erro relativo é $1/n$: dez vezes mais trabalho para uma casa a mais. Os trapézios fazem melhor.`, `The limit, ${p.a * p.b * p.b / 2}, is the area of the triangle with base ${p.b} and height ${p.a * p.b}. The relative error is $1/n$: ten times the work for one more digit. Trapezoids do better.`),
+    },
+    {
+      id: 'primitiva',
+      titulo: B('Desfazer a derivada', 'Undoing the derivative'),
+      gerar: r => { const a = r.int(1, 4), b = r.naoZero(-5, 6), k = r.int(2, 5); return { a, b, c: r.int(1, 9), k, T: r.int(1, 4), m: r.int(2, 6) }; },
+      pedido: p => B(`Um drone tem velocidade $v(t) = ${pol([[3 * p.a, 't^2'], [2 * p.b, 't']])}$ m/s e está na posição ${p.c} m quando $t = 0$. Escreva a posição $s(t)$. Depois calcule o deslocamento entre $t = 1$ e $t = ${p.T + 1}$, e a integral $int(0; ${p.k}; ${p.m}e^(-x); x)$.`, `A drone has velocity $v(t) = ${pol([[3 * p.a, 't^2'], [2 * p.b, 't']])}$ m/s and is at position ${p.c} m when $t = 0$. Write the position $s(t)$. Then work out the displacement between $t = 1$ and $t = ${p.T + 1}$, and the integral $int(0; ${p.k}; ${p.m}e^(-x); x)$.`),
+      campos: [{ id: 's', t: 'expr', vars: ['t'], rot: B('$s(t)$', '$s(t)$') }, { id: 'd', t: 'num', rot: B('Deslocamento (m)', 'Displacement (m)') }, { id: 'e', t: 'num', rot: B('Integral da exponencial', 'Integral of the exponential') }],
+      certo: p => { const F = t => p.a * t ** 3 + p.b * t * t; return { s: `${p.a}t^3+(${p.b})t^2+${p.c}`, d: F(p.T + 1) - F(1), e: `${p.m}(1-e^(-${p.k}))` }; },
+      vale: p => { const F = t => p.a * t ** 3 + p.b * t * t; return F(p.T + 1) - F(1) !== 0; },
+      erros: p => { const F = t => p.a * t ** 3 + p.b * t * t; return [
+        { c: 's', v: `${p.a}t^3+(${p.b})t^2`, fb: B(`A derivada está certa, mas em $t = 0$ essa função dá 0 e o drone estava em ${p.c}. Falta a constante.`, `The derivative is right, but at $t = 0$ this function gives 0 and the drone was at ${p.c}. The constant is missing.`) },
+        { c: 's', v: `${6 * p.a}t+(${2 * p.b})`, fb: B('Você derivou a velocidade, e isso é a aceleração. A posição é a função cuja derivada dá a velocidade.', 'You differentiated the velocity, which gives the acceleration. Position is the function whose derivative is the velocity.') },
+        { c: 's', v: `${3 * p.a}t^3+(${2 * p.b})t^2+${p.c}`, fb: B('O expoente subiu, mas falta dividir pelo expoente novo. Derive a sua resposta e compare com $v(t)$.', 'The exponent went up, but you still have to divide by the new exponent. Differentiate your answer and compare it with $v(t)$.') },
+        { c: 'd', v: F(p.T + 1), fb: B('Essa é a mudança desde $t = 0$. O pedido começa em $t = 1$: subtraia o valor da primitiva ali.', 'That is the change since $t = 0$. The request starts at $t = 1$: subtract the antiderivative there.') },
+        { c: 'd', v: F(p.T + 1) + F(1), fb: B('É $F(b) - F(a)$, com subtração.', 'It is $F(b) - F(a)$, with a subtraction.') },
+        { c: 'e', v: `-${p.m}e^(-${p.k})`, fb: B('Falta a ponta de baixo: em $x = 0$ a primitiva não é zero, porque $e^0 = 1$.', 'The lower end is missing: at $x = 0$ the antiderivative is not zero, because $e^0 = 1$.') },
+        { c: 'e', v: `${p.m}(e^(-${p.k})-1)`, fb: B('O sinal saiu trocado: a função é positiva, então a área também é. A primitiva de $e^(-x)$ é $-e^(-x)$.', 'The sign is flipped: the function is positive, so the area is too. The antiderivative of $e^(-x)$ is $-e^(-x)$.') },
+      ]; },
+      dicas: p => [
+        B('Que função, ao ser derivada, dá $t^2$? E $t$? Derive para conferir.', 'Which function, once differentiated, gives $t^2$? And $t$? Differentiate to check.'),
+        B(`$t^3/3$ e $t^2/2$. Multiplique pelos coeficientes ${3 * p.a} e ${2 * p.b} e some a posição inicial.`, `$t^3/3$ and $t^2/2$. Multiply by the coefficients ${3 * p.a} and ${2 * p.b} and add the initial position.`),
+        B(`$s(t) = ${pol([[p.a, 't^3'], [p.b, 't^2'], [p.c, '']])}$. O deslocamento é $s(${p.T + 1}) - s(1)$. A última é $-${p.m}e^(-${p.k}) + ${p.m}$.`, `$s(t) = ${pol([[p.a, 't^3'], [p.b, 't^2'], [p.c, '']])}$. The displacement is $s(${p.T + 1}) - s(1)$. The last one is $-${p.m}e^(-${p.k}) + ${p.m}$.`),
+      ],
+      concluir: p => B(`A constante ${p.c} some no deslocamento, mas manda na posição. É o motivo de um submarino sem GPS precisar de um ponto de partida conhecido: só com velocidades, ele sabe quanto se deslocou, não onde está.`, `The constant ${p.c} cancels in the displacement but rules the position. That is why a submarine without GPS needs a known starting point: from velocities alone it knows how far it has moved, not where it is.`),
+    },
+    {
+      id: 'precisao',
+      titulo: B('Quantas fatias bastam', 'How many slices are enough'),
+      gerar: r => ({ b: r.int(2, 5), a: r.int(1, 4), e: r.um([.1, .05, .02, .01, .001]) }),
+      vale: p => { const K = p.b ** 3 * 2 * p.a / 12, q = Math.sqrt(K / p.e); return Math.abs(q - Math.round(q)) > .02 && q > 3; },
+      pedido: p => B(`Se $f\'\'$ é contínua, o erro dos trapézios em $n$ fatias não passa de $M(b - a)^3/(12n^2)$, e $M$ é o maior valor de $abs(f\'\'(x))$ no intervalo. Para $f(x) = ${pol([[p.a, 'x^2']])} + 1$ de 0 a ${p.b}, ache $M$ e o menor $n$ que **garante** erro de no máximo ${p.e}. Por quanto o erro é dividido quando $n$ triplica?`, `If $f\'\'$ is continuous, the trapezoid error with $n$ slices is at most $M(b - a)^3/(12n^2)$, where $M$ is the largest value of $abs(f\'\'(x))$ on the interval. For $f(x) = ${pol([[p.a, 'x^2']])} + 1$ from 0 to ${p.b}, find $M$ and the smallest $n$ that **guarantees** an error of at most ${p.e}. By how much is the error divided when $n$ triples?`),
+      campos: [{ id: 'M', t: 'num', rot: B('$M$', '$M$') }, { id: 'n', t: 'num', rot: B('Menor $n$', 'Smallest $n$') }, { id: 'k', t: 'num', rot: B('Erro dividido por', 'Error divided by') }],
+      certo: p => ({ M: 2 * p.a, n: Math.ceil(Math.sqrt(p.b ** 3 * 2 * p.a / 12 / p.e)), k: 9 }),
+      erros: p => [
+        { c: 'M', v: 2 * p.a * p.b, fb: B('Essa é a **primeira** derivada na ponta. Derive mais uma vez.', 'That is the **first** derivative at the end. Differentiate once more.') },
+        { c: 'n', v: Math.floor(Math.sqrt(p.b ** 3 * 2 * p.a / 12 / p.e)), fb: B('Arredondando para baixo o erro passa do limite. Número de fatias se arredonda para cima.', 'Rounding down puts the error over the limit. The number of slices is rounded up.') },
+        { c: 'n', v: Math.ceil(p.b ** 3 * 2 * p.a / 12 / p.e), fb: B('Falta a raiz: a fórmula tem $n^2$.', 'The square root is missing: the formula has $n^2$.') },
+        { c: 'k', v: 3, fb: B('O $n$ está ao quadrado no denominador.', 'The $n$ is squared in the denominator.') },
+      ],
+      dicas: p => [
+        B('Derive duas vezes. Para esta função, $f\'\'$ é constante.', 'Differentiate twice. For this function, $f\'\'$ is constant.'),
+        B(`$M = ${2 * p.a}$. A condição é $${2 * p.a}*${p.b}^3/(12n^2) ≤ ${p.e}$.`, `$M = ${2 * p.a}$. The condition is $${2 * p.a}*${p.b}^3/(12n^2) ≤ ${p.e}$.`),
+        B(`$n^2 ≥ ${red(p.b ** 3 * 2 * p.a / 12 / p.e, 3)}$. Tire a raiz e arredonde para cima.`, `$n^2 ≥ ${red(p.b ** 3 * 2 * p.a / 12 / p.e, 3)}$. Take the root and round up.`),
+      ],
+      concluir: () => B('Com retângulos o erro cai como $1/n$; com trapézios, como $1/n^2$. Para seis casas certas isso é a diferença entre milhões de contas e mil. O método importa mais que a máquina.', 'With rectangles the error falls like $1/n$; with trapezoids, like $1/n^2$. For six correct digits, that is the difference between millions of steps and a thousand. The method matters more than the machine.'),
+    },
+    {
+      id: 'tanque',
+      titulo: B('O tanque que enche e vaza', 'The tank that fills and leaks'),
+      gerar: r => { const p = r.int(1, 3), q = p + r.um([2, 4, 3]), a = r.um([3, 6, 9, 12]); return { p, q, a, V: r.int(8, 40) * 5, T: q + r.int(1, 3) }; },
+      vale: p => { const F = t => -p.a * (t ** 3 / 3 - (p.p + p.q) * t * t / 2 + p.p * p.q * t), l = [0, p.p, p.q, p.T].map(t => p.V + F(t)); return Number.isInteger(l[1]) && Number.isInteger(l[2]) && Number.isInteger(l[3]) && l.every(x => x > 5) && new Set(l).size === 4; }, // o extremo pode cair nas pontas: por isso a comparação dos quatro candidatos é necessária
+      pedido: p => B(`Um tanque começa com ${p.V} litros. A bomba põe $${p.a * (p.p + p.q)}t$ litros por hora e o ralo tira $${pol([[p.a, 't^2'], [p.a * p.p * p.q, '']])}$ litros por hora. No período de 0 a ${p.T} horas, quando o tanque está mais cheio, quando está mais vazio, e quantos litros há no momento mais cheio?`, `A tank starts with ${p.V} litres. The pump adds $${p.a * (p.p + p.q)}t$ litres per hour and the drain removes $${pol([[p.a, 't^2'], [p.a * p.p * p.q, '']])}$ litres per hour. In the period from 0 to ${p.T} hours, when is the tank fullest, when is it emptiest, and how many litres are there at the fullest moment?`),
+      campos: [{ id: 'M', t: 'num', rot: B('Mais cheio em $t =$', 'Fullest at $t =$') }, { id: 'm', t: 'num', rot: B('Mais vazio em $t =$', 'Emptiest at $t =$') }, { id: 'v', t: 'num', rot: B('Litros no mais cheio', 'Litres at the fullest') }],
+      certo: p => { const F = t => red(p.V - p.a * (t ** 3 / 3 - (p.p + p.q) * t * t / 2 + p.p * p.q * t), 9), l = [0, p.p, p.q, p.T], M = l.reduce((a, b) => (F(b) > F(a) ? b : a)), m = l.reduce((a, b) => (F(b) < F(a) ? b : a)); return { M, m, v: F(M) }; },
+      erros: p => { const F = t => red(p.V - p.a * (t ** 3 / 3 - (p.p + p.q) * t * t / 2 + p.p * p.q * t), 9), l = [0, p.p, p.q, p.T], M = l.reduce((a, b) => (F(b) > F(a) ? b : a)), m = l.reduce((a, b) => (F(b) < F(a) ? b : a)); return [
+        ...(M === 0 ? [{ c: 'M', v: p.q, fb: B('Aí o tanque para de encher, mas compare com o começo: ele já teve mais água que isso.', 'That is where the tank stops filling, but compare it with the start: it held more water before.') }] : []),
+        ...(m === p.T ? [{ c: 'm', v: p.p, fb: B('Aí ele para de esvaziar, mas depois volta a perder água. Calcule também o volume no fim do período.', 'That is where it stops emptying, but later it loses water again. Work out the volume at the end of the period too.') }] : [{ c: 'm', v: p.T, fb: B('No fim ele está perdendo água, mas já esteve mais vazio. Calcule o volume nos quatro candidatos.', 'At the end it is losing water, but it has been emptier. Work out the volume at all four candidates.') }]),
+        { c: 'M', v: `${p.p + p.q}/2`, fb: B('Aí o saldo entre entrada e saída é o maior, mas o tanque ainda está enchendo. Ele para de encher quando o saldo zera.', 'There the balance between inflow and outflow is largest, but the tank is still filling. It stops filling when the balance reaches zero.') },
+        ...(M === p.q ? [{ c: 'M', v: p.p, fb: B('Aí o saldo também é zero, mas antes disso o ralo ganhava: é o momento em que o tanque para de esvaziar.', 'The balance is zero there too, but before that the drain was winning: it is when the tank stops emptying.') }] : []),
+        ...(M === 0 ? [] : [{ c: 'v', v: red(F(M) - p.V, 9), fb: B(`Essa é a variação. O tanque já começou com ${p.V} litros.`, `That is the change. The tank already started with ${p.V} litres.`) }]),
+      ]; },
+      dicas: p => [
+        B('O volume sobe quando entra mais do que sai. Escreva o saldo: entrada menos saída.', 'The volume rises when more goes in than out. Write the balance: inflow minus outflow.'),
+        B(`O saldo é $-${p.a}(t - ${p.p})(t - ${p.q})$: negativo, positivo e negativo. Os candidatos são esses instantes e as pontas, 0 e ${p.T}.`, `The balance is $-${p.a}(t - ${p.p})(t - ${p.q})$: negative, positive, negative. The candidates are those times and the ends, 0 and ${p.T}.`),
+        B(`Integre: $V(t) = ${p.V} - ${p.a}(t^3/3 - ${p.p + p.q}t^2/2 + ${p.p * p.q}t)$. Calcule nos quatro candidatos e compare.`, `Integrate: $V(t) = ${p.V} - ${p.a}(t^3/3 - ${p.p + p.q}t^2/2 + ${p.p * p.q}t)$. Evaluate at the four candidates and compare.`),
+      ],
+      concluir: () => B('O extremo pode estar onde o saldo zera ou nas pontas do período. Esquecer as pontas é o erro clássico: por isso a lista tem quatro candidatos.', 'The extreme can be where the balance is zero or at the ends of the period. Forgetting the ends is the classic mistake: that is why the list has four candidates.'),
+    },
+  ],
+  fecho: {
+    limites: B('A garantia dos trapézios depende de conhecer $f\'\'$. Com leituras soltas de um sensor, um pico entre duas leituras passa despercebido: nenhuma fórmula recupera o que não foi medido.', 'The trapezoid guarantee depends on knowing $f\'\'$. With scattered sensor readings, a spike between two readings goes unnoticed: no formula recovers what was not measured.'),
+    trabalho: B('Energia a partir de potência, distância a partir de velocidade, dose total de um remédio, probabilidade a partir de uma curva de densidade. Comece pelas unidades: taxa vezes tempo dá total.', 'Energy from power, distance from velocity, total dose of a medicine, probability from a density curve. Start with the units: rate times time gives a total.'),
+  },
+};

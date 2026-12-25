@@ -1,6 +1,7 @@
 // Nautilus.math: gera as páginas estáticas de SEO a partir do conteúdo das missões (padrão docs/seo-dos-jogos.md do hub).
 //  - aulas/<slug>/index.html: uma aula por missão, com a ideia, o exemplo resolvido, o que se pratica e o botão de jogar;
 //  - o bloco de dados estruturados Course e a lista de aulas da página inicial (entre marcadores seo:);
+//  - a lista do nível avançado na ementa (entre marcadores seo:avancado), tirada de conteudo/avancado;
 //  - sitemap.xml do jogo.
 // Uso: node ferramentas/gerar-paginas.mjs            (gera)
 //      node ferramentas/gerar-paginas.mjs --verificar (o CI falha se algo estiver desatualizado)
@@ -8,16 +9,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CAMADAS, FOSSEIS, ORDEM } from '../conteudo/avancado/indice.js';
 
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://yucavalcante.com/nautilus-math/';
-const HOJE = process.env.DATA_SITEMAP || '2026-12-22';
+const HOJE = process.env.DATA_SITEMAP || '2026-12-25';
 const verificar = process.argv.includes('--verificar');
 
 const ler = p => JSON.parse(fs.readFileSync(path.join(RAIZ, p), 'utf8'));
 const labs = ler('conteudo/laboratorios.json').laboratorios;
 const ordem = labs.flatMap(l => l.missoes);
 const missoes = Object.fromEntries(ordem.map(id => [id, ler(`conteudo/missoes/${id}.json`)]));
+const avancadas = {};
+for (const id of ORDEM) avancadas[id] = (await import(`../conteudo/avancado/${id}.js`)).default;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const bi = (o, tag = 'span', attrs = '') => `<${tag}${attrs} data-pt="${esc(o.pt)}" data-en="${esc(o.en)}">${esc(o.pt)}</${tag}>`;
 const labDe = id => labs.find(l => l.missoes.includes(id));
@@ -151,16 +155,16 @@ function blocoLd() {
     '@context': 'https://schema.org', '@type': 'Course',
     name: 'Matemática para programação grátis · Nautilus.math',
     alternateName: 'Nautilus.math · Code Fauna',
-    description: 'Matemática computacional jogando: conjuntos, lógica, vetores, matrizes, espaços, geometria, grafos, derivadas, otimização e métodos numéricos, com laboratórios interativos, previsões antes de calcular e pistas em degraus. Dez mundos, vinte missões e um projeto final.',
+    description: 'Matemática computacional jogando: conjuntos, lógica, vetores, matrizes, espaços, geometria, grafos, derivadas, otimização e métodos numéricos, com laboratórios interativos, previsões antes de calcular e pistas em degraus. Dez mundos, vinte missões e um projeto final, mais um nível avançado com 14 missões de resposta livre.',
     url: SITE, inLanguage: ['pt-BR', 'en'], isAccessibleForFree: true, educationalLevel: 'Iniciante',
-    teaches: ['conjuntos', 'união e interseção', 'Leis de De Morgan', 'vetores', 'norma', 'produto escalar', 'similaridade de cosseno', 'matrizes', 'transformações lineares', 'determinante', 'composição de transformações'],
+    teaches: ['conjuntos', 'união e interseção', 'Leis de De Morgan', 'vetores', 'norma', 'produto escalar', 'similaridade de cosseno', 'matrizes', 'transformações lineares', 'determinante', 'composição de transformações', 'sistemas lineares', 'teorema de Bayes', 'prova por indução', 'regra da cadeia', 'integral definida', 'método de Newton', 'autovetores', 'aritmética modular'],
     image: `${SITE}img/og-nautilus-math.png`,
     provider: { '@type': 'Organization', name: 'Code Fauna', url: 'https://yucavalcante.com/code-fauna/' },
     author: { '@type': 'Person', name: 'Yury Cavalcante', url: 'https://yucavalcante.com/' },
     license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
     offers: { '@type': 'Offer', price: 0, priceCurrency: 'BRL', category: 'Free' },
     hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT3H' },
-    syllabusSections: labs.map(l => ({ '@type': 'Syllabus', name: `Laboratório ${l.numero}: ${l.nome.pt}`, description: l.missoes.map(id => curto(missoes[id].seo.titulo).pt).join('; ') })),
+    syllabusSections: labs.map(l => ({ '@type': 'Syllabus', name: `Laboratório ${l.numero}: ${l.nome.pt}`, description: l.missoes.map(id => curto(missoes[id].seo.titulo).pt).join('; ') })).concat({ '@type': 'Syllabus', name: 'Nível avançado (extra)', description: ORDEM.map(id => FOSSEIS[id].titulo.pt).join('; ') }),
   };
   return `<script type="application/ld+json">\n${JSON.stringify(ld, null, 1)}\n</script>`;
 }
@@ -171,7 +175,18 @@ function blocoAulas(pre = '../') {
 // texto que aparece enquanto o jogo carrega (e para quem chega pela busca): o que é, o que se aprende e as aulas
 function blocoTexto() {
   const itens = labs.map(l => `      <li><b>${esc(l.nome.pt)}</b>: ${l.missoes.map(id => `<a href="aulas/${missoes[id].seo.slug}/">${esc(curto(missoes[id].seo.titulo).pt)}</a>`).join(' · ')}</li>`).join('\n');
-  return `    <ul class="seo-aulas">\n${itens}\n    </ul>`;
+  const av = `      <li><b>Nível avançado</b>: ${ORDEM.map(id => esc(FOSSEIS[id].titulo.pt)).join(' · ')}</li>`;
+  return `    <ul class="seo-aulas">\n${itens}\n${av}\n    </ul>`;
+}
+
+// a parede dos amonites na ementa: uma linha por fóssil, com o que se faz e o que abre a missão
+function blocoAvancado() {
+  const nomeMundo = Object.fromEntries(ler('conteudo/mundos.json').mundos.map(m => [m.numero, m.nome]));
+  return CAMADAS.flatMap(c => c.missoes.map(id => {
+    const F = FOSSEIS[id], m = avancadas[id], w = nomeMundo[F.mundo];
+    const abre = w ? { pt: `Abre com o mundo ${w.pt}`, en: `Opens with the ${w.en} world` } : { pt: 'Abre com os dez mundos concluídos', en: 'Opens once all ten worlds are complete' };
+    return `      <li><img src="../img/generativa/amonite-${F.arte}.webp" alt="" width="96" height="96" loading="lazy"><div><h3 data-pt="${esc(F.titulo.pt)}" data-en="${esc(F.titulo.en)}">${esc(F.titulo.pt)}</h3><p>${bi(m.resumo)}</p><p class="eav-abre">${bi(c.nome)} · ${bi(abre)}</p></div></li>`;
+  })).join('\n');
 }
 
 function sitemap() {
@@ -191,6 +206,7 @@ inicio = trocarEntre(inicio, 'texto', blocoTexto());
 gravar('index.html', inicio);
 let ementa = fs.readFileSync(path.join(RAIZ, 'ementa/index.html'), 'utf8');
 ementa = trocarEntre(ementa, 'aulas', blocoAulas('../'));
+ementa = trocarEntre(ementa, 'avancado', blocoAvancado());
 gravar('ementa/index.html', ementa);
 gravar('sitemap.xml', sitemap());
 

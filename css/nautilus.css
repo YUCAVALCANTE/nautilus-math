@@ -279,3 +279,13 @@ section:not(.heroi):not(.faixa-numeros) { padding: clamp(72px, 10vw, 128px) 22px
 .aulas-lab a { color: #2a4a75; font-weight: 600; text-underline-offset: 3px; }
 .aulas-lab a:hover { color: var(--ouro-tinta); }
 @media (max-width: 700px) { .aulas-lista li { grid-template-columns: 1fr; } .aulas { padding: 20px 18px; } }
+
+/* nível avançado: um corte da parede de rocha do jogo, com os 14 fósseis pousados nela */
+.ementa-av { padding: 96px 24px 84px; color: #f7f1e3; background: linear-gradient(rgba(10, 18, 34, .5), rgba(10, 18, 34, .72)), url(../img/generativa/estrato-4.webp) center top / max(1600px, 100%) 100% repeat-x #141d33; }
+.ementa-av h2, .ementa-av h3 { color: #fffaf0; } .ementa-av .rotulo { color: #f1d48e; } .ementa-av .cabeca p:not(.rotulo) { color: #e6edf4; }
+.eav-lista { list-style: none; max-width: var(--larg); margin: 34px auto 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 56px; }
+.eav-lista li { display: flex; gap: 20px; align-items: flex-start; } .eav-lista li:nth-child(even) { translate: 0 34px; }
+.eav-lista img { width: 96px; height: 96px; flex: none; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .6)); }
+.eav-lista h3 { font-size: 1.5rem; line-height: 1.15; margin: 4px 0 6px; } .eav-lista p { margin: 0; line-height: 1.6; } .eav-abre { font-size: .92rem; color: #f1e4c3; margin-top: 6px; }
+.eav-cta { max-width: var(--larg); margin: 76px auto 0; }
+@media (max-width: 820px) { .eav-lista { grid-template-columns: minmax(0, 1fr); gap: 26px; } .eav-lista li:nth-child(even) { translate: none; } .eav-lista img { width: 76px; height: 76px; } .eav-cta { margin-top: 40px; } }

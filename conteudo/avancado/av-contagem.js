@@ -1,0 +1,153 @@
+import { B, milhar } from './_base.js';
+import { fatorial as F, binomial as C } from '../../js/jogo/avancado/algebra.js';
+
+export default {
+  id: 'av-contagem', estrato: 'acaso', mundo: 2, quem: 'delta', minutos: 45,
+  titulo: B('Contar sem listar', 'Counting without listing'),
+  resumo: B('Complemento, repetição, caminhos, casa dos pombos e divisão de tarefas.', 'Complement, repetition, paths, pigeonholes and splitting tasks.'),
+  caso: [
+    B('Uma estação submarina guarda 600 mil gravações e precisa responder três perguntas antes de comprar equipamento: quantas senhas resistem a um ataque, por quantos caminhos o robô pode chegar à antena e quantos arquivos vão cair, sem escapatória, na mesma gaveta.', 'An undersea station stores 600 thousand recordings and must answer three questions before buying equipment: how many passwords withstand an attack, by how many paths the robot can reach the antenna and how many files will inevitably land in the same drawer.'),
+    B('Nenhuma delas se responde listando. Contar bem é achar uma correspondência entre o que é difícil de contar e algo fácil.', 'None of them can be answered by listing. Counting well means finding a match between what is hard to count and something easy.'),
+  ],
+  ideia: [
+    B('Você já conhece o princípio multiplicativo, os arranjos e as combinações. Daqui em diante a dificuldade é outra: contar cada caso **uma vez só**.', 'You already know the multiplication principle, arrangements and combinations. From here the difficulty is different: counting each case **exactly once**.'),
+    B('**Pelo complemento.** Para contar senhas com pelo menos um dígito, conte todas e tire as que não têm nenhum. Tentar fixar “onde está o dígito” conta duas vezes a senha que tem dois.', '**By complement.** To count passwords with at least one digit, count them all and remove those with none. Fixing “where the digit goes” counts twice any password that has two.'),
+    B('**Dividindo as repetições.** Trocar de lugar duas bandeiras vermelhas não cria um sinal novo. Com $n = a + b + c$ bandeiras, $a$ de uma cor, $b$ de outra e $c$ de outra, há $n!/(a! b! c!)$ sinais. Com duas cores, isso é o coeficiente binomial $C(n; a)$.', '**Dividing out repetition.** Swapping two red flags does not create a new signal. With $n = a + b + c$ flags, $a$ of one colour, $b$ of another and $c$ of another, there are $n!/(a! b! c!)$ signals. With two colours, this is the binomial coefficient $C(n; a)$.'),
+    B('**Casa dos pombos.** Se há mais pombos que casas, alguma casa tem pelo menos dois. Parece óbvio, e prova coisas fortes: nenhuma função leva um conjunto finito em outro menor sem repetir valor. Funções que nunca repetem se chamam **injetoras**.', '**Pigeonhole principle.** With more pigeons than holes, some hole has at least two. It sounds obvious, and it proves strong facts: no function maps a finite set to a smaller one without repeating a value. Functions that never repeat are called **injective**.'),
+  ],
+  exemplo: {
+    titulo: B('Quantos caminhos numa grade 3 × 2?', 'How many paths on a 3 × 2 grid?'),
+    passos: [
+      B('O robô vai do canto de baixo à esquerda ao de cima à direita, andando só para a direita (D) ou para cima (C). Precisa de 3 passos D e 2 passos C.', 'The robot goes from the bottom left to the top right corner, moving only right (R) or up (U). It needs 3 R steps and 2 U steps.'),
+      B('Cada caminho é uma palavra de 5 letras, como DDCDC. E cada palavra assim é um caminho. Essa é a correspondência.', 'Each path is a 5-letter word, such as RRURU. And each such word is a path. That is the match.'),
+      B('Contar palavras é fácil: escolho quais 2 das 5 posições são C. São $C(5; 2) = 5!/(2! 3!) = 10$.', 'Counting words is easy: I choose which 2 of the 5 positions are U. That is $C(5; 2) = 5!/(2! 3!) = 10$.'),
+      B('Confiro num caso pequeno: numa grade 1 × 1 há 2 caminhos, e $C(2; 1) = 2$.', 'I check a small case: on a 1 × 1 grid there are 2 paths, and $C(2; 1) = 2$.'),
+    ],
+  },
+  exercicios: [
+    {
+      id: 'senhas',
+      titulo: B('Pelo menos um dígito', 'At least one digit'),
+      gerar: r => ({ n: r.int(4, 7), l: r.um([26, 52]) }),
+      pedido: p => B(`Senhas de ${p.n} caracteres usam ${p.l} letras${p.l === 52 ? ' (maiúsculas e minúsculas)' : ''} e 10 dígitos. A regra exige **pelo menos um dígito**. Quantas senhas valem? Pode responder com a conta, sem calcular o número.`, `Passwords of ${p.n} characters use ${p.l} letters${p.l === 52 ? ' (upper and lower case)' : ''} and 10 digits. The rule requires **at least one digit**. How many passwords are valid? You may answer with the calculation, without working out the number.`),
+      campos: [{ id: 'q', t: 'num', rot: B('Senhas válidas', 'Valid passwords') }],
+      certo: p => ({ q: `${p.l + 10}^${p.n}-${p.l}^${p.n}` }),
+      aceita: p => [{ q: String((p.l + 10) ** p.n - p.l ** p.n) }],
+      erros: p => [
+        { c: 'q', v: `${p.l + 10}^${p.n}`, fb: B('Isso conta todas as senhas, inclusive as que só têm letras. Tire essas.', 'That counts every password, including the letters-only ones. Remove those.') },
+        { c: 'q', v: `10*${p.l + 10}^${p.n - 1}`, fb: B('Aqui o dígito está preso na primeira posição. Ele pode aparecer em qualquer lugar.', 'Here the digit is stuck in the first position. It may appear anywhere.') },
+        { c: 'q', v: `${p.n}*10*${p.l + 10}^${p.n - 1}`, fb: B('Escolher a posição do dígito e preencher o resto conta mais de uma vez as senhas com dois ou mais dígitos.', 'Choosing a position for the digit and filling the rest counts passwords with two or more digits more than once.') },
+        { c: 'q', v: `${p.n}*10*${p.l}^${p.n - 1}`, fb: B('Essa é a quantidade com **exatamente** um dígito. A regra aceita dois, três ou mais.', 'That is the number with **exactly** one digit. The rule accepts two, three or more.') },
+      ],
+      dicas: p => [
+        B('Quais são as senhas que a regra proíbe? Elas são mais fáceis de contar?', 'Which passwords does the rule forbid? Are they easier to count?'),
+        B(`Todas: ${p.l + 10} opções em cada uma das ${p.n} posições. Proibidas: só letras.`, `All of them: ${p.l + 10} options in each of the ${p.n} positions. Forbidden: letters only.`),
+        B(`$${p.l + 10}^${p.n}$ menos as que só usam as ${p.l} letras.`, `$${p.l + 10}^${p.n}$ minus those that use only the ${p.l} letters.`),
+      ],
+      concluir: p => B(`São ${milhar((p.l + 10) ** p.n - p.l ** p.n)} senhas. Repare: exigir um dígito **diminui** o total. O que aumenta a segurança é o comprimento, que está no expoente.`, `That is ${milhar((p.l + 10) ** p.n - p.l ** p.n)} passwords. Notice that requiring a digit **reduces** the total. What raises security is the length, which sits in the exponent.`),
+    },
+    {
+      id: 'bandeiras',
+      titulo: B('Sinais com bandeiras repetidas', 'Signals with repeated flags'),
+      gerar: r => ({ v: r.int(2, 4), a: r.int(2, 4), b: r.int(1, 3) }),
+      vale: p => p.v !== p.a,
+      pedido: p => B(`Um navio pendura em fila ${p.v} bandeiras vermelhas, ${p.a} azuis e ${p.b} ${p.b > 1 ? 'brancas' : 'branca'}; as da mesma cor são idênticas. Quantos sinais diferentes existem? E quantos deles têm todas as vermelhas juntas?`, `A ship hangs a row of ${p.v} red flags, ${p.a} blue and ${p.b} white; flags of the same colour are identical. How many different signals are there? And how many of them keep all the red ones together?`),
+      campos: [{ id: 't', t: 'num', rot: B('Todos os sinais', 'All signals') }, { id: 'j', t: 'num', rot: B('Vermelhas juntas', 'Reds together') }],
+      certo: p => ({ t: `(${p.v + p.a + p.b})!/(${p.v}!*${p.a}!*${p.b}!)`, j: `(${p.a + p.b + 1})!/(${p.a}!*${p.b}!)` }),
+      aceita: p => [{ t: String(F(p.v + p.a + p.b) / F(p.v) / F(p.a) / F(p.b)), j: String(F(p.a + p.b + 1) / F(p.a) / F(p.b)) }, { t: `C(${p.v + p.a + p.b},${p.v})*C(${p.a + p.b},${p.a})` }],
+      erros: p => [
+        { c: 't', v: `${p.v + p.a + p.b}!`, fb: B('Isso trata todas as bandeiras como diferentes. Trocar duas da mesma cor não muda o sinal.', 'That treats every flag as different. Swapping two of the same colour does not change the signal.') },
+        ...(p.v + p.a !== 2 ? [{ c: 't', v: `${p.v + p.a + p.b}!/${p.v}!`, fb: B('Você descontou a repetição das vermelhas. Falta descontar a das azuis e a das brancas.', 'You removed the repetition of the reds. The blues and the whites still need it.') }] : []),
+        { c: 'j', v: `(${p.a + p.b + 1})!`, fb: B('O bloco vermelho está certo. Falta descontar as azuis e as brancas repetidas.', 'The red block is right. You still have to account for the repeated blues and whites.') },
+        { c: 'j', v: `(${p.a + p.b})!/(${p.a}!*${p.b}!)`, fb: B('Falta colocar o bloco vermelho na fila: ele conta como mais uma peça.', 'The red block still needs a place in the row: it counts as one more piece.') },
+      ],
+      dicas: p => [
+        B('Imagine que as da mesma cor tivessem etiquetas. Quantas filas haveria? Quantas delas viram a mesma quando as etiquetas caem?', 'Imagine the same-colour flags had labels. How many rows would there be? How many become the same once the labels fall off?'),
+        B(`São ${p.v + p.a + p.b} bandeiras. Divida $${p.v + p.a + p.b}!$ pelas trocas dentro de cada cor.`, `There are ${p.v + p.a + p.b} flags. Divide $${p.v + p.a + p.b}!$ by the swaps within each colour.`),
+        B(`Total: $${p.v + p.a + p.b}!/(${p.v}! ${p.a}! ${p.b}!)$. Para as vermelhas juntas, cole todas em uma peça só: sobram ${p.a + p.b + 1} peças na fila.`, `Total: $${p.v + p.a + p.b}!/(${p.v}! ${p.a}! ${p.b}!)$. For the reds together, glue them into a single piece: ${p.a + p.b + 1} pieces remain in the row.`),
+      ],
+      concluir: p => B(`$${F(p.v + p.a + p.b) / F(p.v) / F(p.a) / F(p.b)}$ sinais ao todo e $${F(p.a + p.b + 1) / F(p.a) / F(p.b)}$ com as vermelhas juntas. Colar peças em bloco resolve quase todo pedido de “lado a lado”.`, `$${F(p.v + p.a + p.b) / F(p.v) / F(p.a) / F(p.b)}$ signals in total and $${F(p.a + p.b + 1) / F(p.a) / F(p.b)}$ with the reds together. Gluing pieces into a block settles almost any “side by side” request.`),
+    },
+    {
+      id: 'caminhos',
+      titulo: B('O robô na grade', 'The robot on the grid'),
+      gerar: r => { const M = r.int(4, 7), N = r.int(3, 6); return { M, N, a: r.int(1, M - 1), b: r.int(1, N - 1) }; },
+      vale: p => p.a !== p.b,
+      pedido: p => B(`O robô só anda para a direita e para cima. Escreva uma fórmula para o número de caminhos numa grade com $m$ passos à direita e $n$ para cima. Depois, na grade ${p.M} × ${p.N}, conte os caminhos que passam pela boia em $(${p.a}, ${p.b})$.`, `The robot only moves right and up. Write a formula for the number of paths on a grid with $m$ steps right and $n$ steps up. Then, on the ${p.M} × ${p.N} grid, count the paths that pass through the buoy at $(${p.a}, ${p.b})$.`),
+      figura: p => ({ x: [-.6, p.M + .6], y: [-.6, p.N + .6], iguais: true, semEixos: true, desc: B(`Grade de ${p.M} por ${p.N} com a boia em (${p.a}, ${p.b}).`, `A ${p.M} by ${p.N} grid with the buoy at (${p.a}, ${p.b}).`), itens: [
+        ...Array.from({ length: p.M + 1 }, (_, i) => ({ k: 'seg', a: [i, 0], b: [i, p.N], cor: 'bruma' })), ...Array.from({ length: p.N + 1 }, (_, i) => ({ k: 'seg', a: [0, i], b: [p.M, i], cor: 'bruma' })),
+        { k: 'caminho', pts: [[0, 0], [p.a, 0], [p.a, p.b], [p.M, p.b], [p.M, p.N]], cor: 'ouro' },
+        { k: 'ponto', p: [0, 0], cor: 'mar', rot: B('início', 'start') }, { k: 'ponto', p: [p.a, p.b], cor: 'coral', rot: B('boia', 'buoy') }, { k: 'ponto', p: [p.M, p.N], cor: 'mar', rot: B('antena', 'antenna') }] }),
+      campos: [
+        { id: 'f', t: 'expr', vars: ['m', 'n'], inteiro: true, dominio: { m: [1, 7], n: [1, 6] }, rot: B('Caminhos em função de $m$ e $n$', 'Paths in terms of $m$ and $n$') },
+        { id: 'q', t: 'num', rot: B('Caminhos pela boia', 'Paths through the buoy') },
+      ],
+      certo: p => ({ f: 'C(m+n; n)', q: `C(${p.a + p.b};${p.a})*C(${p.M + p.N - p.a - p.b};${p.M - p.a})` }),
+      aceita: p => [{ f: '(m+n)!/(m! n!)', q: String(C(p.a + p.b, p.a) * C(p.M + p.N - p.a - p.b, p.M - p.a)) }, { f: 'C(m+n, m)' }],
+      erros: p => [
+        { c: 'f', v: '2^(m+n)', fb: B('Isso deixa cada passo livre. Só servem as palavras com exatamente $m$ passos à direita e $n$ para cima.', 'That leaves every step free. Only words with exactly $m$ steps right and $n$ steps up count.') },
+        { c: 'f', v: 'm*n', fb: B('O produto conta os quadradinhos da grade. Teste em 1 × 1: há 2 caminhos.', 'The product counts the grid squares. Test it on 1 × 1: there are 2 paths.') },
+        { c: 'f', v: '(m+n)!', fb: B('Trocar dois passos à direita entre si não muda o caminho. Falta dividir por essas trocas.', 'Swapping two right steps does not change the path. You still have to divide by those swaps.') },
+        { c: 'q', v: `C(${p.M + p.N};${p.N})`, fb: B('Esses são todos os caminhos da grade. Conte só os que passam pela boia.', 'Those are all the paths on the grid. Count only the ones through the buoy.') },
+        { c: 'q', v: `C(${p.a + p.b};${p.a})+C(${p.M + p.N - p.a - p.b};${p.M - p.a})`, fb: B('As duas partes estão certas. Para cada começo existem todos os finais, então multiplique.', 'Both parts are right. For each beginning, every ending is possible, so multiply.') },
+      ],
+      dicas: p => [
+        B('Cada caminho é uma palavra com $m$ letras D e $n$ letras C. Quantas palavras assim existem?', 'Each path is a word with $m$ letters R and $n$ letters U. How many such words are there?'),
+        B('Escolha quais das $m + n$ posições são “para cima”. Para a boia, divida a viagem em duas: até ela e dela em diante.', 'Choose which of the $m + n$ positions are “up”. For the buoy, split the trip in two: up to it and after it.'),
+        B(`Até a boia: $C(${p.a + p.b}; ${p.a})$. Da boia à antena faltam ${p.M - p.a} à direita e ${p.N - p.b} para cima. Multiplique as duas contagens.`, `Up to the buoy: $C(${p.a + p.b}; ${p.a})$. From the buoy to the antenna there are ${p.M - p.a} right and ${p.N - p.b} up to go. Multiply the two counts.`),
+      ],
+      concluir: p => B(`De $${C(p.M + p.N, p.N)}$ caminhos, $${C(p.a + p.b, p.a) * C(p.M + p.N - p.a - p.b, p.M - p.a)}$ passam pela boia. Achar o melhor caminho quando cada trecho tem um custo é outro problema, o da programação dinâmica, que o Octopus.alg ensina.`, `Out of $${C(p.M + p.N, p.N)}$ paths, $${C(p.a + p.b, p.a) * C(p.M + p.N - p.a - p.b, p.M - p.a)}$ pass through the buoy. Finding the best path when each stretch has a cost is another problem, dynamic programming, which Octopus.alg teaches.`),
+    },
+    {
+      id: 'pombos',
+      titulo: B('Colisão garantida', 'Guaranteed collision'),
+      gerar: r => { const m = r.um([64, 128, 256, 365, 512]), k = r.int(3, 6); return { m, k, N: m * r.int(3, 9) + r.int(2, m - 2) }; },
+      vale: p => Math.ceil(p.N / p.m) !== p.k,
+      pedido: p => B(`Uma função de espalhamento manda cada arquivo para uma de ${p.m} gavetas. Quantos arquivos garantem, sem depender de sorte, que alguma gaveta tenha pelo menos ${p.k}? E com ${p.N} arquivos, a gaveta mais cheia tem no mínimo quantos?`, `A hash function sends each file to one of ${p.m} drawers. How many files guarantee, with no luck involved, that some drawer holds at least ${p.k}? And with ${p.N} files, the fullest drawer holds at least how many?`),
+      campos: [{ id: 'n', t: 'num', rot: B('Arquivos que garantem', 'Files that guarantee it') }, { id: 'c', t: 'num', rot: B('Mínimo na gaveta mais cheia', 'Minimum in the fullest drawer') }],
+      certo: p => ({ n: `(${p.k}-1)*${p.m}+1`, c: Math.ceil(p.N / p.m) }),
+      erros: p => [
+        { c: 'n', v: p.k * p.m, fb: B(`Isso garante, mas há um número menor. Pense no pior azar: todas as gavetas com ${p.k - 1}. Quantos arquivos há aí?`, `That does guarantee it, but a smaller number works. Think of the worst luck: every drawer with ${p.k - 1}. How many files is that?`) },
+        { c: 'n', v: p.k * p.m + 1, fb: B(`Com esse número alguma gaveta teria ${p.k + 1}. Você foi um degrau além.`, `With that number some drawer would hold ${p.k + 1}. You went one step too far.`) },
+        { c: 'n', v: (p.k - 1) * p.m, fb: B(`Com ${(p.k - 1) * p.m} ainda dá para escapar: exatamente ${p.k - 1} em cada gaveta. Falta um arquivo.`, `With ${(p.k - 1) * p.m} it is still possible to escape: exactly ${p.k - 1} in each drawer. One more file is needed.`) },
+        { c: 'c', v: Math.floor(p.N / p.m), fb: B('A divisão deixou resto, e os arquivos do resto também precisam ir para alguma gaveta.', 'The division left a remainder, and those extra files must go into some drawer too.') },
+      ],
+      dicas: p => [
+        B('Seja o adversário: espalhe os arquivos do jeito mais equilibrado possível para adiar a colisão.', 'Play the adversary: spread the files as evenly as possible to delay the collision.'),
+        B(`Quantos arquivos cabem com no máximo ${p.k - 1} por gaveta? O próximo arquivo não tem para onde fugir.`, `How many files fit with at most ${p.k - 1} per drawer? The next file has nowhere to escape.`),
+        B(`$(${p.k} - 1)*${p.m} + 1$. Para a segunda pergunta, divida ${p.N} por ${p.m} e arredonde para cima.`, `$(${p.k} - 1)*${p.m} + 1$. For the second question, divide ${p.N} by ${p.m} and round up.`),
+      ],
+      concluir: p => B(`Como ${p.N} é maior que ${p.m}, essa função não pode ser injetora: colisões são inevitáveis, e uma boa tabela precisa tratar delas. Quantos arquivos bastam para uma colisão **provável**? Bem menos, e a próxima missão calcula.`, `Since ${p.N} is larger than ${p.m}, this function cannot be injective: collisions are unavoidable, and a good table must handle them. How many files are enough for a **likely** collision? Far fewer, and the next mission works it out.`),
+    },
+    {
+      id: 'divisao',
+      titulo: B('Dividir tarefas iguais', 'Splitting identical tasks'),
+      gerar: r => { const k = r.int(3, 5), n = r.int(k + 5, k + 9); return { k, n, c: r.int(1, 3) }; },
+      pedido: p => B(`De quantos modos dá para dividir $n$ tarefas **idênticas** entre $k$ servidores diferentes, com pelo menos uma para cada ($n ≥ k$)? E se algum puder ficar sem nada? Por fim, com ${p.n} tarefas e ${p.k} servidores, cada um com pelo menos uma, quantas divisões dão **no máximo ${p.c}** ao primeiro servidor?`, `In how many ways can $n$ **identical** tasks be split among $k$ different servers, with at least one for each ($n ≥ k$)? What if some may get none? Finally, with ${p.n} tasks and ${p.k} servers, each getting at least one, how many splits give **at most ${p.c}** to the first server?`),
+      campos: [
+        { id: 'a', t: 'expr', vars: ['n', 'k'], inteiro: true, dominio: { n: [6, 14], k: [2, 5] }, rot: B('Pelo menos uma para cada', 'At least one each') },
+        { id: 'z', t: 'expr', vars: ['n', 'k'], inteiro: true, dominio: { n: [6, 14], k: [2, 5] }, rot: B('Podendo ficar sem nada', 'Some may get none') },
+        { id: 'q', t: 'num', rot: B('Com o limite no primeiro', 'With the cap on the first') },
+      ],
+      certo: p => ({ a: 'C(n-1; k-1)', z: 'C(n+k-1; k-1)', q: `C(${p.n - 1};${p.k - 1})-C(${p.n - 1 - p.c};${p.k - 1})` }),
+      aceita: p => [{ z: 'C(n+k-1; n)', a: '(n-1)!/((k-1)!(n-k)!)', q: String(C(p.n - 1, p.k - 1) - C(p.n - 1 - p.c, p.k - 1)) }],
+      erros: p => [
+        { c: 'a', v: 'k^n', fb: B('Isso vale para tarefas diferentes entre si. Aqui só importa **quantas** cada servidor recebe.', 'That works for tasks that differ from one another. Here only **how many** each server gets matters.') },
+        { c: 'a', v: 'C(n+k-1; k-1)', fb: B('Essa conta aceita servidor sem tarefa. É a resposta da segunda pergunta.', 'That count allows servers with no task. It answers the second question.') },
+        { c: 'a', v: 'C(n; k)', fb: B('Isso escolhe $k$ das $n$ tarefas, como se fossem diferentes. Pense em $n$ tarefas em fila e nos cortes entre elas.', 'That chooses $k$ of the $n$ tasks, as if they were different. Think of $n$ tasks in a row and the cuts between them.') },
+        { c: 'z', v: 'C(n-1; k-1)', fb: B('Essa exige pelo menos uma para cada. Empreste uma tarefa a cada servidor antes e tire depois.', 'That requires at least one each. Lend one task to each server first and take it back afterwards.') },
+        { c: 'q', v: `C(${p.n - 1};${p.k - 1})`, fb: B('Esse é o total, sem o limite. Tire as divisões em que o primeiro passa do limite.', 'That is the total, without the cap. Remove the splits where the first server goes over it.') },
+      ],
+      dicas: p => [
+        B('Ponha as $n$ tarefas em fila. Dividir entre $k$ servidores é cortar a fila em $k$ pedaços. Onde podem ficar os cortes?', 'Put the $n$ tasks in a row. Splitting among $k$ servers means cutting the row into $k$ pieces. Where can the cuts go?'),
+        B('São $n - 1$ vãos e $k - 1$ cortes. Para permitir pedaços vazios, comece com $n + k$ tarefas e tire uma de cada no fim.', 'There are $n - 1$ gaps and $k - 1$ cuts. To allow empty pieces, start with $n + k$ tasks and remove one from each at the end.'),
+        B(`Com o limite: total $C(${p.n - 1}; ${p.k - 1})$ menos as divisões em que o primeiro tem ${p.c + 1} ou mais. Dê ${p.c} a ele logo de saída e divida o que sobra.`, `With the cap: total $C(${p.n - 1}; ${p.k - 1})$ minus the splits where the first gets ${p.c + 1} or more. Hand it ${p.c} up front and split the rest.`),
+      ],
+      concluir: p => B(`$${C(p.n - 1, p.k - 1) - C(p.n - 1 - p.c, p.k - 1)}$ divisões. Os livros chamam esse método de “estrelas e barras”: as tarefas são estrelas e os cortes são barras.`, `$${C(p.n - 1, p.k - 1) - C(p.n - 1 - p.c, p.k - 1)}$ splits. Textbooks call this method “stars and bars”: tasks are stars and cuts are bars.`),
+    },
+  ],
+  fecho: {
+    limites: B('Contar casos só vira chance quando todos são igualmente prováveis. Senhas que as pessoas escolhem não são: “coral123” cai no primeiro minuto, por maior que seja o total.', 'Counting cases only gives a probability when all are equally likely. Passwords people choose are not: “coral123” falls in the first minute, however large the total.'),
+    trabalho: B('Estimar o espaço de busca de uma senha ou de um teste, dimensionar uma tabela de espalhamento, contar combinações de configuração antes de prometer testar todas.', 'Estimating the search space of a password or a test, sizing a hash table, counting configuration combinations before promising to test them all.'),
+  },
+};

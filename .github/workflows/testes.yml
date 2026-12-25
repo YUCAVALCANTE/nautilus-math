@@ -3,6 +3,7 @@ name: Testes
 # Roda a cada envio e a cada pull request: confere a sintaxe do JavaScript, as regras de matemática e o conteúdo
 # das missões, as páginas de SEO geradas, a ementa e o jogo inteiro no Chromium (as 6 missões jogadas de ponta a
 # ponta, revisão, certificado, idioma, teclado, celular e acessibilidade com axe).
+# O nível avançado tem um job só dele: gabaritos refeitos em Python por outro caminho e as 14 missões no navegador.
 on:
   push:
     branches: [main]  # nas outras branches, os testes rodam no pull request
@@ -22,7 +23,7 @@ jobs:
       - name: Respostas sem padrão (posição e tamanho das alternativas)
         run: node testes/respostas.mjs
       - name: Sintaxe do JavaScript
-        run: for f in js/*.js js/jogo/*.js testes/*.js testes/*.cjs testes/*.mjs ferramentas/*.js ferramentas/*.mjs; do node --check "$f"; done
+        run: for f in js/*.js js/jogo/*.js js/jogo/avancado/*.js conteudo/avancado/*.js testes/*.js testes/*.cjs testes/*.mjs ferramentas/*.js ferramentas/*.mjs; do node --check "$f"; done
       - name: Regras de matemática e conteúdo das missões
         run: node --test testes/logica.test.mjs testes/conteudo.test.mjs
       - name: Páginas de SEO em dia com o conteúdo
@@ -45,3 +46,26 @@ jobs:
           node testes/e2e.js http://localhost:8765/
           node testes/jogo.e2e.cjs http://localhost:8765/
           node testes/acessibilidade.mjs http://localhost:8765/
+
+  avancado:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Soluções, erros típicos, formas equivalentes e progresso antigo
+        run: node --test testes/avancado.test.mjs
+      - name: Gabaritos refeitos por outro caminho (sympy e numpy)
+        run: |
+          python3 -m venv /tmp/py && /tmp/py/bin/pip install --quiet sympy==1.14.0 numpy==2.5.5
+          node testes/avancado-amostras.mjs 12 > /tmp/amostras.json
+          /tmp/py/bin/python testes/avancado_confere.py /tmp/amostras.json
+      - name: As 14 missões, as regras e as telas no navegador
+        run: |
+          mkdir -p code-fauna/js && printf '// vazio nos testes\n' > code-fauna/js/medicao.js
+          npm install --no-save --no-audit --no-fund playwright@1.66.0 axe-core@4
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          node testes/avancado.e2e.mjs http://localhost:8765/
