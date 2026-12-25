@@ -20,7 +20,7 @@ function ok(cond, msg) {
   const manifesto = JSON.parse(fs.readFileSync(path.join(RAIZ, 'manifest.webmanifest'), 'utf8'));
   ok(manifesto.icons.every(i => fs.existsSync(path.join(RAIZ, i.src))), 'todos os ícones do manifest existem');
   const locais = [...html.matchAll(/(?:href|src)="([^"#:]+?)(?:#[^"]*)?"/g)].map(m => m[1]).filter(u => !u.startsWith('/'));
-  ok(locais.every(u => fs.existsSync(path.join(RAIZ, 'ementa', u))), 'todos os arquivos referenciados pela página existem');
+  ok(locais.every(u => fs.existsSync(path.join(RAIZ, 'ementa', u.split('?')[0]))), 'todos os arquivos referenciados pela página existem');
   ok(!/<script>(?!\s*$)/.test(html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')), 'nenhum script inline (CSP)');
   ok(!/style="/.test(html), 'nenhum estilo inline (CSP)');
   const jogoHtml = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
