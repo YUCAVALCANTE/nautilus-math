@@ -74,7 +74,7 @@ export default {
         B(`Quase tudo cancela: $${p.r}T(n) - T(n) = ${p.c}*${p.r}^(n + 1) - ${p.c}$.`, `Almost everything cancels: $${p.r}T(n) - T(n) = ${p.c}*${p.r}^(n + 1) - ${p.c}$.`),
         B(`Divida por ${p.r - 1}: $T(n) = ${p.c}(${p.r}^(n + 1) - 1)/${p.r - 1}$. O passo soma o nível $n + 1$, que tem $${p.c}*${p.r}^(n + 1)$ máquinas.`, `Divide by ${p.r - 1}: $T(n) = ${p.c}(${p.r}^(n + 1) - 1)/${p.r - 1}$. The step adds level $n + 1$, which has $${p.c}*${p.r}^(n + 1)$ machines.`),
       ],
-      concluir: p => B(`Confira o passo: $${p.c}(${p.r}^(n + 1) - 1)/${p.r - 1} + ${p.c}*${p.r}^(n + 1) = ${p.c}(${p.r}^(n + 2) - 1)/${p.r - 1}$. O último nível sozinho tem quase tudo: é por isso que árvores muito largas ficam rasas.`, `Check the step: $${p.c}(${p.r}^(n + 1) - 1)/${p.r - 1} + ${p.c}*${p.r}^(n + 1) = ${p.c}(${p.r}^(n + 2) - 1)/${p.r - 1}$. The last level alone holds almost everything: that is why very wide trees stay shallow.`),
+      concluir: p => B(`Confira o passo: $${p.c}(${p.r}^(n + 1) - 1)/${p.r - 1} + ${p.c}*${p.r}^(n + 1) = ${p.c}(${p.r}^(n + 2) - 1)/${p.r - 1}$. O último nível sozinho tem a maior parte das máquinas: é por isso que árvores muito largas ficam rasas.`, `Check the step: $${p.c}(${p.r}^(n + 1) - 1)/${p.r - 1} + ${p.c}*${p.r}^(n + 1) = ${p.c}(${p.r}^(n + 2) - 1)/${p.r - 1}$. The last level alone holds most of the machines: that is why very wide trees stay shallow.`),
     },
     {
       id: 'desigualdade',
@@ -135,7 +135,7 @@ export default {
           { id: 'x', tx: B(`Suponha que $${a}^n - 1$ seja múltiplo de ${d} para todo $n$.`, `Suppose $${a}^n - 1$ is a multiple of ${d} for every $n$.`), falsa: B('Essa linha supõe a conclusão inteira. A hipótese vale para **um** $n$ qualquer, e o passo leva ao seguinte.', 'That line assumes the whole conclusion. The hypothesis is for **one** arbitrary $n$, and the step leads to the next.') },
           { id: 'c', tx: B(`Vale $${a}^(n + 1) - 1 = ${a}(${a}^n - 1) + ${d}$.`, `We have $${a}^(n + 1) - 1 = ${a}(${a}^n - 1) + ${d}$.`), razao: 'alg' },
           { id: 'y', tx: B(`Vale $${a}^(n + 1) - 1 = ${a}(${a}^n - 1)$.`, `We have $${a}^(n + 1) - 1 = ${a}(${a}^n - 1)$.`), falsa: B(`Distribua: $${a}(${a}^n - 1) = ${a}^(n + 1) - ${a}$, e não $- 1$. Falta um pedaço.`, `Expand: $${a}(${a}^n - 1) = ${a}^(n + 1) - ${a}$, not $- 1$. A piece is missing.`) },
-          { id: 'm', tx: B(`As duas parcelas são múltiplas de ${d}, então $${a}^(n + 1) - 1$ também é.`, `Both terms are multiples of ${d}, so $${a}^(n + 1) - 1$ is too.`), usa: ['h', 'c'], razao: 'mult' },
+          { id: 'm', tx: B(`As duas parcelas são múltiplas de ${d}, então $${a}^(n + 1) - 1$ também é.`, `Both terms are multiples of ${d}, so $${a}^(n + 1) - 1$ is too.`), usa: ['h', 'c'], razao: 'mult', fbRazao: B('A hipótese garante só a primeira parcela. O que permite juntar as duas e concluir sobre a soma?', 'The hypothesis covers only the first term. What allows you to join both and conclude about the sum?') },
           { id: 'z', tx: B('Base e passo valem: a afirmação é verdadeira para todo $n ≥ 1$.', 'Base and step hold: the claim is true for every $n ≥ 1$.'), usa: ['b', 'm'], razao: 'ind' },
         ],
       }; },

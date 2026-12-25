@@ -31,6 +31,8 @@ const dados = {
 const tabela = p => ({ cab: [B('Hora', 'Hour'), ...T.map(t => B(String(t), String(t)))], linhas: [[B('Vazão (L/h)', 'Flow (L/h)'), ...p.y.map(String)]] });
 const quadro = (p, itens, alto = 1.15, ate = 11) => ({ x: [0, ate], y: [0, Math.max(...p.y, p.L) * alto], rotX: 'h', rotY: 'L/h', itens: [...itens, ...p.y.map((v, i) => ({ k: 'ponto', p: [T[i], v], cor: 'coral' }))] });
 const tolA = p => Math.max(.02, Math.abs(ajuste(T, p.y).a) * .004), tolB = p => Math.max(.1, Math.abs(ajuste(T, p.y).b) * .004);
+// as duas pontas da margem de 5%, uma antes e outra depois da hora prevista
+const temMargem = (p, ns) => { const l = [1 / 1.05, 1 / .95].map(c => instante({ ...p, L: p.L * c })).sort((a, b) => a - b), t = instante(p), d = [...new Set(ns)].filter(n => n > 5 && n < 25); return d.some(a => a < t && Math.abs(a - l[0]) <= .04 * l[0] && d.some(b => b > t && Math.abs(b - l[1]) <= .04 * l[1] && d.some(c => c > a && c < b))); };
 const temPerto = (ns, v, e) => ns.some(n => Math.abs(n - v) <= Math.abs(v) * e);
 
 export default {
@@ -154,25 +156,52 @@ export default {
     {
       id: 'defesa', dados, tipo: 'relatorio',
       titulo: B('Defenda o modelo', 'Defend the model'),
-      pedido: () => B('Escreva o relatório do comandante, com as suas palavras e os seus números. O jogo confere se os números citados batem com o seu caso. O argumento é seu, e ele fica guardado para você copiar ou imprimir.', 'Write the commander’s report, in your own words and with your own numbers. The game checks that the numbers you quote match your case. The argument is yours, and it is kept for you to copy or print.'),
+      pedido: () => B('Escreva o relatório do comandante, com as suas palavras e os seus números. O jogo confere três coisas: os números que você cita, um tamanho mínimo e duas perguntas sobre o argumento. **Ele não lê nem julga o texto.** Quem avalia o argumento é você, com a lista de critérios no fim, ou alguém a quem você mostrar.', 'Write the commander’s report, in your own words and with your own numbers. The game checks three things: the numbers you quote, a minimum length and two questions about the argument. **It does not read or judge the text.** The argument is assessed by you, with the list of criteria at the end, or by someone you show it to.'),
       tabela,
       campos: [
         { id: 'lei', t: 'area', rot: B('Que lei você escolheu e que medidas mostram que ela serve?', 'Which law did you choose, and which measurements show that it works?'), ajuda: B('Cite pelo menos duas medidas da tabela.', 'Quote at least two measurements from the table.'), exige: (p, ns) => (p.y.filter(v => ns.includes(v)).length >= 2 ? null : B('Cite pelo menos duas vazões da sua tabela, com o número exato. Sem elas, quem lê não tem como conferir.', 'Quote at least two flows from your table, with the exact number. Without them, the reader cannot check.')) },
-        { id: 'ordem', t: 'area', rot: B('O que o comandante deve esperar, e com que margem?', 'What should the commander expect, and with what margin?'), ajuda: B('Diga o limite, a hora prevista e a margem.', 'State the limit, the predicted hour and the margin.'), exige: (p, ns) => (!ns.includes(p.L) ? B(`Diga de que limite está falando: ${p.L} L/h.`, `Say which limit you mean: ${p.L} L/h.`) : !temPerto(ns, instante(p), .06) ? B('A hora prevista não está no texto, ou não bate com os seus dados. Volte ao exercício anterior e copie o número.', 'The predicted hour is not in the text, or does not match your data. Go back to the previous exercise and copy the number.') : ns.length < 4 ? B('Falta a margem: entre que horas isso pode acontecer?', 'The margin is missing: between which hours can it happen?') : null) },
+        { id: 'ordem', t: 'area', rot: B('O que o comandante deve esperar, e com que margem?', 'What should the commander expect, and with what margin?'), ajuda: B('Diga o limite, a hora prevista e a margem.', 'State the limit, the predicted hour and the margin.'), exige: (p, ns) => (!ns.includes(p.L) ? B(`Diga de que limite está falando: ${p.L} L/h.`, `Say which limit you mean: ${p.L} L/h.`) : !temPerto(ns, instante(p), .05) ? B('A hora prevista não está no texto, ou não bate com os seus dados. Volte ao exercício anterior e copie o número.', 'The predicted hour is not in the text, or does not match your data. Go back to the previous exercise and copy the number.') : !temMargem(p, ns) ? B('Falta a margem, ou ela não bate com o seu modelo. Diga entre que horas isso pode acontecer, com os dois números do exercício anterior.', 'The margin is missing, or it does not match your model. Say between which hours it can happen, with the two numbers from the previous exercise.') : null) },
         { id: 'falha', t: 'area', rot: B('Quando este modelo deixa de valer?', 'When does this model stop working?'), ajuda: B('Pense no que foi medido e no que foi suposto. Cite a última hora medida.', 'Think about what was measured and what was assumed. Quote the last measured hour.'), exige: (p, ns) => (ns.includes(10) ? null : B('As medidas param na hora 10, e a previsão vai além dela. Diga isso, com o número.', 'The measurements stop at hour 10, and the prediction goes beyond it. Say so, with the number.')) },
+        { id: 'sustenta', t: 'op', rot: B('Conferência 1: qual observação sobre as suas seis medidas sustenta a lei que você defendeu?', 'Check 1: which observation about your six measurements supports the law you defended?'), ops: [
+          ['reta', B('A vazão muda quase a mesma quantidade de litros por hora a cada duas horas.', 'The flow changes by almost the same number of litres per hour every two hours.')],
+          ['quad', B('A mudança da vazão aumenta de um intervalo para o outro, num ritmo quase constante.', 'The change in the flow grows from one interval to the next, at a nearly constant rate.')],
+          ['exp', B('A vazão é multiplicada por quase o mesmo fator a cada duas horas, e o fator é menor que 1.', 'The flow is multiplied by almost the same factor every two hours, and the factor is below 1.')],
+          ['zero', B('Os resíduos da melhor reta somam zero, e por isso a lei escolhida está demonstrada.', 'The residuals of the best line add to zero, and so the chosen law has been demonstrated.')]] },
+        { id: 'falhou', t: 'op', rot: B('Conferência 2: uma medida nova, na hora 12, cai bem fora dos 5% do seu modelo. O que o relatório precisa dizer?', 'Check 2: a new measurement, at hour 12, falls well outside the 5% of your model. What must the report say?'), ops: [
+          ['rever', B('Que o modelo falhou ali: confira o medidor e refaça a previsão com a medida nova.', 'That the model failed there: check the gauge and redo the prediction with the new measurement.')],
+          ['alarga', B('Que a margem agora é maior, do tamanho certo para a medida nova caber dentro dela.', 'That the margin is now wider, just enough for the new measurement to fit inside it.')],
+          ['ignora', B('Que a medida nova foi descartada, porque as seis primeiras já confirmaram a lei.', 'That the new measurement was discarded, because the first six had already confirmed the law.')]] },
       ],
-      certo: p => { const t = red(instante(p), 1); return {
+      // o que só uma pessoa consegue julgar: aparece como lista para marcar, e nada aqui trava a missão
+      criterios: [
+        B('A resposta ao comandante (hora e margem) aparece antes das contas.', 'The answer to the commander (hour and margin) comes before the calculations.'),
+        B('Digo qual lei escolhi e por que as outras duas não servem para as minhas medidas.', 'I say which law I chose and why the other two do not fit my measurements.'),
+        B('Cada afirmação sobre os dados vem com o número que a sustenta e a unidade dele.', 'Every claim about the data comes with the number that supports it, and its unit.'),
+        B('Separo o que foi medido (até a hora 10) do que é previsão.', 'I separate what was measured (up to hour 10) from what is predicted.'),
+        B('Conto uma suposição que, se falhar, muda a resposta, e digo como eu perceberia.', 'I state an assumption that would change the answer if it failed, and how I would notice.'),
+        B('Quem não viu as contas entende o texto e sabe o que fazer com ele.', 'Someone who has not seen the calculations understands the text and knows what to do with it.'),
+      ],
+      erros: p => [
+        ...(p.tipo === 'reta' ? [] : [{ c: 'sustenta', v: 'reta', fb: B('Calcule as cinco diferenças entre medidas vizinhas: elas não são parecidas entre si.', 'Work out the five differences between neighbouring measurements: they are not alike.') }]),
+        ...(p.tipo === 'quad' ? [] : [{ c: 'sustenta', v: 'quad', fb: B('Calcule as cinco diferenças e veja se cada uma é maior que a anterior, em tamanho. Aqui isso não acontece.', 'Work out the five differences and see whether each is larger than the one before, in size. Here that does not happen.') }]),
+        ...(p.tipo === 'exp' ? [] : [{ c: 'sustenta', v: 'exp', fb: B('Divida cada medida pela anterior: aqui a vazão sobe, então o fator passa de 1.', 'Divide each measurement by the one before: here the flow rises, so the factor is above 1.') }]),
+        { c: 'sustenta', v: 'zero', fb: B('Os resíduos da melhor reta somam zero com quaisquer medidas. Isso não separa uma lei da outra, e medidas nunca demonstram uma lei.', 'The residuals of the best line add to zero for any measurements. That does not tell one law from another, and measurements never demonstrate a law.') },
+        { c: 'falhou', v: 'alarga', fb: B('Uma margem que cresce até caber qualquer medida nunca pode estar errada, e por isso não informa nada.', 'A margin that grows until any measurement fits can never be wrong, and so it tells nothing.') },
+        { c: 'falhou', v: 'ignora', fb: B('Seis medidas não confirmam uma lei fora do trecho medido. Justamente a medida nova testa a previsão.', 'Six measurements do not confirm a law outside the measured range. The new measurement is exactly what tests the prediction.') },
+      ],
+      certo: p => { const t = red(instante(p), 1), l = [1 / 1.05, 1 / .95].map(c => red(instante({ ...p, L: p.L * c }), 1)).sort((a, b) => a - b); return {
         lei: `Comparei as medidas vizinhas e escolhi a forma mais simples que reproduz a vazão inicial de ${p.y[0]} litros por hora e a final de ${p.y[5]}, sem formar arco nos resíduos.`,
-        ordem: `A vazão deve chegar ao limite de ${p.L} litros por hora perto da hora ${t}. Como o modelo pode errar cinco por cento, isso pode acontecer entre ${red(t * .95, 1)} e ${red(t * 1.05, 1)} horas depois do começo.`,
+        ordem: `A vazão deve chegar ao limite de ${p.L} litros por hora perto da hora ${t}. Como o modelo pode errar cinco por cento, isso pode acontecer entre ${l[0]} e ${l[1]} horas depois do começo.`,
         falha: 'As medidas terminam na hora 10 e a previsão passa dela. Se o furo aumentar, a bomba falhar ou a pressão mudar, a lei deixa de valer e preciso medir novamente.',
+        sustenta: p.tipo, falhou: 'rever',
       }; },
-      falha: () => [{ lei: 'ok' }, { ordem: 'A vazão vai chegar ao limite em algum momento futuro que não sei dizer qual seria exatamente agora, comandante.' }],
+      falha: p => [{ lei: 'ok' }, { ordem: 'A vazão vai chegar ao limite em algum momento futuro que não sei dizer qual seria exatamente agora, comandante.' }, { ordem: `O limite de ${p.L} litros por hora deve chegar na hora ${red(instante(p), 1)}, medido em 2, 4 e 6 horas, com alguma margem que ainda não calculei direito.` }],
       dicas: p => [
         B('Escreva como se o leitor não tivesse visto as contas. Que números ele precisa para confiar em você?', 'Write as if the reader had not seen the calculations. Which numbers do they need to trust you?'),
         B('Primeiro a resposta, depois a margem, depois o motivo.', 'First the answer, then the margin, then the reason.'),
         B(`Um começo: “A vazão chega a ${p.L} L/h perto da hora …, entre … e …. A previsão passa da última medida, na hora 10, então…”.`, `A start: “The flow reaches ${p.L} L/h near hour …, between … and …. The prediction goes beyond the last measurement, at hour 10, so…”.`),
       ],
-      concluir: () => B('Você partiu de seis números e chegou a uma previsão com margem, limite e justificativa. É isso que se espera de quem trabalha com modelos.', 'You started from six numbers and reached a prediction with a margin, a limit and a justification. That is what is expected of someone who works with models.'),
+      concluir: () => B('Os números e as duas perguntas estão certos. Se o texto convence é outra questão, e o jogo não sabe responder: releia com a lista de critérios ou mostre a alguém. Você pode reescrever quando quiser.', 'The numbers and the two questions are right. Whether the text convinces is another matter, and the game cannot tell: reread it with the list of criteria or show it to someone. You can rewrite it whenever you like.'),
     },
   ],
   fecho: {

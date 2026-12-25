@@ -136,7 +136,7 @@ export default {
         B(`$abs(f(x) - f(${p.x0})) = ${Math.abs(p.a)} abs(x - ${p.x0})$. Para isso ficar abaixo de $ε$, a distância precisa ficar abaixo de quê?`, `$abs(f(x) - f(${p.x0})) = ${Math.abs(p.a)} abs(x - ${p.x0})$. For that to stay below $ε$, the distance must stay below what?`),
         B(`$δ = E/${Math.abs(p.a)}$. Para o quadrado: $abs(x^2 - ${p.c}^2) = abs(x - ${p.c}) abs(x + ${p.c})$, e perto de ${p.c} o segundo fator fica abaixo de ${2 * p.c + 1}. Divida ${p.e} por isso.`, `$δ = E/${Math.abs(p.a)}$. For the square: $abs(x^2 - ${p.c}^2) = abs(x - ${p.c}) abs(x + ${p.c})$, and near ${p.c} the second factor stays below ${2 * p.c + 1}. Divide ${p.e} by that.`),
       ],
-      concluir: () => B('Isso é a definição de **continuidade**: $∀ ε ∃ δ$. A ordem importa: o cliente escolhe o erro primeiro, e a sua resposta pode depender dele. É também o jeito de dimensionar a tolerância de um equipamento.', 'This is the definition of **continuity**: $∀ ε ∃ δ$. The order matters: the client picks the error first, and your answer may depend on it. It is also how equipment tolerances are set.'),
+      concluir: () => B('Isso é a definição de **continuidade** num ponto: $∀ ε > 0 ∃ δ > 0$ que serve para todo $x$ a menos de $δ$ do ponto. A ordem importa: o cliente escolhe o erro primeiro, e a sua resposta pode depender dele. É também o jeito de dimensionar a tolerância de um equipamento.', 'This is the definition of **continuity** at a point: $∀ ε > 0 ∃ δ > 0$ that works for every $x$ within $δ$ of the point. The order matters: the client picks the error first, and your answer may depend on it. It is also how equipment tolerances are set.'),
     },
     {
       id: 'irracional',
@@ -146,7 +146,7 @@ export default {
       prova: p => ({
         razoes: [['sup', B('é a suposição que quero derrubar', 'it is the assumption I want to break')], ['alg', B('conta: a mesma operação dos dois lados', 'algebra: the same operation on both sides')], ['def', B('definição de “divide”', 'definition of “divides”')], ['primo', B(`${p.p} é primo: se divide um produto, divide um dos fatores`, `${p.p} is prime: if it divides a product, it divides one of the factors`)], ['contra', B('contradiz uma linha anterior', 'it contradicts an earlier line')]],
         linhas: [
-          { id: 'h', tx: B(`Suponha $sqrt(${p.p}) = a/b$, com $a$ e $b$ inteiros positivos sem fator comum.`, `Suppose $sqrt(${p.p}) = a/b$, with $a$ and $b$ positive integers sharing no factor.`), razao: 'sup' },
+          { id: 'h', tx: B(`Suponha $sqrt(${p.p}) = a/b$, com $a$ e $b$ inteiros positivos sem fator comum maior que 1.`, `Suppose $sqrt(${p.p}) = a/b$, with $a$ and $b$ positive integers sharing no factor above 1.`), razao: 'sup' },
           { id: 'q', tx: B(`Então $a^2 = ${p.p} b^2$.`, `Then $a^2 = ${p.p} b^2$.`), usa: ['h'], razao: 'alg' },
           { id: 'x', tx: B(`Tirando a raiz, $a = ${p.p} b$.`, `Taking the root, $a = ${p.p} b$.`), falsa: B(`A raiz de $${p.p} b^2$ é $sqrt(${p.p}) b$, e $sqrt(${p.p})$ não é ${p.p}. Essa linha é falsa.`, `The root of $${p.p} b^2$ is $sqrt(${p.p}) b$, and $sqrt(${p.p})$ is not ${p.p}. That line is false.`) },
           { id: 'd', tx: B(`Logo ${p.p} divide $a^2$.`, `So ${p.p} divides $a^2$.`), usa: ['q'], razao: 'def' },

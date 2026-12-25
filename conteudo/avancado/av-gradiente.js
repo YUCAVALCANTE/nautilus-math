@@ -17,7 +17,7 @@ export default {
     B('Com duas variáveis, há uma inclinação para cada direção. A **derivada parcial** em $x$ congela o $y$, como se fosse um número, e deriva o resto. Escrevemos $f_x$ e $f_y$.', 'With two variables, there is a slope for each direction. The **partial derivative** in $x$ freezes $y$, as if it were a number, and differentiates the rest. We write $f_x$ and $f_y$.'),
     B('**Por que o gradiente aponta para a subida?** Andando um pouco, $(p, q)$, a altura muda perto de $f_x p + f_y q$. Isso é o produto escalar de $(f_x, f_y)$ com o passo. Entre passos do mesmo tamanho, o produto é maior quando os dois vetores têm a mesma direção. Para descer, vá ao contrário.', '**Why does the gradient point uphill?** Moving a little, $(p, q)$, the height changes by about $f_x p + f_y q$. That is the dot product of $(f_x, f_y)$ with the step. Among steps of the same length, the product is largest when both vectors share a direction. To descend, go the opposite way.'),
     B('O passo de descida é $$(x, y) - η (f_x, f_y)$$ e $η$ é o tamanho do passo. O gradiente é recalculado a cada parada, porque a inclinação muda.', 'The descent step is $$(x, y) - η (f_x, f_y)$$ and $η$ is the step size. The gradient is recomputed at every stop, because the slope changes.'),
-    B('**Quando o passo explode.** Em $f = a x^2/2$, o passo leva $x$ a $x - η a x = (1 - η a) x$. Cada passo multiplica a distância por $1 - η a$. Se esse número passar de 1 em módulo, a distância cresce. Num vale estreito, a direção mais íngreme dita o limite e a mais plana sofre com a lentidão.', '**When the step blows up.** In $f = a x^2/2$, the step takes $x$ to $x - η a x = (1 - η a) x$. Each step multiplies the distance by $1 - η a$. If that number exceeds 1 in absolute value, the distance grows. In a narrow valley, the steepest direction sets the limit and the flattest one pays with slowness.'),
+    B('**Quando o passo explode.** Em $f = a x^2/2$, com $a > 0$, o passo leva $x$ a $x - η a x = (1 - η a) x$. Cada passo multiplica a distância por $1 - η a$. Se esse número passar de 1 em módulo, a distância cresce. Num vale estreito, a direção mais íngreme dita o limite e a mais plana sofre com a lentidão.', '**When the step blows up.** In $f = a x^2/2$, with $a > 0$, the step takes $x$ to $x - η a x = (1 - η a) x$. Each step multiplies the distance by $1 - η a$. If that number exceeds 1 in absolute value, the distance grows. In a narrow valley, the steepest direction sets the limit and the flattest one pays with slowness.'),
   ],
   exemplo: {
     titulo: B('Um passo em $f(x, y) = x^2 + x y + 2y^2$', 'One step on $f(x, y) = x^2 + x y + 2y^2$'),
@@ -68,8 +68,9 @@ export default {
       conferir: (p, v, U) => {
         const [x, y] = v.d, cruz = x * p.g[1] - y * p.g[0], ponto = x * p.g[0] + y * p.g[1];
         if (!x && !y) return { c: 'd', fb: B('Esse vetor não aponta para lugar nenhum.', 'That vector points nowhere.') };
-        if (U.pertoDe(cruz, 0, 1e-6)) return ponto < 0 ? null : { c: 'd', fb: B('Essa é a subida mais forte. Para descer, inverta os dois sinais.', 'That is the steepest climb. To descend, flip both signs.') };
-        return { c: 'd', fb: U.pertoDe(ponto, 0) ? B('Nessa direção a altura não muda: é a curva de nível, perpendicular ao gradiente.', 'That way the height does not change: it is the contour line, perpendicular to the gradient.') : ponto < 0 ? B('Nessa direção ele desce, mas existe outra mais íngreme.', 'That way it descends, but a steeper one exists.') : B('Nessa direção a altura aumenta.', 'That way the height increases.') };
+        // meio grau de folga: (−0,38; −0,92) é (−5; −12)/13 arredondado, e serve
+        if (Math.abs(cruz) <= .009 * Math.hypot(x, y) * p.h) return ponto < 0 ? null : { c: 'd', fb: B('Essa é a subida mais forte. Para descer, inverta os dois sinais.', 'That is the steepest climb. To descend, flip both signs.') };
+        return { c: 'd', fb: Math.abs(ponto) <= .009 * Math.hypot(x, y) * p.h ? B('Nessa direção a altura não muda: é a curva de nível, perpendicular ao gradiente.', 'That way the height does not change: it is the contour line, perpendicular to the gradient.') : ponto < 0 ? B('Nessa direção ele desce, mas existe outra mais íngreme.', 'That way it descends, but a steeper one exists.') : B('Nessa direção a altura aumenta.', 'That way the height increases.') };
       },
       dicas: p => [
         B('O gradiente aponta para a subida mais forte. E a descida?', 'The gradient points to the steepest climb. What about the descent?'),
@@ -142,7 +143,7 @@ export default {
         B(`$h\'(x) = 12x(x - ${p.a})(x - ${p.b})$. Veja o sinal em cada trecho para saber para que lado o robô vai.`, `$h\'(x) = 12x(x - ${p.a})(x - ${p.b})$. Look at the sign on each stretch to see which way the robot goes.`),
         B(`$h(0) = 0$ e $h(${p.b}) = ${p.b}^3*(${2 * p.a} - ${p.b})$. O morro em ${p.a} separa as partidas.`, `$h(0) = 0$ and $h(${p.b}) = ${p.b}^3*(${2 * p.a} - ${p.b})$. The hill at ${p.a} separates the starts.`),
       ],
-      concluir: () => B('A descida acha um mínimo **local**. Só numa função **convexa**, em que todo segmento entre dois pontos do gráfico fica acima dele, o mínimo local é garantido como global. Fora disso, tente várias partidas.', 'Descent finds a **local** minimum. Only for a **convex** function, where every segment between two points of the graph stays above it, is a local minimum guaranteed to be global. Otherwise, try several starts.'),
+      concluir: () => B('A descida acha um mínimo **local**. Só numa função **convexa**, em que nenhum segmento entre dois pontos do gráfico passa por baixo dele, o mínimo local é garantido como global. Fora disso, tente várias partidas.', 'Descent finds a **local** minimum. Only for a **convex** function, where no segment between two points of the graph dips below it, is a local minimum guaranteed to be global. Otherwise, try several starts.'),
     },
     {
       id: 'bateria',

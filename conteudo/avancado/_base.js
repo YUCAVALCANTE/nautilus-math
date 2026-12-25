@@ -19,4 +19,6 @@ export const r = (v, c = 6) => Number(v.toFixed(c));
 export const det2 = M => M[0][0] * M[1][1] - M[0][1] * M[1][0];
 export const aplica = (M, v) => M.map(l => l.reduce((s, x, i) => s + x * v[i], 0));
 export const vezes = (A, Bm) => A.map(l => Bm[0].map((_, j) => l.reduce((s, x, k) => s + x * Bm[k][j], 0)));
+// inteiro grande com espaço fino a cada três algarismos: serve nos dois idiomas e não se confunde com casa decimal
+export const milhar = v => String(v).replace(/\B(?=(\d{3})+$)/g, '\u202f');
 export const faixa = (n, f) => Array.from({ length: n }, (_, i) => f(i));

@@ -3,7 +3,7 @@ import { B, mat, col, par, aplica, det2, r as red } from './_base.js';
 // matriz com autovalores l, m e autovetores u, v (inteiros, det(u, v) = ±1 para não sobrar fração)
 const monta = (l, m, u, v) => { const d = u[0] * v[1] - v[0] * u[1]; return [[(l * u[0] * v[1] - m * v[0] * u[1]) / d, (m - l) * u[0] * v[0] / d], [(l - m) * u[1] * v[1] / d, (m * u[0] * v[1] - l * v[0] * u[1]) / d]]; };
 const PARES = [[[1, 1], [1, 2]], [[1, 2], [1, 3]], [[2, 1], [1, 1]], [[3, 1], [2, 1]], [[1, -1], [2, -1]], [[1, 1], [0, 1]], [[1, 0], [1, 1]], [[1, -1], [-1, 2]], [[3, 2], [1, 1]]];
-const alinha = (v, u, U) => (v[0] || v[1]) && U.pertoDe(v[0] * u[1], v[1] * u[0], 1e-6);
+const alinha = (v, u, U) => (v[0] || v[1]) && Math.abs(v[0] * u[1] - v[1] * u[0]) <= .009 * Math.hypot(...v) * Math.hypot(...u); // meio grau: (0,45; 0,89) é (1; 2) arredondado
 
 export default {
   id: 'av-autovetores', estrato: 'estrutura', mundo: 5, quem: 'axiom', minutos: 50,
@@ -17,7 +17,7 @@ export default {
     B('Uma matriz costuma girar e esticar os vetores. Um **autovetor** é um vetor não nulo que não muda de direção: $A v = λ v$. O número $λ$ é o **autovalor**, o quanto ele estica.', 'A matrix usually rotates and stretches vectors. An **eigenvector** is a nonzero vector that keeps its direction: $A v = λ v$. The number $λ$ is the **eigenvalue**, how much it stretches.'),
     B('**De onde sai a equação?** $A v = λ v$ é o mesmo que $(A - λ I) v = 0$. Ou seja, $A - λ I$ esmaga um vetor não nulo, e isso só acontece quando o determinante dela é zero. Para $A = [a, b; c, d]$: $$λ^2 - (a + d) λ + (a d - b c) = 0$$', '**Where does the equation come from?** $A v = λ v$ is the same as $(A - λ I) v = 0$. So $A - λ I$ crushes a nonzero vector, and that only happens when its determinant is zero. For $A = [a, b; c, d]$: $$λ^2 - (a + d) λ + (a d - b c) = 0$$'),
     B('Duas conferências de graça: os autovalores **somam** $a + d$ e **multiplicam** $a d - b c$.', 'Two free checks: the eigenvalues **add** up to $a + d$ and **multiply** to $a d - b c$.'),
-    B('**Para que serve?** Se $x = p u + q v$, com $u$ e $v$ autovetores, então $A^n x = p λ^n u + q μ^n v$. Aplicar a matriz mil vezes vira elevar dois números a mil. O de maior módulo domina, e o sistema acaba apontando na direção dele.', '**What is it for?** If $x = p u + q v$, with $u$ and $v$ eigenvectors, then $A^n x = p λ^n u + q μ^n v$. Applying the matrix a thousand times becomes raising two numbers to the thousandth power. The largest in absolute value dominates, and the system ends up pointing its way.'),
+    B('**Para que serve?** Se $x = p u + q v$, com $u$ e $v$ autovetores, de fatores $λ$ e $μ$, então $A^n x = p λ^n u + q μ^n v$. Aplicar a matriz mil vezes vira elevar dois números a mil. O de maior módulo domina, desde que $x$ tenha um pouco da direção dele, e o sistema acaba apontando na direção dele.', '**What is it for?** If $x = p u + q v$, with $u$ and $v$ eigenvectors of factors $λ$ and $μ$, then $A^n x = p λ^n u + q μ^n v$. Applying the matrix a thousand times becomes raising two numbers to the thousandth power. The largest in absolute value dominates, as long as $x$ has some of its direction, and the system ends up pointing its way.'),
   ],
   exemplo: {
     titulo: B('Os autovetores de $[4, 1; 2, 3]$', 'The eigenvectors of $[4, 1; 2, 3]$'),
@@ -36,7 +36,7 @@ export default {
       gerar: r => { const [u, v] = r.um(PARES), l = r.um([2, 3, -1]), m = r.um([1, -2, .5]); return { u, v, l, m, A: monta(l, m, u, v).map(x => x.map(y => red(y))) }; },
       vale: p => p.l !== p.m && p.A.flat().every(x => Math.abs(x) < 13),
       pedido: p => B(`Gire o ângulo e veja o vetor $x$ e a imagem $A x$, com $A = ${mat(p.A)}$. Ache uma direção em que os dois ficam na mesma reta. Escreva um vetor dessa direção e por quanto ele é multiplicado.`, `Turn the angle and watch the vector $x$ and its image $A x$, with $A = ${mat(p.A)}$. Find a direction where both lie on the same line. Write a vector in that direction and the number that multiplies it.`),
-      figura: (p, v) => { const a = (Number(v.a) || 0) * Math.PI / 180, x = [2 * Math.cos(a), 2 * Math.sin(a)], y = aplica(p.A, x), M = 7, e = Math.min(1, M * .95 / Math.max(Math.abs(y[0]), Math.abs(y[1]), 1e-9)); return { x: [-M, M], y: [-M, M], iguais: true, desc: B(`O vetor x no ângulo ${v.a || 0} graus e a imagem dele pela matriz.`, `The vector x at ${v.a || 0} degrees and its image under the matrix.`), itens: [{ k: 'seg', a: x.map(q => q * 6), b: x.map(q => -q * 6), cor: 'bruma' }, { k: 'vetor', v: y.map(q => q * e), cor: 'ouro', rot: e < 1 ? B('A x (cortado)', 'A x (cut)') : 'A x' }, { k: 'vetor', v: x, cor: 'mar', rot: 'x' }] }; },
+      figura: (p, v) => { const a = (Number(v.a) || 0) * Math.PI / 180, x = [2 * Math.cos(a), 2 * Math.sin(a)], y = aplica(p.A, x), M = 7, e = Math.min(1, M * .95 / Math.max(Math.abs(y[0]), Math.abs(y[1]), 1e-9)); return { x: [-M, M], y: [-M, M], iguais: true, desc: B(`O vetor x no ângulo ${v.a || 0} graus e a imagem dele pela matriz.`, `The vector x at ${v.a || 0} degrees and its image under the matrix.`), itens: [{ k: 'seg', a: x.map(q => q * 6), b: x.map(q => -q * 6), cor: 'bruma', trac: true }, { k: 'vetor', v: y.map(q => q * e), cor: 'ouro', rot: e < 1 ? B('A x (cortado)', 'A x (cut)') : 'A x' }, { k: 'vetor', v: x, cor: 'mar', rot: 'x' }] }; },
       campos: [{ id: 'a', t: 'regua', min: 0, max: 180, passo: 1, inicio: 90, sufixo: '°', rot: B('Ângulo de $x$', 'Angle of $x$') }, { id: 'v', t: 'vet', n: 2, rot: B('Vetor que não gira', 'Vector that does not turn') }, { id: 'l', t: 'num', rot: B('Fator $λ$', 'Factor $λ$') }],
       livres: ['v', 'l'],
       certo: p => ({ v: p.u, l: p.l }),
@@ -50,7 +50,7 @@ export default {
         return { c: 'l', fb: U.pertoDe(v.l, -ig) ? B('O tamanho está certo. Repare se a imagem aponta para o mesmo lado ou para o lado contrário.', 'The size is right. Notice whether the image points the same way or the opposite way.') : B(`A direção está certa: a imagem é $${par(w.map(q => red(q, 3)))}$. Por quanto o seu vetor foi multiplicado?`, `The direction is right: the image is $${par(w.map(q => red(q, 3)))}$. By how much was your vector multiplied?`) };
       },
       dicas: p => [
-        B('Gire devagar até a seta dourada cair em cima da linha tracejada, no mesmo sentido ou no oposto.', 'Turn slowly until the golden arrow falls on the guide line, pointing the same way or the opposite way.'),
+        B('Gire devagar até a seta dourada cair em cima da linha tracejada, no mesmo sentido ou no oposto.', 'Turn slowly until the golden arrow falls on the dashed line, pointing the same way or the opposite way.'),
         B(`Há duas direções. Uma delas está perto de ${Math.round(((Math.atan2(p.u[1], p.u[0]) * 180 / Math.PI) + 180) % 180)}°. Traduza o ângulo em coordenadas inteiras, como (1, 2).`, `There are two directions. One of them is near ${Math.round(((Math.atan2(p.u[1], p.u[0]) * 180 / Math.PI) + 180) % 180)}°. Turn the angle into integer coordinates, such as (1, 2).`),
         B(`Teste $${par(p.u)}$: multiplique pela matriz e compare com o original.`, `Test $${par(p.u)}$: multiply it by the matrix and compare with the original.`),
       ],
@@ -61,7 +61,7 @@ export default {
       titulo: B('Da equação aos vetores', 'From the equation to the vectors'),
       gerar: r => { const [u, v] = r.um(PARES), [l, m] = r.distintos(2, -4, 7); return { u, v, l, m, A: monta(l, m, u, v) }; },
       vale: p => p.l && p.m && p.l !== -p.m && p.A.flat().every(x => Math.abs(x) < 20) && p.A[0][1] !== 0 && Math.abs(p.l) !== Math.abs(p.m) && p.l !== p.A[0][0] && p.m !== p.A[0][0],
-      pedido: p => B(`Para $A = ${mat(p.A)}$, escreva o polinômio $det(A - λ I)$ usando a letra L no lugar de $λ$. Ache os dois autovalores e um autovetor do **maior** deles.`, `For $A = ${mat(p.A)}$, write the polynomial $det(A - λ I)$ using the letter L for $λ$. Find both eigenvalues and one eigenvector of the **larger** one.`),
+      pedido: p => B(`Para $A = ${mat(p.A)}$, escreva o polinômio $det(A - λ I)$ usando a letra L no lugar de $λ$. Ache os dois autovalores e um autovetor do **maior** deles, contando o sinal (2 é maior que $-5$).`, `For $A = ${mat(p.A)}$, write the polynomial $det(A - λ I)$ using the letter L for $λ$. Find both eigenvalues and one eigenvector of the **larger** one, sign included (2 is larger than $-5$).`),
       campos: [{ id: 'q', t: 'expr', vars: ['L'], rot: B('Polinômio', 'Polynomial') }, { id: 'l', t: 'conj', rot: B('Autovalores (separe com ;)', 'Eigenvalues (separate with ;)') }, { id: 'v', t: 'vet', n: 2, rot: B('Autovetor do maior', 'Eigenvector of the larger') }],
       livres: ['v'],
       certo: p => ({ q: `L^2-(${p.l + p.m})L+(${p.l * p.m})`, l: [p.l, p.m], v: p.l > p.m ? p.u : p.v }),
@@ -154,6 +154,6 @@ export default {
   ],
   fecho: {
     limites: B('Nem toda matriz tem autovetores reais (um giro não tem) nem direções suficientes para cobrir o plano. E, se os dois maiores autovalores têm quase o mesmo módulo, o método da potência demora muito.', 'Not every matrix has real eigenvectors (a rotation has none) or enough directions to span the plane. And if the two largest eigenvalues are nearly equal in absolute value, the power method takes very long.'),
-    trabalho: B('Ranking de páginas, vibração de pontes, estabilidade de sistemas de controle, redução de dimensões, modelos de população. Se o maior autovalor passa de 1, o sistema cresce; se fica abaixo, ele morre.', 'Page ranking, bridge vibration, stability of control systems, dimensionality reduction, population models. If the largest eigenvalue is above 1, the system grows; if below, it dies out.'),
+    trabalho: B('Ranking de páginas, vibração de pontes, estabilidade de sistemas de controle, redução de dimensões, modelos de população. Se o maior autovalor, em módulo, passa de 1, o sistema cresce; se fica abaixo, ele morre.', 'Page ranking, bridge vibration, stability of control systems, dimensionality reduction, population models. If the largest eigenvalue, in absolute value, is above 1, the system grows; if below, it dies out.'),
   },
 };

@@ -117,13 +117,15 @@ export default {
         return { V, x, s, t, S: red(aplica([s], x)[0] / V), T: red(aplica([t], x)[0] / V) };
       },
       vale: p => p.x[2] > 0 && new Set(p.x).size === 3 && det3([[1, 1, 1], p.s, p.t]) !== 0,
-      pedido: p => B(`Agora o caso do aquário. O tanque pede $${p.V / 1000}$ m³ de água com $${p.S}$ g/L de sal a $${p.T}$ °C. Escreva a matriz do sistema (três coeficientes e o lado direito, uma exigência por linha) e quantos **litros** saem de cada reservatório.`, `Now the aquarium. The tank needs $${p.V / 1000}$ m³ of water with $${p.S}$ g/L of salt at $${p.T}$ °C. Write the matrix of the system (three coefficients and the right-hand side, one requirement per row) and how many **litres** come from each reservoir.`),
+      pedido: p => B(`Agora o caso do aquário. O tanque pede $${p.V / 1000}$ m³ de água com $${p.S}$ g/L de sal a $${p.T}$ °C. Suponha que os volumes se somam e que um litro de qualquer das três precisa do mesmo calor para subir 1 °C; assim a temperatura final é a média ponderada pelos volumes. Escreva a matriz do sistema (três coeficientes e o lado direito, uma exigência por linha) e quantos **litros** saem de cada reservatório.`, `Now the aquarium. The tank needs $${p.V / 1000}$ m³ of water with $${p.S}$ g/L of salt at $${p.T}$ °C. Assume that volumes add up and that a litre of any of the three takes the same heat to warm by 1 °C, so the final temperature is the average weighted by volume. Write the matrix of the system (three coefficients and the right-hand side, one requirement per row) and how many **litres** come from each reservoir.`),
       tabela: p => ({ cab: [B('Reservatório', 'Reservoir'), B('Sal (g/L)', 'Salt (g/L)'), B('Temperatura (°C)', 'Temperature (°C)')], linhas: ['A', 'B', 'C'].map((n, i) => [n, `$${p.s[i]}$`, `$${p.t[i]}$`]) }),
       campos: [
         { id: 'M', t: 'mat', l: 3, k: 4, div: 3, rot: B('Matriz do sistema', 'System matrix') },
         { id: 'x', t: 'vet', n: 3, rot: B('Litros de A, B e C', 'Litres from A, B and C') },
       ],
       livres: ['M'],
+      falha: p => [{ M: [1, 0, 0, p.x[0], 0, 1, 0, p.x[1], 0, 0, 1, p.x[2]] }],
+      aceita: p => [{ M: [...p.s, red(p.S * p.V), 1, 1, 1, p.V, ...p.t, red(p.T * p.V)] }],
       certo: p => ({ M: [[1, 1, 1, p.V], [...p.s, red(p.S * p.V)], [...p.t, red(p.T * p.V)]], x: p.x }),
       erros: p => [{ c: 'x', v: p.x.map(v => `${v}/1000`), fb: B('Os números estão certos, mas em metros cúbicos. A pergunta pede litros: 1 m³ tem 1000 L.', 'The numbers are right, but in cubic metres. The question asks for litres: 1 m³ holds 1000 L.') }],
       conferir: (p, v, U) => {
@@ -135,6 +137,10 @@ export default {
           if (L.some(l => [p.S, p.T].some(z => U.pertoDe(l[3], z)))) return { c: 'M', fb: B('A média de sal vale para a mistura toda. Multiplique pelo volume: gramas de sal que entram = concentração final vezes volume total. O mesmo vale para a temperatura.', 'The average salt holds for the whole mix. Multiply by the volume: grams of salt going in = final concentration times total volume. The same goes for temperature.') };
           return { c: 'M', fb: B(`A linha ${i + 1} não é cumprida pela mistura certa. Que exigência ela representa: volume, sal ou calor?`, `Row ${i + 1} is not met by the right mix. Which requirement does it stand for: volume, salt or heat?`) };
         }
+        // a solução certa também cumpre x = 200, y = 300…: a matriz pedida é a das três exigências do enunciado
+        const exig = [[1, 1, 1, p.V], [...p.s, p.S * p.V], [...p.t, p.T * p.V]];
+        const solta = L.findIndex(l => !exig.some(e => { const k = l[0] / e[0]; return k && l.every((z, j) => U.pertoDe(z, k * e[j], 1e-7)); }));
+        if (solta >= 0) return { c: 'M', fb: B(`A linha ${solta + 1} é verdadeira para a mistura, mas não é uma das exigências do tanque. Escreva o volume, o sal e o calor com os números da tabela, antes de escalonar.`, `Row ${solta + 1} is true for the mix, but it is not one of the tank’s requirements. Write volume, salt and heat with the numbers from the table, before any elimination.`) };
         return det3(C) === 0 ? { c: 'M', fb: B('As três linhas repetem a mesma informação. Volume, sal e temperatura precisam aparecer.', 'The three rows repeat the same information. Volume, salt and temperature must all appear.') } : null;
       },
       dicas: p => [

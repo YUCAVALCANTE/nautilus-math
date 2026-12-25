@@ -46,6 +46,8 @@ export const erroDe = (pt, en) => new Erro(pt, en);
 function fichas(texto, exib) {
   let t = String(texto ?? '').replace(/[−–—]/g, '-').replace(/[×·⋅]/g, '*').replace(/÷/g, '/').replace(/√/g, ' sqrt').replace(/π/g, ' pi ').replace(/\*\*/g, '^').replace(/\u00a0/g, ' ');
   t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ⁿ]+/g, m => `^(${[...m].map(c => SOBRE[c]).join('')})`);
+  // milhar escrito com espaço (10 000) ou com dois pontos ou mais (1.234.567) não deixa dúvida e vale como inteiro
+  if (!exib) t = t.replace(/(?<![\d.,]\s?)\d{1,3}(?:[ \u202f]\d{3})+(?![\d.,]|\s\d)/g, m => m.replace(/\s/g, '')).replace(/(?<![\d.,])\d{1,3}(?:([.,])\d{3})(?:\1\d{3})+(?![\d.,])/g, m => m.replace(/[.,]/g, ''));
   const out = [], pilha = [];
   let i = 0;
   while (i < t.length) {
@@ -76,6 +78,7 @@ function fichas(texto, exib) {
 // Precedência: + −  <  * / (e a multiplicação sem sinal, 2x)  <  menos unário  <  ^  <  ! % '
 export function ler(texto, { vars = [], exib = false } = {}) {
   if (!String(texto ?? '').trim()) throw new Erro('Falta preencher.', 'This is still empty.');
+  if (!exib && String(texto).length > 240) throw new Erro('Essa conta está comprida demais. Simplifique antes de escrever.', 'That calculation is too long. Simplify before writing it.');
   const F = fichas(texto, exib);
   let i = 0;
   const ve = t => F[i]?.t === t;
@@ -112,6 +115,9 @@ export function ler(texto, { vars = [], exib = false } = {}) {
     const b = posfixo();
     if (!ve('^')) return b;
     i++;
+    const k = F[i]?.t === '-' || F[i]?.t === '+' ? i + 1 : i;
+    // e^2x é (e^2)·x para a máquina, e quase sempre a pessoa quis e^(2x): melhor perguntar do que corrigir outra conta
+    if (!exib && (b.t === 'num' || b.t === 'cte') && F[k]?.t === 'num' && F[k + 1]?.t === 'id' && !F[k].esp) throw new Erro('Ponha o expoente inteiro entre parênteses: e^(2x), 3^(2n).', 'Put the whole exponent in parentheses: e^(2x), 3^(2n).');
     return { t: 'op', o: '^', a: b, b: ve('-') || ve('+') ? unario() : potencia() };
   }
   function posfixo() {
@@ -155,6 +161,13 @@ export function ler(texto, { vars = [], exib = false } = {}) {
     if (f.t === 'sep') throw new Erro(`Falta algo antes de “${f.s}”.`, `Something is missing before “${f.s}”.`);
     throw new Erro(`Falta algo antes de “${f.t}”.`, `Something is missing before “${f.t}”.`);
   }
+  // "xsqrt" → x, sqrt: letras daqui, e, pi e nomes de função
+  function separar(nome) {
+    if (!nome) return [];
+    const min = nome.toLowerCase(), pedacos = [...Object.keys(FUNCOES).filter(f => f.length > 1), 'pi', ...vars, 'e'].filter(q => (vars.includes(q) || q === 'e' ? nome : min).startsWith(q)).sort((a, b) => b.length - a.length);
+    for (const q of pedacos) { const resto = separar(nome.slice(q.length)); if (resto) return [q, ...resto]; }
+    return null;
+  }
   function identificador(nome) {
     const min = nome.toLowerCase();
     if (vars.includes(nome)) return { t: 'var', n: nome };
@@ -165,7 +178,9 @@ export function ler(texto, { vars = [], exib = false } = {}) {
       if (ve('^') && !exib) throw new Erro(`Escreva a potência por fora: (${nome}(x))^2.`, `Write the power outside: (${nome}(x))^2.`);
       if (ve('(')) { const args = argumentos(); if (args.length !== 1) throw new Erro(`${nome} pede um valor só.`, `${nome} takes a single value.`); return { t: 'fn', n: fn, args }; }
       if (!comecaFator() && !ve('-')) throw new Erro(`Falta o valor dentro de ${nome}.`, `The value inside ${nome} is missing.`);
-      return { t: 'fn', n: fn, args: [potencia()] };
+      const dentro = potencia();
+      if (!exib && comecaFator()) throw new Erro(`Não sei até onde vai ${nome}. Use parênteses: ${nome}(…).`, `I can't tell where ${nome} ends. Use parentheses: ${nome}(…).`);
+      return { t: 'fn', n: fn, args: [dentro] };
     }
     if (min === 'log') throw new Erro('“log” tem mais de uma base. Use ln, log2 ou log10.', '“log” has more than one base. Use ln, log2 or log10.');
     if (min === 'pi') return { t: 'cte', n: 'π', v: Math.PI };
@@ -174,8 +189,9 @@ export function ler(texto, { vars = [], exib = false } = {}) {
     if (nome === '∞' || min === 'inf') return { t: 'cte', n: '∞', v: Infinity };
     // letras juntas: xy vira x·y quando as duas são variáveis daqui
     if (nome.length > 1) {
-      const letras = [...nome];
-      if (letras.every(l => vars.includes(l) || l === 'e')) return letras.map(l => l === 'e' && !vars.includes('e') ? { t: 'cte', n: 'e', v: Math.E } : { t: 'var', n: l }).reduce((a, b) => ({ t: 'op', o: '*', imp: true, a, b }));
+      // devolve as letras à fila, uma a uma, para o que vem depois valer só para a última: em xe^(2x) a base é e, em mn! o fatorial é de n
+      const partes = separar(nome);
+      if (partes?.length > 1) { F.splice(--i, 1, ...partes.map(q => ({ t: 'id', s: q }))); return primario(); }
     }
     const outra = vars.find(v => v.toLowerCase() === min);
     if (outra) return { t: 'var', n: outra };
@@ -219,7 +235,7 @@ export function exato(a) {
     case 'op': {
       const x = exato(a.a), y = exato(a.b);
       if (!x || !y) return null;
-      if (a.o === '^') { if (y.d !== 1n || y.n > 400n || y.n < -400n || (x.zero && y.n <= 0n)) return null; const k = y.n < 0n ? -y.n : y.n, r = new Fr(x.n ** k, x.d ** k); return y.n < 0n ? new Fr(r.d, r.n) : r; }
+      if (a.o === '^') { if (y.d !== 1n || y.n > 400n || y.n < -400n || (x.zero && y.n <= 0n)) return null; if ((x.n.toString(16).length + x.d.toString(16).length) * Math.abs(Number(y.n)) > 4000) return null; const k = y.n < 0n ? -y.n : y.n, r = new Fr(x.n ** k, x.d ** k); return y.n < 0n ? new Fr(r.d, r.n) : r; }
       if (a.o === '/' && y.zero) return null;
       return { '+': 'mais', '-': 'menos', '*': 'vezes', '/': 'por' }[a.o] && x[{ '+': 'mais', '-': 'menos', '*': 'vezes', '/': 'por' }[a.o]](y);
     }
@@ -227,6 +243,10 @@ export function exato(a) {
   }
 }
 export const literal = a => (a.t === 'num' ? a : a.t === 'neg' || a.t === 'par' ? literal(a.a) : null);
+// o decimal que a pessoa escreveu e quantas casas ele tem de verdade: 15,4% são três casas (0,154)
+const decimalDe = a => { const pct = a.t === 'pct', l = literal(pct ? a.a : a); return l && { sig: l.s.replace('.', '').replace(/^0+/, '').length, casas: (l.s.split('.')[1]?.length || 0) + (pct ? 2 : 0), zero: Number(l.s) === 0 }; };
+// arredondou certo, mas com casas de menos (0,3 para 1/3)
+export function curtoDemais(arv, certo) { const d = decimalDe(arv); return !!d && !d.zero && !Number.isInteger(certo) && (d.casas < 2 || d.sig < 2) && Math.abs(avaliar(arv) - certo) <= 0.5 * 10 ** -d.casas * (1 + 1e-9); }
 
 // ---------- comparação ----------
 export const pertoDe = (a, b, tol = 1e-9) => Number.isFinite(a) && Number.isFinite(b) ? Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b)) : a === b;
@@ -239,10 +259,10 @@ export function numeroBate(arv, certo, { tol = 0, exato: soExato = false } = {})
   if (!Number.isFinite(v)) return false;
   if (pertoDe(v, certo, 1e-10) || Math.abs(v - certo) <= tol) return true;
   if (soExato) return false;
-  const lit = literal(arv), casas = lit?.s.split('.')[1]?.length || 0;
-  if (casas < 2 || Number.isInteger(certo) || Number(lit.s) === 0) return false;
-  const sig = lit.s.replace('.', '').replace(/^0+/, '').length;
-  return sig >= 2 && Math.abs(v - certo) <= 0.5 * 10 ** -casas * (1 + 1e-9);
+  const d = decimalDe(arv);
+  if (!d || d.zero || d.casas < 2 || d.sig < 2 || Number.isInteger(certo)) return false;
+  if (d.sig >= 4 && Math.abs(v - certo) < 10 ** -d.casas) return true; // copiou da calculadora e cortou o fim em vez de arredondar
+  return Math.abs(v - certo) <= 0.5 * 10 ** -d.casas * (1 + 1e-9);
 }
 
 // Pontos fixos para comparar expressões: longe de zeros comuns, com sinais dos dois lados.
@@ -301,6 +321,8 @@ export function lerIntervalo(texto) {
       const a = num(x), b = num(y);
       return { a, b, fa: '≤≥'.includes(o1), fb: '≤≥'.includes(o2) };
     }
+    m = p.match(/^([^<≤>≥]*[\d)∞])\s*([<≤>≥])\s*[a-zλη]$/iu); // 5 > x
+    if (m) p = `x ${{ '<': '>', '>': '<', '≤': '≥', '≥': '≤' }[m[2]]} ${m[1]}`;
     m = p.match(/^[a-zλη]\s*([<≤>≥])\s*(.+)$/iu);
     if (m) { const v = num(m[2]), f = '≤≥'.includes(m[1]); return '<≤'.includes(m[1]) ? { a: -Infinity, b: v, fa: false, fb: f } : { a: v, b: Infinity, fa: f, fb: false }; }
     throw new Erro('Escreva como intervalo, por exemplo ]0; 5] ou 0 < x ≤ 5.', 'Write it as an interval, for example (0; 5] or 0 < x ≤ 5.');
@@ -314,7 +336,9 @@ export function lerIntervalo(texto) {
   return out;
 }
 export function compararIntervalos(x, y) { // 'igual' | 'pontas' (mesmos números, abertura trocada) | 'outro'
-  const mesmos = x.length === y.length && x.every((p, k) => pertoDe(p.a, y[k].a, 5e-3) && pertoDe(p.b, y[k].b, 5e-3));
+  // decimal arredondado vale, mas a folga encolhe com o número: 0,048 não passa por 0,05
+  const ponta = (a, b) => pertoDe(a, b) || (Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= Math.min(5e-3, .012 * Math.abs(b)));
+  const mesmos = x.length === y.length && x.every((p, k) => ponta(p.a, y[k].a) && ponta(p.b, y[k].b));
   if (!mesmos) return 'outro';
   return x.every((p, k) => p.fa === y[k].fa && p.fb === y[k].fb) ? 'igual' : 'pontas';
 }
@@ -323,8 +347,8 @@ export function compararIntervalos(x, y) { // 'igual' | 'pontas' (mesmos número
 export function lerConjunto(texto) {
   const t = String(texto ?? '').trim().replace(/^\{|\}$/g, '');
   if (!t) throw new Erro('Falta preencher.', 'This is still empty.');
-  const partes = t.includes(';') ? t.split(';') : /,\s/.test(t) ? t.split(/,\s+/) : /\se\s|\sand\s/.test(t) ? t.split(/\s(?:e|and)\s/) : t.split(',');
-  return partes.map(p => p.trim()).filter(Boolean).map(p => avaliar(ler(p)));
+  const partes = t.includes(';') ? t.split(';') : /,\s/.test(t) ? t.split(/,\s+/) : /\se\s|\sand\s/.test(t) ? t.split(/\s(?:e|and)\s/) : t.startsWith('±') ? [t] : t.split(',');
+  return partes.map(p => p.trim().replace(/^[a-zλη]\s*=\s*/iu, '')).filter(Boolean).flatMap(p => (/^(±|\+\/?-)/.test(p) ? [p.replace(/^(±|\+\/?-)/, ''), `-(${p.replace(/^(±|\+\/?-)/, '')})`] : [p])).map(p => avaliar(ler(p)));
 }
 
 // ---------- inteiros ----------

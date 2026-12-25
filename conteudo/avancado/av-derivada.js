@@ -9,10 +9,10 @@ export default {
     B('Existe uma velocidade no meio que gasta menos por quilômetro. Para achá-la sem testar todas, é preciso derivar uma função que ninguém deu pronta.', 'Somewhere in between, a speed burns least per kilometre. To find it without testing them all, you need to differentiate a function nobody handed you.'),
   ],
   ideia: [
-    B('A derivada é o limite da inclinação entre dois pontos cada vez mais próximos: $$f\'(x) = lim(h → 0; (f(x + h) - f(x))/h)$$ Dela saem as regras. Ninguém precisa voltar ao limite a cada conta.', 'The derivative is the limit of the slope between two points that get ever closer: $$f\'(x) = lim(h → 0; (f(x + h) - f(x))/h)$$ The rules come from it. Nobody needs to return to the limit for every calculation.'),
+    B('A derivada é o limite, quando ele existe, da inclinação entre dois pontos cada vez mais próximos: $$f\'(x) = lim(h → 0; (f(x + h) - f(x))/h)$$ Dela saem as regras. Ninguém precisa voltar ao limite a cada conta.', 'The derivative is the limit, when it exists, of the slope between two points that get ever closer: $$f\'(x) = lim(h → 0; (f(x + h) - f(x))/h)$$ The rules come from it. Nobody needs to return to the limit for every calculation.'),
     B('**Produto.** Pense num retângulo de lados $f$ e $g$ que crescem um pouco. A área ganha uma faixa de cada lado, $g*f\'$ e $f*g\'$, e um cantinho tão pequeno que some no limite: $(f g)\' = f\' g + f g\'$.', '**Product.** Think of a rectangle with sides $f$ and $g$ that grow slightly. The area gains a strip on each side, $g*f\'$ and $f*g\'$, and a corner so small that it vanishes in the limit: $(f g)\' = f\' g + f g\'$.'),
     B('**Cadeia.** Se $u$ muda 3 vezes mais rápido que $x$, e $y$ muda 2 vezes mais rápido que $u$, então $y$ muda 6 vezes mais rápido que $x$. As taxas se multiplicam: $$(f(g(x)))\' = f\'(g(x)) g\'(x)$$', '**Chain.** If $u$ changes 3 times as fast as $x$, and $y$ changes 2 times as fast as $u$, then $y$ changes 6 times as fast as $x$. Rates multiply: $$(f(g(x)))\' = f\'(g(x)) g\'(x)$$'),
-    B('Para o resto bastam poucas fichas: $(x^n)\' = n x^(n - 1)$, $(e^x)\' = e^x$, $(ln(x))\' = 1/x$, $(sin(x))\' = cos(x)$ e $(cos(x))\' = -sin(x)$.', 'A few entries cover the rest: $(x^n)\' = n x^(n - 1)$, $(e^x)\' = e^x$, $(ln(x))\' = 1/x$, $(sin(x))\' = cos(x)$ and $(cos(x))\' = -sin(x)$.'),
+    B('Para o resto bastam poucas fichas: $(x^n)\' = n x^(n - 1)$, $(e^x)\' = e^x$, $(ln(x))\' = 1/x$ para $x > 0$, $(sin(x))\' = cos(x)$ e $(cos(x))\' = -sin(x)$.', 'A few entries cover the rest: $(x^n)\' = n x^(n - 1)$, $(e^x)\' = e^x$, $(ln(x))\' = 1/x$ for $x > 0$, $(sin(x))\' = cos(x)$ and $(cos(x))\' = -sin(x)$.'),
   ],
   exemplo: {
     titulo: B('Derivar $x^2 e^(3x)$', 'Differentiating $x^2 e^(3x)$'),
@@ -71,7 +71,7 @@ export default {
       id: 'produto',
       titulo: B('Duas coisas mudando juntas', 'Two things changing at once'),
       gerar: r => ({ a: r.int(2, 9), b: r.int(1, 9), k: r.um([2, 3, 4, 5]) }),
-      vale: p => p.a !== p.b,
+      vale: p => p.a !== p.b && p.k - p.b / p.a >= .5, // sempre há um pico depois do começo
       pedido: p => B(`A dose de um remédio no sangue de uma tartaruga segue $C(t) = (${p.a}t + ${p.b}) e^(-t/${p.k})$, com $t$ em horas. Ache $C\'(t)$. Depois ache o instante em que a concentração para de subir.`, `The dose of a medicine in a turtle’s blood follows $C(t) = (${p.a}t + ${p.b}) e^(-t/${p.k})$, with $t$ in hours. Find $C\'(t)$. Then find the moment when the concentration stops rising.`),
       figura: p => ({ x: [0, 5 * p.k], y: [0, Math.max(p.b, p.a * p.k) * 1.05], desc: B('Concentração ao longo do tempo: sobe, chega a um pico e cai.', 'Concentration over time: it rises, peaks and falls.'), rotX: 't (h)', rotY: 'C', itens: [{ k: 'curva', f: x => (p.a * x + p.b) * Math.exp(-x / p.k), cor: 'ouro' }] }),
       campos: [{ id: 'd', t: 'expr', vars: ['t'], dominio: { t: [0, 9] }, rot: B("$C'(t)$", "$C'(t)$") }, { id: 't', t: 'num', rot: B('Instante do pico (horas)', 'Time of the peak (hours)') }],
@@ -88,7 +88,7 @@ export default {
         B(`$f = ${p.a}t + ${p.b}$, com $f\' = ${p.a}$. $g = e^(-t/${p.k})$, com $g\' = -(1/${p.k}) e^(-t/${p.k})$.`, `$f = ${p.a}t + ${p.b}$, with $f\' = ${p.a}$. $g = e^(-t/${p.k})$, with $g\' = -(1/${p.k}) e^(-t/${p.k})$.`),
         B(`Ponha $e^(-t/${p.k})$ em evidência: ele nunca é zero. No pico, $${p.a} - (${p.a}t + ${p.b})/${p.k} = 0$.`, `Factor out $e^(-t/${p.k})$: it is never zero. At the peak, $${p.a} - (${p.a}t + ${p.b})/${p.k} = 0$.`),
       ],
-      concluir: p => { const t = p.k - p.b / p.a; return t > 0 ? B(`Pico em cerca de ${red(t, 2)} horas. No pico a derivada é zero: o que entra empata com o que o corpo elimina.`, `The peak is at about ${red(t, 2)} hours. There the derivative is zero: what comes in ties with what the body removes.`) : B('O instante saiu negativo ou zero: a dose já começa caindo, e o pico seria antes do início. A conta está certa, e a leitura é “nunca sobe”.', 'The time came out negative or zero: the dose starts out falling, and the peak would be before the beginning. The calculation is right, and it reads “it never rises”.'); },
+      concluir: p => { const t = p.k - p.b / p.a; return B(`Pico em cerca de ${red(t, 2)} horas. No pico a derivada é zero: o que entra empata com o que o corpo elimina. Se a conta desse um instante negativo, a leitura seria “nunca sobe”: a dose já começaria caindo.`, `The peak is at about ${red(t, 2)} hours. There the derivative is zero: what comes in ties with what the body removes. Had the calculation given a negative time, it would read “it never rises”: the dose would start out falling.`); },
     },
     {
       id: 'tangente',

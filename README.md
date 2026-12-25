@@ -39,7 +39,7 @@ Projeto final (GDD): escolher um problema de geometria (antenas, liga com Tern.n
 
 ## Nível avançado: a parede dos amonites
 
-Além das 20 missões, há 14 avançadas, num paredão de rocha abaixo da concha. Cada amonite é uma espécie real e começa em pedra; ele ganha cor conforme os exercícios são resolvidos. São de 4 a 6 exercícios por missão, com resposta livre (`3/4`, `0,75` e `75%` valem o mesmo; `x²+1` e `1+x·x` também), números sorteados para cada pessoa, três dicas em degraus e um retorno próprio para cada erro típico.
+Além das 20 missões, há 14 avançadas, num paredão de rocha abaixo da concha. Cada fóssil é de um gênero real, na idade certa e com a rocha mais nova em cima, e começa em pedra; ele ganha cor conforme os exercícios são resolvidos. São de 4 a 6 exercícios por missão, com resposta livre (`3/4`, `0,75` e `75%` valem o mesmo; `x²+1` e `1+x·x` também), números sorteados para cada pessoa, três dicas em degraus e um retorno próprio para cada erro típico.
 
 | Camada | Missões | Abre com |
 | --- | --- | --- |
@@ -52,6 +52,8 @@ Além das 20 missões, há 14 avançadas, num paredão de rocha abaixo da concha
 | Projeto | Do problema ao modelo (projeto aberto, com medidas só suas) | os dez mundos |
 
 O nível avançado é um extra: não entra em XP, selos, revisão, projeto final nem certificado, e o progresso dele fica numa chave separada (`avancado`), que também vai para a conta. Os gabaritos são refeitos no CI por outro caminho, com sympy e numpy (`testes/avancado_confere.py`).
+
+No relatório da última missão o jogo confere só os números citados, um tamanho mínimo e duas perguntas sobre o argumento. O texto em si ele não julga, e diz isso na tela: quem escreve se avalia com uma lista de seis critérios, que não vale nota.
 
 As escolhas de didática vêm de pesquisa: falha produtiva (prever antes de ver), integração intrínseca (a matemática é a própria mecânica), manipulação direta com alternativa numérica, exemplos resolvidos com revelação gradual, pistas em três degraus e revisão espaçada. Os laboratórios aceitam qualquer solução válida e explicam o erro mais comum de cada conta.
 

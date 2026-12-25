@@ -1,4 +1,4 @@
-import { B, pol, r as red, faixa } from './_base.js';
+import { B, pol, r as red, faixa, milhar } from './_base.js';
 
 const soma = l => l.reduce((a, b) => a + b, 0);
 
@@ -11,9 +11,9 @@ export default {
     B('Se a vazão fosse constante, bastaria multiplicar. Como ela muda, a saída é cortar o tempo em fatias curtas, em que ela quase não muda, e somar.', 'If the rate were constant, multiplying would do. Since it changes, the way out is to cut time into short slices, where it barely changes, and add up.'),
   ],
   ideia: [
-    B('A **integral** é o total acumulado de uma taxa: a área entre a curva e o eixo. Cada fatia de largura $Δ$ contribui com altura vezes largura. As unidades também se multiplicam: L/min vezes min dá L.', 'The **integral** is the accumulated total of a rate: the area between the curve and the axis. Each slice of width $Δ$ contributes height times width. Units multiply as well: L/min times min gives L.'),
+    B('A **integral** é o total acumulado de uma taxa: a área entre a curva e o eixo, contada com sinal de menos onde a curva fica abaixo dele. Cada fatia de largura $Δ$ contribui com altura vezes largura. As unidades também se multiplicam: L/min vezes min dá L.', 'The **integral** is the accumulated total of a rate: the area between the curve and the axis, counted as negative where the curve lies below it. Each slice of width $Δ$ contributes height times width. Units multiply as well: L/min times min gives L.'),
     B('Com retângulos, a altura vem de uma das pontas da fatia. Com **trapézios**, vem da média das duas pontas, e o erro cai muito mais depressa quando as fatias afinam.', 'With rectangles, the height comes from one end of the slice. With **trapezoids**, it comes from the average of both ends, and the error falls much faster as slices get thinner.'),
-    B('**O teorema que liga tudo.** Seja $A(x)$ a área acumulada até $x$. Se $x$ avança $h$, a área ganha uma fatia de altura perto de $f(x)$ e largura $h$. Então $(A(x + h) - A(x))/h$ se aproxima de $f(x)$: a derivada da área é a própria função.', '**The theorem that ties it together.** Let $A(x)$ be the area accumulated up to $x$. If $x$ advances by $h$, the area gains a slice of height near $f(x)$ and width $h$. So $(A(x + h) - A(x))/h$ approaches $f(x)$: the derivative of the area is the function itself.'),
+    B('**O teorema que liga tudo.** Seja $f$ contínua e $A(x)$ a área acumulada até $x$. Se $x$ avança $h$, a área ganha uma fatia de altura perto de $f(x)$ e largura $h$. Então $(A(x + h) - A(x))/h$ se aproxima de $f(x)$: a derivada da área é a própria função.', '**The theorem that ties it together.** Let $f$ be continuous and $A(x)$ the area accumulated up to $x$. If $x$ advances by $h$, the area gains a slice of height near $f(x)$ and width $h$. So $(A(x + h) - A(x))/h$ approaches $f(x)$: the derivative of the area is the function itself.'),
     B('Por isso, se $F$ é uma **primitiva** de $f$, isto é, $F\' = f$, vale $$int(a; b; f(x); x) = F(b) - F(a)$$ Somar infinitas fatias vira uma subtração.', 'So if $F$ is an **antiderivative** of $f$, that is, $F\' = f$, then $$int(a; b; f(x); x) = F(b) - F(a)$$ Adding infinitely many slices becomes one subtraction.'),
   ],
   exemplo: {
@@ -48,7 +48,7 @@ export default {
         B(`São 6 fatias de ${p.d * 60} segundos. Some as seis primeiras leituras e multiplique.`, `There are 6 slices of ${p.d * 60} seconds. Add the first six readings and multiply.`),
         B('Os trapézios são a média entre a soma pelas esquerdas e a soma pelas direitas.', 'The trapezoid value is the average of the left sum and the right sum.'),
       ],
-      concluir: p => B(`As duas somas por retângulos diferem de ${Math.abs(p.v[0] - p.v[6]) * p.d * 60} litros. Quando a vazão só sobe ou só desce, o valor verdadeiro fica entre elas: é uma margem que você pode defender num laudo.`, `The two rectangle sums differ by ${Math.abs(p.v[0] - p.v[6]) * p.d * 60} litres. When the rate only rises or only falls, the true value lies between them: a margin you can defend in a report.`),
+      concluir: p => { const s = p.d * 60, f = q => s * soma(faixa(6, i => q(p.v[i], p.v[i + 1]))); return B(`Cuidado com a margem: as duas somas por retângulos só cercam o valor verdadeiro quando a vazão só sobe ou só desce, e aqui ela sobe e depois desce. Some o menor valor de cada fatia e depois o maior: se entre duas leituras a vazão não mudou de rumo, o total está entre ${milhar(f(Math.min))} e ${milhar(f(Math.max))} litros. Essa margem você pode defender num laudo.`, `Careful with the margin: the two rectangle sums only bracket the true value when the rate only rises or only falls, and here it rises and then falls. Add the smaller value of each slice, then the larger: if the rate did not turn around between readings, the total lies between ${milhar(f(Math.min))} and ${milhar(f(Math.max))} litres. That is a margin you can defend in a report.`); },
     },
     {
       id: 'limite',
@@ -94,14 +94,14 @@ export default {
         B(`$t^3/3$ e $t^2/2$. Multiplique pelos coeficientes ${3 * p.a} e ${2 * p.b} e some a posição inicial.`, `$t^3/3$ and $t^2/2$. Multiply by the coefficients ${3 * p.a} and ${2 * p.b} and add the initial position.`),
         B(`$s(t) = ${pol([[p.a, 't^3'], [p.b, 't^2'], [p.c, '']])}$. O deslocamento é $s(${p.T + 1}) - s(1)$. A última é $-${p.m}e^(-${p.k}) + ${p.m}$.`, `$s(t) = ${pol([[p.a, 't^3'], [p.b, 't^2'], [p.c, '']])}$. The displacement is $s(${p.T + 1}) - s(1)$. The last one is $-${p.m}e^(-${p.k}) + ${p.m}$.`),
       ],
-      concluir: p => B(`A constante ${p.c} some no deslocamento, mas manda na posição. É o motivo de um GPS precisar de um ponto de partida: só com velocidades, ele sabe quanto andou, não onde está.`, `The constant ${p.c} cancels in the displacement but rules the position. That is why a GPS needs a starting fix: from velocities alone it knows how far it went, not where it is.`),
+      concluir: p => B(`A constante ${p.c} some no deslocamento, mas manda na posição. É o motivo de um submarino sem GPS precisar de um ponto de partida conhecido: só com velocidades, ele sabe quanto se deslocou, não onde está.`, `The constant ${p.c} cancels in the displacement but rules the position. That is why a submarine without GPS needs a known starting point: from velocities alone it knows how far it has moved, not where it is.`),
     },
     {
       id: 'precisao',
       titulo: B('Quantas fatias bastam', 'How many slices are enough'),
       gerar: r => ({ b: r.int(2, 5), a: r.int(1, 4), e: r.um([.1, .05, .02, .01, .001]) }),
       vale: p => { const K = p.b ** 3 * 2 * p.a / 12, q = Math.sqrt(K / p.e); return Math.abs(q - Math.round(q)) > .02 && q > 3; },
-      pedido: p => B(`O erro dos trapézios em $n$ fatias não passa de $M(b - a)^3/(12n^2)$, e $M$ é o maior valor de $abs(f\'\'(x))$ no intervalo. Para $f(x) = ${pol([[p.a, 'x^2']])} + 1$ de 0 a ${p.b}, ache $M$ e o menor $n$ que **garante** erro de no máximo ${p.e}. Por quanto o erro é dividido quando $n$ triplica?`, `The trapezoid error with $n$ slices is at most $M(b - a)^3/(12n^2)$, where $M$ is the largest value of $abs(f\'\'(x))$ on the interval. For $f(x) = ${pol([[p.a, 'x^2']])} + 1$ from 0 to ${p.b}, find $M$ and the smallest $n$ that **guarantees** an error of at most ${p.e}. By how much is the error divided when $n$ triples?`),
+      pedido: p => B(`Se $f\'\'$ é contínua, o erro dos trapézios em $n$ fatias não passa de $M(b - a)^3/(12n^2)$, e $M$ é o maior valor de $abs(f\'\'(x))$ no intervalo. Para $f(x) = ${pol([[p.a, 'x^2']])} + 1$ de 0 a ${p.b}, ache $M$ e o menor $n$ que **garante** erro de no máximo ${p.e}. Por quanto o erro é dividido quando $n$ triplica?`, `If $f\'\'$ is continuous, the trapezoid error with $n$ slices is at most $M(b - a)^3/(12n^2)$, where $M$ is the largest value of $abs(f\'\'(x))$ on the interval. For $f(x) = ${pol([[p.a, 'x^2']])} + 1$ from 0 to ${p.b}, find $M$ and the smallest $n$ that **guarantees** an error of at most ${p.e}. By how much is the error divided when $n$ triples?`),
       campos: [{ id: 'M', t: 'num', rot: B('$M$', '$M$') }, { id: 'n', t: 'num', rot: B('Menor $n$', 'Smallest $n$') }, { id: 'k', t: 'num', rot: B('Erro dividido por', 'Error divided by') }],
       certo: p => ({ M: 2 * p.a, n: Math.ceil(Math.sqrt(p.b ** 3 * 2 * p.a / 12 / p.e)), k: 9 }),
       erros: p => [
@@ -120,15 +120,17 @@ export default {
     {
       id: 'tanque',
       titulo: B('O tanque que enche e vaza', 'The tank that fills and leaks'),
-      gerar: r => { const p = r.int(1, 3), q = p + r.um([2, 4, 3]), a = r.um([3, 6, 9, 12]); return { p, q, a, V: r.int(8, 40) * 5, T: q + r.int(1, 2) }; },
-      vale: p => { const F = t => -p.a * (t ** 3 / 3 - (p.p + p.q) * t * t / 2 + p.p * p.q * t), l = [0, p.p, p.q, p.T].map(t => p.V + F(t)); return Number.isInteger(l[1]) && Number.isInteger(l[2]) && Number.isInteger(l[3]) && l.every(x => x > 5) && new Set(l).size === 4 && Math.min(...l) !== l[3] && Math.max(...l) !== l[0]; },
+      gerar: r => { const p = r.int(1, 3), q = p + r.um([2, 4, 3]), a = r.um([3, 6, 9, 12]); return { p, q, a, V: r.int(8, 40) * 5, T: q + r.int(1, 3) }; },
+      vale: p => { const F = t => -p.a * (t ** 3 / 3 - (p.p + p.q) * t * t / 2 + p.p * p.q * t), l = [0, p.p, p.q, p.T].map(t => p.V + F(t)); return Number.isInteger(l[1]) && Number.isInteger(l[2]) && Number.isInteger(l[3]) && l.every(x => x > 5) && new Set(l).size === 4; }, // o extremo pode cair nas pontas: por isso a comparação dos quatro candidatos é necessária
       pedido: p => B(`Um tanque começa com ${p.V} litros. A bomba põe $${p.a * (p.p + p.q)}t$ litros por hora e o ralo tira $${pol([[p.a, 't^2'], [p.a * p.p * p.q, '']])}$ litros por hora. No período de 0 a ${p.T} horas, quando o tanque está mais cheio, quando está mais vazio, e quantos litros há no momento mais cheio?`, `A tank starts with ${p.V} litres. The pump adds $${p.a * (p.p + p.q)}t$ litres per hour and the drain removes $${pol([[p.a, 't^2'], [p.a * p.p * p.q, '']])}$ litres per hour. In the period from 0 to ${p.T} hours, when is the tank fullest, when is it emptiest, and how many litres are there at the fullest moment?`),
       campos: [{ id: 'M', t: 'num', rot: B('Mais cheio em $t =$', 'Fullest at $t =$') }, { id: 'm', t: 'num', rot: B('Mais vazio em $t =$', 'Emptiest at $t =$') }, { id: 'v', t: 'num', rot: B('Litros no mais cheio', 'Litres at the fullest') }],
       certo: p => { const F = t => red(p.V - p.a * (t ** 3 / 3 - (p.p + p.q) * t * t / 2 + p.p * p.q * t), 9), l = [0, p.p, p.q, p.T], M = l.reduce((a, b) => (F(b) > F(a) ? b : a)), m = l.reduce((a, b) => (F(b) < F(a) ? b : a)); return { M, m, v: F(M) }; },
-      erros: p => { const F = t => red(p.V - p.a * (t ** 3 / 3 - (p.p + p.q) * t * t / 2 + p.p * p.q * t), 9), l = [0, p.p, p.q, p.T], M = l.reduce((a, b) => (F(b) > F(a) ? b : a)); return [
+      erros: p => { const F = t => red(p.V - p.a * (t ** 3 / 3 - (p.p + p.q) * t * t / 2 + p.p * p.q * t), 9), l = [0, p.p, p.q, p.T], M = l.reduce((a, b) => (F(b) > F(a) ? b : a)), m = l.reduce((a, b) => (F(b) < F(a) ? b : a)); return [
+        ...(M === 0 ? [{ c: 'M', v: p.q, fb: B('Aí o tanque para de encher, mas compare com o começo: ele já teve mais água que isso.', 'That is where the tank stops filling, but compare it with the start: it held more water before.') }] : []),
+        ...(m === p.T ? [{ c: 'm', v: p.p, fb: B('Aí ele para de esvaziar, mas depois volta a perder água. Calcule também o volume no fim do período.', 'That is where it stops emptying, but later it loses water again. Work out the volume at the end of the period too.') }] : [{ c: 'm', v: p.T, fb: B('No fim ele está perdendo água, mas já esteve mais vazio. Calcule o volume nos quatro candidatos.', 'At the end it is losing water, but it has been emptier. Work out the volume at all four candidates.') }]),
         { c: 'M', v: `${p.p + p.q}/2`, fb: B('Aí o saldo entre entrada e saída é o maior, mas o tanque ainda está enchendo. Ele para de encher quando o saldo zera.', 'There the balance between inflow and outflow is largest, but the tank is still filling. It stops filling when the balance reaches zero.') },
         ...(M === p.q ? [{ c: 'M', v: p.p, fb: B('Aí o saldo também é zero, mas antes disso o ralo ganhava: é o momento em que o tanque para de esvaziar.', 'The balance is zero there too, but before that the drain was winning: it is when the tank stops emptying.') }] : []),
-        { c: 'v', v: red(F(M) - p.V, 9), fb: B(`Essa é a variação. O tanque já começou com ${p.V} litros.`, `That is the change. The tank already started with ${p.V} litres.`) },
+        ...(M === 0 ? [] : [{ c: 'v', v: red(F(M) - p.V, 9), fb: B(`Essa é a variação. O tanque já começou com ${p.V} litros.`, `That is the change. The tank already started with ${p.V} litres.`) }]),
       ]; },
       dicas: p => [
         B('O volume sobe quando entra mais do que sai. Escreva o saldo: entrada menos saída.', 'The volume rises when more goes in than out. Write the balance: inflow minus outflow.'),

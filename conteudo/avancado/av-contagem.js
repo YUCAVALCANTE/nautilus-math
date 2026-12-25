@@ -1,4 +1,4 @@
-import { B } from './_base.js';
+import { B, milhar } from './_base.js';
 import { fatorial as F, binomial as C } from '../../js/jogo/avancado/algebra.js';
 
 export default {
@@ -12,8 +12,8 @@ export default {
   ideia: [
     B('Você já conhece o princípio multiplicativo, os arranjos e as combinações. Daqui em diante a dificuldade é outra: contar cada caso **uma vez só**.', 'You already know the multiplication principle, arrangements and combinations. From here the difficulty is different: counting each case **exactly once**.'),
     B('**Pelo complemento.** Para contar senhas com pelo menos um dígito, conte todas e tire as que não têm nenhum. Tentar fixar “onde está o dígito” conta duas vezes a senha que tem dois.', '**By complement.** To count passwords with at least one digit, count them all and remove those with none. Fixing “where the digit goes” counts twice any password that has two.'),
-    B('**Dividindo as repetições.** Trocar de lugar duas bandeiras vermelhas não cria um sinal novo. Com $n$ bandeiras, sendo $a$ de uma cor, $b$ de outra e $c$ de outra, há $n!/(a! b! c!)$ sinais. Com duas cores, isso é o coeficiente binomial $C(n; a)$.', '**Dividing out repetition.** Swapping two red flags does not create a new signal. With $n$ flags, $a$ of one colour, $b$ of another and $c$ of another, there are $n!/(a! b! c!)$ signals. With two colours, this is the binomial coefficient $C(n; a)$.'),
-    B('**Casa dos pombos.** Se há mais pombos que casas, alguma casa tem pelo menos dois. Parece óbvio, e prova coisas fortes: nenhuma função leva um conjunto grande em um menor sem repetir valor. Funções que nunca repetem se chamam **injetoras**.', '**Pigeonhole principle.** With more pigeons than holes, some hole has at least two. It sounds obvious, and it proves strong facts: no function maps a large set to a smaller one without repeating a value. Functions that never repeat are called **injective**.'),
+    B('**Dividindo as repetições.** Trocar de lugar duas bandeiras vermelhas não cria um sinal novo. Com $n = a + b + c$ bandeiras, $a$ de uma cor, $b$ de outra e $c$ de outra, há $n!/(a! b! c!)$ sinais. Com duas cores, isso é o coeficiente binomial $C(n; a)$.', '**Dividing out repetition.** Swapping two red flags does not create a new signal. With $n = a + b + c$ flags, $a$ of one colour, $b$ of another and $c$ of another, there are $n!/(a! b! c!)$ signals. With two colours, this is the binomial coefficient $C(n; a)$.'),
+    B('**Casa dos pombos.** Se há mais pombos que casas, alguma casa tem pelo menos dois. Parece óbvio, e prova coisas fortes: nenhuma função leva um conjunto finito em outro menor sem repetir valor. Funções que nunca repetem se chamam **injetoras**.', '**Pigeonhole principle.** With more pigeons than holes, some hole has at least two. It sounds obvious, and it proves strong facts: no function maps a finite set to a smaller one without repeating a value. Functions that never repeat are called **injective**.'),
   ],
   exemplo: {
     titulo: B('Quantos caminhos numa grade 3 × 2?', 'How many paths on a 3 × 2 grid?'),
@@ -44,7 +44,7 @@ export default {
         B(`Todas: ${p.l + 10} opções em cada uma das ${p.n} posições. Proibidas: só letras.`, `All of them: ${p.l + 10} options in each of the ${p.n} positions. Forbidden: letters only.`),
         B(`$${p.l + 10}^${p.n}$ menos as que só usam as ${p.l} letras.`, `$${p.l + 10}^${p.n}$ minus those that use only the ${p.l} letters.`),
       ],
-      concluir: p => B(`São ${((p.l + 10) ** p.n - p.l ** p.n).toLocaleString('pt-BR')} senhas. Repare: exigir um dígito **diminui** o total. O que aumenta a segurança é o comprimento, que está no expoente.`, `That is ${((p.l + 10) ** p.n - p.l ** p.n).toLocaleString('en-US')} passwords. Notice that requiring a digit **reduces** the total. What raises security is the length, which sits in the exponent.`),
+      concluir: p => B(`São ${milhar((p.l + 10) ** p.n - p.l ** p.n)} senhas. Repare: exigir um dígito **diminui** o total. O que aumenta a segurança é o comprimento, que está no expoente.`, `That is ${milhar((p.l + 10) ** p.n - p.l ** p.n)} passwords. Notice that requiring a digit **reduces** the total. What raises security is the length, which sits in the exponent.`),
     },
     {
       id: 'bandeiras',
@@ -123,7 +123,7 @@ export default {
       id: 'divisao',
       titulo: B('Dividir tarefas iguais', 'Splitting identical tasks'),
       gerar: r => { const k = r.int(3, 5), n = r.int(k + 5, k + 9); return { k, n, c: r.int(1, 3) }; },
-      pedido: p => B(`De quantos modos dá para dividir $n$ tarefas **idênticas** entre $k$ servidores diferentes, com pelo menos uma para cada? E se algum puder ficar sem nada? Por fim, com ${p.n} tarefas e ${p.k} servidores, cada um com pelo menos uma, quantas divisões dão **no máximo ${p.c}** ao primeiro servidor?`, `In how many ways can $n$ **identical** tasks be split among $k$ different servers, with at least one for each? What if some may get none? Finally, with ${p.n} tasks and ${p.k} servers, each getting at least one, how many splits give **at most ${p.c}** to the first server?`),
+      pedido: p => B(`De quantos modos dá para dividir $n$ tarefas **idênticas** entre $k$ servidores diferentes, com pelo menos uma para cada ($n ≥ k$)? E se algum puder ficar sem nada? Por fim, com ${p.n} tarefas e ${p.k} servidores, cada um com pelo menos uma, quantas divisões dão **no máximo ${p.c}** ao primeiro servidor?`, `In how many ways can $n$ **identical** tasks be split among $k$ different servers, with at least one for each ($n ≥ k$)? What if some may get none? Finally, with ${p.n} tasks and ${p.k} servers, each getting at least one, how many splits give **at most ${p.c}** to the first server?`),
       campos: [
         { id: 'a', t: 'expr', vars: ['n', 'k'], inteiro: true, dominio: { n: [6, 14], k: [2, 5] }, rot: B('Pelo menos uma para cada', 'At least one each') },
         { id: 'z', t: 'expr', vars: ['n', 'k'], inteiro: true, dominio: { n: [6, 14], k: [2, 5] }, rot: B('Podendo ficar sem nada', 'Some may get none') },

@@ -125,6 +125,26 @@ if (roda('regras')) {
   const ler = async st => { const q = await abrir(st); await q.ir('#/mapa', '.jornada'); const r = await q.evaluate(() => ({ hud: document.querySelector('.hud').textContent, cert: !!document.querySelector('.cert-cta'), conq: document.querySelectorAll('.conquista.ganha, .medalhao.ganha').length, liga: document.querySelectorAll('.missao-link.bloqueada').length })); await q.ir('#/certificado', 'main h1, main h2'); r.pagina = await q.locator('.certificado').count(); await q.context().close(); return JSON.stringify(r); };
   for (const n of [0, 7, 20]) ok(await ler(estado(n)) === await ler(estado(n, { avancado: avancadoFeito })), `com ${n} missões do curso, ter as 14 avançadas não muda XP, selos, travas nem certificado`);
 
+  // a parede não deixa vão entre as camadas, e no celular dá para voltar às linhas da prova
+  for (const w of [320, 768, 961, 1440]) {
+    p = await abrir(estado(20), { viewport: { width: w, height: 900 } }); await p.ir('#/avancado', '.parede');
+    ok(await p.locator('.estrato').evaluateAll(l => l.slice(1).every(e => -parseFloat(getComputedStyle(e, '::before').top) > .09 * e.offsetHeight)), `${w} px: a borda de cada camada cobre a de cima`);
+    await p.context().close();
+  }
+  p = await abrir(estado(20), { viewport: { width: 390, height: 844 } }); await p.ir('#/avancado/av-quantificadores/irracional', '.av-prova');
+  ok(!await p.locator('.pv-mais').isVisible(), 'prova vazia: sem botão de voltar às linhas');
+  const antesB = await p.locator('.pv-banco button').count(); await p.locator('.pv-banco button').first().click();
+  ok(await p.locator('.pv-banco button').count() === antesB - 1 && (await p.textContent('.pv-mais')).includes(String(antesB - 1)), 'linha escolhida vai para a prova, e o botão diz quantas restam');
+  await p.click('.pv-mais');
+  ok(await p.evaluate(() => { const q = document.querySelector('.pv-banco').getBoundingClientRect(); return !!document.activeElement.closest('.pv-banco') && q.top > 0 && q.top < innerHeight / 2; }), 'o botão leva de volta às linhas, com o foco nelas');
+  await p.context().close();
+
+  // relatório: os critérios marcados ficam guardados e não mudam a correção
+  p = await abrir(estado(20)); await p.ir('#/avancado/av-projeto/defesa', '.av-form');
+  await p.locator('.av-crit input').nth(1).check(); await p.waitForTimeout(700); await p.reload(); await p.waitForSelector('.av-crit');
+  ok(await p.locator('.av-crit input:checked').count() === 1 && await p.locator('.av-crit input').nth(1).isChecked(), 'critério marcado no relatório continua marcado depois de recarregar');
+  await p.context().close();
+
   // persistência, dicas, outros números e resposta alheia
   p = await abrir(estado(20)); const id = 'av-sistemas', ex = missoes[id].exercicios[1];
   await p.ir(`#/avancado/${id}/${ex.id}`, '.av-form');

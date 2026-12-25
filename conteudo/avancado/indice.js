@@ -3,13 +3,13 @@
 import { B } from '../../js/jogo/avancado/algebra.js';
 
 export const CAMADAS = [
-  { id: 'sistemas', nome: B('Sistemas', 'Systems'), era: B('Cretáceo · 70 milhões de anos', 'Cretaceous · 70 million years'), missoes: ['av-sistemas', 'av-inversa'] },
-  { id: 'acaso', nome: B('Acaso', 'Chance'), era: B('Cretáceo · 95 milhões de anos', 'Cretaceous · 95 million years'), missoes: ['av-contagem', 'av-bayes'] },
-  { id: 'provas', nome: B('Provas', 'Proofs'), era: B('Jurássico · 160 milhões de anos', 'Jurassic · 160 million years'), missoes: ['av-quantificadores', 'av-inducao'] },
-  { id: 'mudanca', nome: B('Mudança', 'Change'), era: B('Jurássico · 180 milhões de anos', 'Jurassic · 180 million years'), missoes: ['av-derivada', 'av-gradiente', 'av-integral'] },
-  { id: 'metodos', nome: B('Métodos', 'Methods'), era: B('Jurássico · 195 milhões de anos', 'Jurassic · 195 million years'), missoes: ['av-newton', 'av-flutuante'] },
-  { id: 'estrutura', nome: B('Estrutura', 'Structure'), era: B('Triássico · 240 milhões de anos', 'Triassic · 240 million years'), missoes: ['av-autovetores', 'av-restos'] },
-  { id: 'projeto', nome: B('Projeto', 'Project'), era: B('Devoniano · 375 milhões de anos', 'Devonian · 375 million years'), missoes: ['av-projeto'] },
+  { id: 'sistemas', nome: B('Sistemas', 'Systems'), era: B('Cretáceo Superior · 75 milhões de anos', 'Late Cretaceous · 75 million years'), missoes: ['av-sistemas', 'av-inversa'] },
+  { id: 'acaso', nome: B('Acaso', 'Chance'), era: B('Cretáceo Superior · 95 milhões de anos', 'Late Cretaceous · 95 million years'), missoes: ['av-contagem', 'av-bayes'] },
+  { id: 'provas', nome: B('Provas', 'Proofs'), era: B('Jurássico Superior · 160 milhões de anos', 'Late Jurassic · 160 million years'), missoes: ['av-quantificadores', 'av-inducao'] },
+  { id: 'mudanca', nome: B('Mudança', 'Change'), era: B('Jurássico Inferior · 180 milhões de anos', 'Early Jurassic · 180 million years'), missoes: ['av-derivada', 'av-gradiente', 'av-integral'] },
+  { id: 'metodos', nome: B('Métodos', 'Methods'), era: B('Jurássico Inferior · 195 milhões de anos', 'Early Jurassic · 195 million years'), missoes: ['av-newton', 'av-flutuante'] },
+  { id: 'estrutura', nome: B('Estrutura', 'Structure'), era: B('Triássico Médio · 240 milhões de anos', 'Middle Triassic · 240 million years'), missoes: ['av-autovetores', 'av-restos'] },
+  { id: 'projeto', nome: B('Projeto', 'Project'), era: B('Devoniano Superior · 375 milhões de anos', 'Late Devonian · 375 million years'), missoes: ['av-projeto'] },
 ];
 
 // O fóssil de cada missão. `arte`: o desenho em img/generativa; `mundo`: a câmara da concha que o abre (11 = os dez mundos);
@@ -26,9 +26,9 @@ const NOTAS = {
   harpoceras: B('As costelas têm forma de foice, e é isso que o nome diz em grego.', 'Its ribs are sickle-shaped, which is what the name says in Greek.'),
   asteroceras: B('De costelas fortes, aparece nas falésias de Lyme Regis, na Inglaterra.', 'Strongly ribbed, it turns up in the cliffs of Lyme Regis, England.'),
   promicroceras: B('Do tamanho de uma moeda, aparece aos montes na mesma rocha.', 'About the size of a coin, it turns up in crowds in the same rock.'),
-  ceratites: B('As suturas têm curvas lisas de um lado e serrilhadas do outro, no meio do caminho até as fractais.', 'Its sutures are smooth on one side and toothed on the other, halfway to the fractal ones.'),
+  ceratites: B('É um ceratite, do grupo que veio antes dos amonites propriamente ditos. As suturas têm curvas lisas de um lado e serrilhadas do outro, no meio do caminho até as fractais.', 'A ceratite, from the group that came before the ammonites proper. Its sutures are smooth on one side and toothed on the other, halfway to the fractal ones.'),
   ptychites: B('Concha arredondada e quase fechada, dos mares do Triássico Médio.', 'A rounded, nearly closed shell from the seas of the Middle Triassic.'),
-  manticoceras: B('O mais antigo desta parede. As suturas ainda são ondas simples.', 'The oldest on this wall. Its sutures are still simple waves.'),
+  manticoceras: B('O mais antigo desta parede: um goniatite, primo distante dos amonites. As suturas ainda são ondas simples.', 'The oldest on this wall: a goniatite, a distant cousin of the ammonites. Its sutures are still simple waves.'),
 };
 const F = (arte, especie, mundo, minutos, n, pt, en) => ({ arte, especie, mundo, minutos, n, titulo: B(pt, en), nota: NOTAS[arte] });
 export const FOSSEIS = {

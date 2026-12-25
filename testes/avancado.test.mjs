@@ -166,3 +166,62 @@ test('conta: o avançado dos dois lados se soma, e nuvem antiga não apaga nada'
   assert.notEqual(m.s, undefined);
   E.limparProgresso(); assert.deepEqual(E.estado().avancado, {});
 });
+
+// ---------- o que a pessoa digita de verdade ----------
+const vale = (certo, escrito, vars = []) => { const c = { id: 'a', t: vars.length ? 'expr' : 'num', vars }; try { return K.corrigir({ gerar: () => ({}), campos: [c], certo: () => ({ a: certo }) }, {}, { a: escrito }).ok; } catch (e) { return `estourou: ${e.message}`; } };
+
+test('respostas digitadas de outros jeitos valem, e as parecidas mas erradas não', () => {
+  for (const [certo, escrito, v] of [
+    ['x*e^(-2x)', 'xe^(-2x)', ['x']], ['x*e^(-2x)', 'x exp(-2x)', ['x']], ['-4x*e^(-2x^2)', '-4xe^(-2x^2)', ['x']],
+    ['5!/(2!3!)', '10'], ['10', '5!/(2!3!)'], ['7464720', '7 464 720'], ['7464720', '7.464.720'], ['0.154', '15,4%'], ['1/3', '0,33'], ['2/3', '0.667'], ['sqrt(2)', '1,41'], ['sqrt(2)', '√2'],
+  ]) assert.equal(vale(certo, escrito, v), true, `${escrito} devia valer ${certo}`);
+  for (const [certo, escrito, v] of [
+    ['x*e^(-2x)', 'e^(-2x)', ['x']], ['x*e^(-2x)', 'x e^(2x)', ['x']], ['7464720', '7464721'], ['0.154', '15,4'], ['0.154', '1,54%'], ['1/3', '0,3'], ['1/3', '0,34'], ['10', '10,4'],
+    ['10', ''], ['10', '   '], ['10', 'abc'], ['10', '1/0'], ['10', '((10'], ['10', '9^9^9^9^9'], ['10', '99999!'], ['10', '1'.repeat(5000)], ['10', '(' .repeat(300)], ['10', '∞'], ['10', '<b>10</b>'],
+  ]) assert.equal(vale(certo, escrito, v), false, `${escrito.slice(0, 30)} não devia valer ${certo}`);
+});
+
+test('numa prova, toda ordem em que cada linha já tem do que depende é aceita, e nenhuma outra', () => {
+  let provas = 0, ordens = 0;
+  for (const m of Object.values(missoes)) for (const ex of m.exercicios) {
+    if (!ex.prova) continue; provas++;
+    const p = K.sortear(ex, 'ordens'), certa = K.respostaCerta(ex, p), linhas = certa.prova;
+    const passa = l => K.corrigir(ex, p, { ...certa, prova: l }).ok;
+    // todas as permutações quando dá; senão, uma amostra fixa delas
+    const todas = []; const perm = (feito, resto) => { if (todas.length >= 5040) return; if (!resto.length) { todas.push(feito); return; } resto.forEach((x, i) => perm([...feito, x], resto.filter((_, j) => j !== i))); };
+    perm([], linhas);
+    const boas = todas.filter(passa);
+    assert.ok(boas.length >= 1 && passa(linhas), `${m.id}/${ex.id}`);
+    // coerência: trocar duas linhas vizinhas só pode falhar por dependência, e então a ordem trocada falha em toda prova que a contém
+    const antes = (a, b) => boas.every(o => o.findIndex(x => x[0] === a) < o.findIndex(x => x[0] === b));
+    for (const o of todas) { const segue = linhas.every(([a]) => linhas.every(([b]) => a === b || !antes(a, b) || o.findIndex(x => x[0] === a) < o.findIndex(x => x[0] === b))); assert.equal(passa(o), segue, `${m.id}/${ex.id}: ${o.map(x => x[0])}`); }
+    for (let i = 0; i < linhas.length; i++) assert.ok(!passa(linhas.filter((_, j) => j !== i)), `${m.id}/${ex.id}: passou sem a linha ${linhas[i][0]}`);
+    ordens += boas.length;
+  }
+  assert.ok(provas >= 2 && ordens > provas, `${provas} provas, ${ordens} ordens aceitas`);
+});
+
+test('o relatório confere números, margem e perguntas, e diz que não lê o texto', () => {
+  const ex = missoes['av-projeto'].exercicios.find(e => e.tipo === 'relatorio'), txt = ex.pedido;
+  for (let s = 0; s < 80; s++) {
+    const p = K.sortear(ex, `rel${s}`), certa = K.respostaCerta(ex, p), pede = resolve(txt, p);
+    assert.match(pede.pt, /não lê nem julga/); assert.match(pede.en, /does not read or judge/);
+    assert.ok(K.corrigir(ex, p, certa).ok);
+    for (const c of K.camposDe(ex, p)) {
+      if (c.t === 'op') for (const [v] of c.ops) { const r = K.corrigir(ex, p, { ...certa, [c.id]: v }); assert.equal(r.ok, v === certa[c.id]); if (!r.ok) assert.ok(r.fb.pt && r.fb.en && r.motivo === `erro:${c.id}`); }
+      else { assert.ok(!K.corrigir(ex, p, { ...certa, [c.id]: '' }).ok); assert.ok(!K.corrigir(ex, p, { ...certa, [c.id]: 'texto comprido sem conta nenhuma, só para encher a caixa até o tamanho mínimo '.repeat(3) }).ok, `${c.id}: texto sem número passou`); }
+      if (c.t === 'op') assert.ok(K.corrigir(ex, p, { ...certa, [c.id]: '' }).leitura);
+    }
+    // marcar ou não os critérios não muda a correção
+    assert.ok(K.corrigir(ex, p, { ...certa, criterios: [] }).ok && K.corrigir(ex, p, { ...certa, criterios: [0, 3] }).ok);
+  }
+  assert.ok(ex.criterios.length >= 5); ex.criterios.forEach((c, i) => texto(c, `critério ${i}`));
+  assert.ok(K.numerosDe('pede 1.200 litros, 1 200 litros ou 12,5').filter(n => n === 1200).length === 2);
+});
+
+test('número grande aparece com espaço, nunca com vírgula de milhar que vira decimal', () => {
+  for (const m of Object.values(missoes)) for (const ex of m.exercicios) for (let s = 0; s < 40; s++) {
+    const t = JSON.stringify([resolve(ex.pedido, K.sortear(ex, `g${s}`))]);
+    assert.ok(!/\d{1,3}(,\d{3}){2,}|\d\.\d{3}\.\d{3}/.test(t.replace(/\([^()]*\)/g, '')), `${m.id}/${ex.id}: ${t.slice(0, 200)}`);
+  }
+});

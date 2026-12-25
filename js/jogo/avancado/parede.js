@@ -54,7 +54,7 @@ function estadoTexto(C, id, st) {
   if (m?.concluidaEm) return { classe: 'pronto', texto: L('✓ Opalizado', '✓ Opalised') };
   if (f) return { classe: 'fechado', texto: textoFalta(f) };
   if (feitas(m)) return { classe: 'andamento', texto: L(`${feitas(m)} de ${F.n} exercícios`, `${feitas(m)} of ${F.n} exercises`) };
-  return { classe: 'aberto', texto: L(`${F.n} exercícios · uns ${F.minutos} min`, `${F.n} exercises · about ${F.minutos} min`) };
+  return { classe: 'aberto', texto: L(`${F.n} exercícios · uns\u00a0${F.minutos}\u00a0min`, `${F.n} exercises · about\u00a0${F.minutos}\u00a0min`) };
 }
 
 // selo do nível avançado: a concha do Manticoceras num aro de latão, aceso só com as 14
@@ -79,7 +79,7 @@ export function telaParede(C, raiz) {
       nautilus),
     h('div', { class: 'pa-rocha' }, CAMADAS.map((c, k) => h('section', { class: `estrato e${k + 1} ${k % 2 ? 'dir' : 'esq'}`, 'aria-labelledby': `est-${c.id}` },
       h('div', { class: 'est-dentro envelope' },
-        h('div', { class: 'est-cab' }, h('h2', { id: `est-${c.id}` }, tx(c.nome)), h('p', {}, tx(c.era))),
+        h('div', { class: 'est-cab' }, h('h2', { id: `est-${c.id}` }, tx(c.nome)), h('p', {}, tx(c.era).split(' · ').flatMap((x, i) => [i ? ' ' : null, h('span', {}, x)]))),
         h('ul', { class: `est-fosseis q${c.missoes.length}` }, c.missoes.map(id => {
           const F = FOSSEIS[id], e = estadoTexto(C, id, st);
           const dentro = [fossil(id, fracao(id, st)), h('span', { class: 'fo-texto' }, h('b', {}, tx(F.titulo)), h('i', { lang: 'la' }, F.especie), h('span', { class: 'fo-estado' }, e.texto))];
@@ -87,8 +87,9 @@ export function telaParede(C, raiz) {
         })))))),
     h('footer', { class: 'pa-pe envelope' }, selo(n),
       h('div', { class: 'pa-nota' },
-        h('p', {}, L('A parede é um extra. Ela não muda o certificado, os selos nem a ordem das 20 missões, e pode ser feita na ordem que você quiser.', 'The wall is an extra. It does not change the certificate, the badges or the order of the 20 missions, and you can take it in any order.')),
-        h('p', {}, L('Os números são sorteados para você, então copiar a resposta de alguém não funciona. Frações, raízes e potências valem como resposta.', 'The numbers are drawn for you, so copying someone’s answer does not work. Fractions, roots and powers count as answers.'))))));
+        h('p', {}, L('A parede é um extra. Ela não muda o XP, o certificado, os selos nem a ordem das 20 missões, e pode ser feita na ordem que você quiser.', 'The wall is an extra. It does not change your XP, the certificate, the badges or the order of the 20 missions, and you can take it in any order.')),
+        h('p', {}, L('Os números são sorteados para você, então copiar a resposta de alguém não funciona. Frações, raízes e potências valem como resposta.', 'The numbers are drawn for you, so copying someone’s answer does not work. Fractions, roots and powers count as answers.')),
+        h('p', {}, L('A parede é inventada, mas os fósseis não: são gêneros reais, cada um na sua idade, com a rocha mais nova em cima.', 'The wall is made up, but the fossils are not: they are real genera, each at its own age, with the youngest rock on top.'))))));
 }
 
 // A entrada na tela inicial, logo abaixo da câmara do projeto final: um pedaço da parede, visível para todos.

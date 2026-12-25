@@ -7,7 +7,7 @@
 //   conferir(p, v, U)     só quando há mais de uma resposta certa: devolve null (certo) ou { c, fb } com o que falta
 //   erros(p)              erros típicos: { c, v, fb } (o valor errado que cada engano produz)
 //   aceita(p)             outras formas de escrever a resposta certa (o teste digita todas)
-import { ler, avaliar, exato, equivalentes, numeroBate, pertoDe, lerIntervalo, compararIntervalos, lerConjunto, sorteador, mod, Fr, B } from './algebra.js';
+import { ler, avaliar, exato, equivalentes, numeroBate, pertoDe, lerIntervalo, compararIntervalos, lerConjunto, sorteador, mod, curtoDemais, Fr, B } from './algebra.js';
 
 const resolve = (x, p) => (typeof x === 'function' ? x(p) : x);
 export const camposDe = (ex, p) => resolve(ex.campos, p) || [];
@@ -17,7 +17,7 @@ export const normaliza = s => String(s ?? '').normalize('NFC').trim().toLowerCas
 // Devolve { v, arv } ou lança erro com mensagem. Vetor e matriz chegam como lista de textos, linha a linha.
 export function lerCampo(c, bruto) {
   const um = (s, vars) => { const arv = ler(s, { vars }); if (!vars?.length && Number.isNaN(avaliar(arv))) throw Object.assign(new Error('nan'), { msg: B('Essa conta não dá um número.', 'That calculation does not give a number.') }); return arv; };
-  if (c.t === 'num') { const arv = um(bruto); return { arv, v: avaliar(arv) }; }
+  if (c.t === 'num') { const arv = um(bruto); return { arv, v: avaliar(arv), bruto: String(bruto) }; }
   if (c.t === 'expr') return { arv: um(bruto, c.vars), v: null };
   if (c.t === 'vet' || c.t === 'mat') { const arvs = Array.from({ length: c.t === 'vet' ? c.n : c.l * c.k }, (_, i) => um(bruto?.[i])); return { arv: arvs, v: arvs.map(a => avaliar(a)) }; }
   if (c.t === 'int') return { v: lerIntervalo(bruto) };
@@ -28,7 +28,9 @@ export function lerCampo(c, bruto) {
 }
 const comoLista = v => (Array.isArray(v) ? v.flat() : [v]);
 const val = s => (typeof s === 'number' ? s : avaliar(ler(String(s))));
-const listaIgual = (x, y) => { const a = [...x].sort((p, q) => p - q), b = [...y].sort((p, q) => p - q); return a.length === b.length && a.every((k, i) => pertoDe(k, b[i], 5e-3) && (Math.abs(k - b[i]) < 6e-3)); };
+// o mesmo valor escrito duas vezes conta uma vez só; arredondar para duas casas vale
+const semRepetir = l => [...l].sort((p, q) => p - q).filter((x, i, o) => !i || !pertoDe(x, o[i - 1]));
+const listaIgual = (x, y) => { const a = semRepetir(x), b = semRepetir(y); return a.length === b.length && a.every((k, i) => Math.abs(k - b[i]) < (Number.isInteger(b[i]) ? 1e-9 : 6e-3)); };
 
 // A resposta lida bate com este valor (o certo, ou o de um erro típico)?
 export function bate(c, lido, valor) {
@@ -55,10 +57,14 @@ function engano(c, lido, certo) {
     if (Math.abs(k) !== 1 && pertoDe(v * k, 1)) return B('Esse é o inverso da resposta: a divisão ficou de cabeça para baixo.', 'That is the reciprocal of the answer: the division is upside down.');
     if (pertoDe(v, k * 100) || pertoDe(v * 100, k)) return B('Está cem vezes fora: confira se a pergunta pede fração (0,25) ou porcentagem (25%).', 'It is off by a factor of one hundred: check whether the question asks for a fraction (0.25) or a percentage (25%).');
     if (pertoDe(v, k * 60) || pertoDe(v * 60, k)) return B('Está sessenta vezes fora: confira a unidade de tempo.', 'It is off by a factor of sixty: check the unit of time.');
-    if (Math.abs(v - k) <= 0.01 * Math.abs(k)) return B('Está muito perto. Parece arredondamento no meio da conta: guarde as frações até o fim.', 'Very close. It looks like rounding halfway through: keep the fractions until the end.');
+    // milhar com um ponto só (9.900) foi lido como 9,9
+    if (/^\s*-?\d{1,3}[.,]\d{3}\s*$/.test(lido.bruto || '') && pertoDe(v * 1000, k)) return B(`Li esse número com casas decimais. Escreva sem separador de milhar: ${texto(k)}.`, `I read that number as a decimal. Write it with no thousands separator: ${texto(k)}.`);
+    if (curtoDemais(lido.arv, k)) return B('O caminho está certo, mas arredondou demais. Dê a fração ou pelo menos duas casas decimais.', 'You are on the right track, but you rounded too much. Give the fraction or at least two decimal places.');
+    if (Math.abs(v - k) <= 0.01 * Math.abs(k)) return B('Está muito perto, mas ainda não é o valor. Se você arredondou no meio, guarde as frações até o fim; se não, confira a última conta.', 'Very close, but not the value yet. If you rounded halfway through, keep the fractions until the end; if not, check the last step.');
   }
   if (c.t === 'expr') {
     const o = { ...c }, k = ler(String(certo), { vars: c.vars });
+    if (equivalentes(lido.arv, k, c.vars, { ...o, tol: .015 })) return B('A forma está certa, mas algum número foi arredondado. Dentro de uma expressão, use a fração exata.', 'The form is right, but some number was rounded. Inside an expression, use the exact fraction.');
     if (equivalentes(lido.arv, { t: 'neg', a: k }, c.vars, o)) return B('A expressão é essa com o sinal trocado.', 'It is that expression with the sign flipped.');
   }
   if (c.t === 'vet' || c.t === 'mat') {
@@ -158,11 +164,19 @@ export function corrigir(ex, p, resp) {
 }
 
 // ---------- relatório ----------
-// O texto é livre. O que se confere são os números: cada campo pede que certos valores do caso da pessoa estejam lá.
-export const numerosDe = s => (String(s ?? '').match(/-?\d+(?:[.,]\d+)?/g) || []).map(x => Number(x.replace(',', '.')));
+// O texto é livre, e o jogo não o julga. O que se confere são os números (cada campo pede que certos valores do caso da pessoa
+// estejam lá), um tamanho mínimo e as perguntas de escolha que acompanham o texto.
+// "1.200" num texto pode ser mil e duzentos ou 1,2: valem as duas leituras
+export const numerosDe = s => { const t = String(s ?? '').replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, '$1.'); return (t.match(/\d+(?:[.,]\d+)?/g) || []).flatMap(x => [Number(x.replace(',', '.')), ...(/^\d{1,3}[.,]\d{3}$/.test(x) ? [Number(x.replace(/[.,]/, ''))] : [])]); };
 function corrigirRelatorio(ex, p, resp) {
-  const marcas = {};
+  const marcas = {}, certo = ex.certo(p), erros = ex.erros?.(p) || [];
   for (const c of camposDe(ex, p)) {
+    if (c.t !== 'area') {
+      let l; try { l = lerCampo(c, resp[c.id]); } catch (e) { if (!e.msg) throw e; marcas[c.id] = false; return { ok: false, leitura: true, campo: c.id, campos: marcas, fb: e.msg, motivo: 'leitura' }; }
+      marcas[c.id] = bate(c, l, certo[c.id]);
+      if (!marcas[c.id]) return { ok: false, campo: c.id, campos: marcas, motivo: `erro:${c.id}`, fb: erros.find(e => e.c === c.id && bate(c, l, e.v))?.fb || GENERICO };
+      continue;
+    }
     const t = String(resp[c.id] ?? '').trim(), palavras = new Set(normaliza(t).match(/\p{L}{3,}/gu) || []);
     marcas[c.id] = false;
     if (palavras.size < 12) return { ok: false, campo: c.id, campos: marcas, motivo: `curto:${c.id}`, fb: B('Está curto demais para convencer alguém. Escreva pelo menos duas frases com as suas palavras.', 'That is too short to convince anyone. Write at least two sentences in your own words.') };

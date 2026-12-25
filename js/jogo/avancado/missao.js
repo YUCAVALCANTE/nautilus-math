@@ -118,7 +118,7 @@ function escalonador({ M, colunas }, ops0, aoMudar) {
   } }, L('Aplicar', 'Apply'));
   const volta = h('button', { class: 'btn alt mini', type: 'button', onclick: () => { ops.pop(); pintar(true); aoMudar(); } }, L('Desfazer', 'Undo'));
   fator.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); aplicar.click(); } });
-  caixa.append(quadro, h('div', { class: 'av-op-linha' }, alvo, tipo, fator, vez, outra, aplicar, volta), aviso, lista);
+  caixa.append(quadro, h('div', { class: 'av-op-linha' }, alvo, tipo, fator, vez, outra, h('span', { class: 'av-par' }, aplicar, volta)), aviso, lista);
   pintar();
   return { el: caixa, valor: () => ops.map(o => [...o]), n };
 }
@@ -128,7 +128,10 @@ function montador(pr, r0, aoMudar) {
   let r = (r0 || []).map(x => [...x]);
   const por = Object.fromEntries(pr.linhas.map(l => [l.id, l])), ordem = ordemNaTela(pr.linhas), razoes = ordemNaTela(pr.razoes);
   const banco = h('ul', { class: 'pv-banco' }), prova = h('ol', { class: 'pv-prova' });
-  const caixa = h('div', { class: 'av-prova' }, h('div', {}, h('h3', {}, L('Linhas disponíveis', 'Available lines')), banco), h('div', {}, h('h3', {}, L('Sua prova', 'Your proof')), prova));
+  const conta = h('p', { class: 'av-ajuda pv-guia' });
+  // no celular a prova fica embaixo das linhas: o botão leva de volta a elas
+  const mais = h('button', { type: 'button', class: 'btn alt mini pv-mais', onclick: () => { banco.querySelector('button')?.focus({ preventScroll: true }); caixa.scrollIntoView({ block: 'start' }); } });
+  const caixa = h('div', { class: 'av-prova' }, h('div', { class: 'pv-esq' }, h('h3', {}, L('Linhas disponíveis', 'Available lines')), conta, banco), h('div', {}, h('h3', {}, L('Sua prova', 'Your proof')), prova, mais));
   function pintar(foco) {
     banco.replaceChildren(...ordem.map(i => pr.linhas[i]).filter(l => !r.some(x => x[0] === l.id)).map(l => h('li', {}, h('button', { type: 'button', class: 'pv-linha', 'data-linha': l.id, onclick: () => { r.push([l.id, '']); som.encaixe(); pintar(`r-${l.id}`); aoMudar(); } }, falado(l.tx)))));
     prova.replaceChildren(...(r.length ? r.map(([id, z], k) => {
@@ -137,7 +140,10 @@ function montador(pr, r0, aoMudar) {
       const sel = h('select', { 'aria-label': L(`Por que a linha ${k + 1} vale?`, `Why does line ${k + 1} hold?`), 'data-foco': `r-${id}`, onchange: e => { r[k][1] = e.target.value; aoMudar(); } }, h('option', { value: '' }, L('Por quê?', 'Why?')), razoes.map(i => h('option', { value: pr.razoes[i][0] }, corrido(tx(pr.razoes[i][1]), getLang()))));
       sel.value = z;
       return h('li', { 'data-linha': id }, h('span', { class: 'pv-tx' }, R(por[id].tx)), sel, h('span', { class: 'pv-bs' }, mover(-1, '↑', L('Subir', 'Move up')), mover(1, '↓', L('Descer', 'Move down')), h('button', { type: 'button', class: 'pv-b', 'aria-label': `${L('Tirar', 'Remove')}: ${texto}`, onclick: () => { r.splice(k, 1); pintar('banco'); aoMudar(); } }, '✕')));
-    }) : [h('li', { class: 'pv-vazia' }, L('Toque numa linha para trazê-la para cá.', 'Tap a line to bring it here.'))]));
+    }) : [h('li', { class: 'pv-vazia' }, L('Vazia por enquanto. As linhas que você escolher aparecem aqui, na ordem em que foram tocadas.', 'Empty for now. The lines you pick appear here, in the order you tapped them.'))]));
+    const sobra = pr.linhas.length - r.length;
+    conta.textContent = sobra ? L(`Toque numa linha para levá-la para a sua prova${r.length ? `, que já tem ${r.length}` : ''}. Nem todas servem.`, `Tap a line to move it to your proof${r.length ? `, which already has ${r.length}` : ''}. Not all of them belong.`) : L('Você usou todas as linhas, e nem todas servem.', 'You used every line, and not all of them belong.');
+    mais.textContent = L(`↑ Escolher outra linha (${sobra === 1 ? 'resta 1' : `restam ${sobra}`})`, `↑ Pick another line (${sobra} left)`); mais.hidden = !r.length || !sobra;
     if (foco) (foco === 'banco' ? banco.querySelector('button') : caixa.querySelector(`[data-foco="${foco}"]:not(:disabled)`) || prova.querySelector('select'))?.focus();
   }
   pintar();
@@ -202,11 +208,17 @@ export async function abrirAvancada(C, id, pagina, montar) {
   const caso = () => h('section', { class: 'av-leitura av-caso' }, h('div', {}, h('h2', { tabindex: '-1' }, L('O caso', 'The case')), voz(m.caso.map(x => h('p', {}, R(x)))),
     h('p', { class: 'av-resumo' }, h('b', {}, L('Nesta missão: ', 'In this mission: ')), R(m.resumo), ' ', L(`${exs.length} exercícios, uns ${m.minutos} minutos com papel e lápis.`, `${exs.length} exercises, about ${m.minutos} minutes with pencil and paper.`)),
     adiante(L('Ver a ideia', 'See the idea'))),
-    h('figure', { class: 'av-especie' }, fossil(id, fracao(id), 'av-grande'), h('figcaption', {}, h('i', { lang: 'la' }, F.especie), tx(F.nota))));
+    especie());
   const textoIdeia = () => m.ideia.map(x => h('p', {}, R(x)));
   const textoExemplo = () => h('ol', { class: 'av-passos' }, m.exemplo.passos.map(x => h('li', {}, R(x))));
-  const ideia = () => h('section', { class: 'av-leitura' }, h('h2', { tabindex: '-1' }, L('A ideia e o porquê', 'The idea and the reason')), h('div', { class: 'av-corrido' }, textoIdeia()), adiante(L('Ver um exemplo resolvido', 'See a worked example')));
-  const exemplo = () => h('section', { class: 'av-leitura' }, h('p', { class: 'sobre' }, L('Exemplo resolvido', 'Worked example')), h('h2', { tabindex: '-1' }, R(m.exemplo.titulo)), textoExemplo(), adiante(L('Agora eu', 'Now me')));
+  // no computador, a leitura divide a tela: a ideia ao lado do fóssil, e o exemplo ao lado das regras que ele usa
+  const larga = matchMedia('(min-width: 961px)');
+  const especie = () => h('figure', { class: 'av-especie' }, fossil(id, fracao(id), 'av-grande'), h('figcaption', {}, h('i', { lang: 'la' }, F.especie), tx(F.nota)));
+  const ideia = () => h('section', { class: 'av-leitura av-duas' }, h('div', {}, h('h2', { tabindex: '-1' }, L('A ideia e o porquê', 'The idea and the reason')), h('div', { class: 'av-corrido' }, textoIdeia()), adiante(L('Ver um exemplo resolvido', 'See a worked example'))), h('aside', { class: 'av-lado so-larga', 'aria-label': L('O fóssil da missão', 'The mission fossil') }, especie()));
+  const exemplo = () => {
+    const regras = fecharCaixa(L('As regras usadas aqui', 'The rules used here'), textoIdeia()); regras.open = larga.matches;
+    return h('section', { class: 'av-leitura av-duas' }, h('div', {}, h('p', { class: 'sobre' }, L('Exemplo resolvido', 'Worked example')), h('h2', { tabindex: '-1' }, R(m.exemplo.titulo)), textoExemplo(), adiante(L('Agora eu', 'Now me'))), h('aside', { class: 'av-lado av-regras', 'aria-label': L('Consulta', 'Reference') }, regras));
+  };
 
   function exercicio(ex, n) {
     let rod = reg.rod[ex.id] || 0, revelado = false;
@@ -214,7 +226,7 @@ export async function abrirAvancada(C, id, pagina, montar) {
     let resp = reg.resp[ex.id] || {}, dicas = reg.dica?.[ex.id] || 0;
     const U = {}, saida = h('div', { class: 'retorno-area' }), depois = h('div', { class: 'av-depois' }), pistas = h('ol', { class: 'av-dicas' });
     const podeSortear = !!ex.gerar && !ex.dados;
-    const coletar = () => { const r = {}; for (const [k, u] of Object.entries(U)) r[k] = u.valor(); if (linhas) r.ops = linhas.valor(); if (prova) r.prova = prova.valor(); return r; };
+    const coletar = () => { const r = {}; for (const [k, u] of Object.entries(U)) r[k] = u.valor(); if (linhas) r.ops = linhas.valor(); if (prova) r.prova = prova.valor(); if (crit) r.criterios = [...crit.querySelectorAll('input')].flatMap((e, i) => (e.checked ? [i] : [])); return r; };
     const fig = ex.figura ? figura(ex.figura(p, valores(resp))) : null;
     function valores(r) { const v = {}; for (const c of K.camposDe(ex, p)) { try { const l = K.lerCampo(c, r[c.id] === undefined && c.t === 'regua' ? c.inicio : r[c.id]); v[c.id] = l.v ?? l.arv; } catch { /* ainda vazio */ } } return v; }
     const mudou = () => {
@@ -231,11 +243,13 @@ export async function abrirAvancada(C, id, pagina, montar) {
     const t = ex.tabela?.(p), naTabela = new Set(t ? t.linhas.flat().filter(x => x?.campo).map(x => x.campo) : []);
     naTabela.forEach(k => U[k].solto.setAttribute('aria-label', U[k].rot));
     const tipos = [...new Set(lista.map(c => (c.t === 'vet' || c.t === 'mat' ? 'num' : c.t)).filter(x => AJUDA[x]))];
-    const conferir = h('button', { class: 'btn primario', type: 'submit' }, L('Conferir', 'Check'));
+    const conferir = h('button', { class: 'btn primario', type: 'submit' }, ex.tipo === 'relatorio' ? L('Conferir números e perguntas', 'Check numbers and questions') : L('Conferir', 'Check'));
+    const crit = ex.criterios ? h('fieldset', { class: 'av-campo av-op av-crit largo' }, h('legend', { class: 'av-rot' }, L('Releia e marque o que o seu texto já cumpre. O jogo não confere esta parte.', 'Reread and tick what your text already does. The game does not check this part.')),
+      ex.criterios.map((c, i) => h('label', {}, h('input', { type: 'checkbox', value: i, checked: (resp.criterios || []).includes(i), onchange: mudou }), h('span', {}, R(c))))) : null;
     const teclado = h('div', { class: 'av-teclas', role: 'group', 'aria-label': L('Símbolos para o campo em uso', 'Symbols for the current field'), hidden: true });
     let foco = null;
     const form = h('form', { class: 'av-form', novalidate: true, onsubmit: e => { e.preventDefault(); corrigir(); } },
-      t ? tabela(t, U) : null, linhas?.el, prova?.el, h('div', { class: 'av-campos' }, lista.filter(c => !naTabela.has(c.id)).map(c => U[c.id].el)), teclado,
+      t ? tabela(t, U) : null, linhas?.el, prova?.el, h('div', { class: 'av-campos' }, lista.filter(c => !naTabela.has(c.id)).map(c => U[c.id].el)), teclado, crit,
       tipos.length ? h('p', { class: 'av-ajuda' }, tipos.map((q, i) => [i ? h('br') : null, AJUDA[q](lista.find(c => c.t === q) || {})])) : null,
       h('div', { class: 'av-botoes' }, conferir, h('button', { type: 'button', class: 'btn alt av-dica', onclick: dar }, ''), podeSortear ? h('button', { type: 'button', class: 'btn alt av-outros', onclick: () => sortearOutro() }, L('Outros números', 'Other numbers')) : null));
     form.addEventListener('focusin', e => {
@@ -273,7 +287,7 @@ export async function abrirAvancada(C, id, pagina, montar) {
       E.resolverAvancado(id, ex.id, dicas, exs.length);
       concha.revelar(fracao(id)); lateral?.revelar(fracao(id)); pintarTrilho();
       const fim = ex.concluir ? resolve(ex.concluir, p) : null;
-      limpar(saida).append(retorno('ok', L('Certo!', 'Right!'), fim ? h('p', {}, R(fim)) : null));
+      limpar(saida).append(retorno('ok', ex.tipo === 'relatorio' ? L('Números e perguntas conferidos', 'Numbers and questions checked') : L('Certo!', 'Right!'), crit ? h('p', {}, L(`Pela sua própria avaliação: ${resp.criterios.length} de ${ex.criterios.length} critérios.`, `By your own assessment: ${resp.criterios.length} of ${ex.criterios.length} criteria.`)) : null, fim ? h('p', {}, R(fim)) : null));
       if (!antes && reg.concluidaEm) { ev('licao_fim', { licao: id }); som.concluir(); }
       acoesDepois();
     }
@@ -292,9 +306,9 @@ export async function abrirAvancada(C, id, pagina, montar) {
         fecharCaixa(L('Rever a ideia', 'Review the idea'), textoIdeia()), fecharCaixa(L('Rever o exemplo resolvido', 'Review the worked example'), h('p', {}, h('b', {}, R(m.exemplo.titulo))), textoExemplo())));
   }
   function copias(ex, p, resp) {
-    const texto = () => [`${corrido(tx(m.titulo), getLang())} · Nautilus.math`, ...K.camposDe(ex, p).flatMap(c => ['', corrido(tx(c.rot), getLang()), resp[c.id]])].join('\n');
+    const texto = () => [`${corrido(tx(m.titulo), getLang())} · Nautilus.math`, ...K.camposDe(ex, p).filter(c => c.t === 'area').flatMap(c => ['', corrido(tx(c.rot), getLang()), resp[c.id]])].join('\n');
     const copiar = h('button', { type: 'button', class: 'btn alt', onclick: async () => { try { await navigator.clipboard.writeText(texto()); copiar.textContent = L('Copiado', 'Copied'); } catch { copiar.textContent = L('Não deu para copiar', 'Could not copy'); } } }, L('Copiar o relatório', 'Copy the report'));
-    return [copiar, h('button', { type: 'button', class: 'btn alt', onclick: () => print() }, L('Imprimir', 'Print')), h('div', { class: 'av-impresso', 'aria-hidden': 'true' }, h('h2', {}, tx(m.titulo)), t0(ex, p), K.camposDe(ex, p).map(c => [h('h3', {}, R(c.rot)), h('p', {}, resp[c.id])]))];
+    return [copiar, h('button', { type: 'button', class: 'btn alt', onclick: () => print() }, L('Imprimir', 'Print')), h('div', { class: 'av-impresso', 'aria-hidden': 'true' }, h('h2', {}, tx(m.titulo)), t0(ex, p), K.camposDe(ex, p).filter(c => c.t === 'area').map(c => [h('h3', {}, R(c.rot)), h('p', {}, resp[c.id])]))];
   }
   const t0 = (ex, p) => (ex.tabela ? tabela(ex.tabela(p), {}) : null);
   function fecho() {
