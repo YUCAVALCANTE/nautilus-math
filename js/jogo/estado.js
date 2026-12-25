@@ -5,7 +5,7 @@ const VERSAO = 1;
 const novo = () => ({
   v: VERSAO,
   ajustes: { idioma: null, textoMaior: false, contraste: false, animacoes: null, metricas: true },
-  missoes: {}, licoes: {}, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], antesVisto: false, liberadas: [], diagnostico: false, projeto: null,
+  missoes: {}, licoes: {}, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], antesVisto: false, liberadas: [], diagnostico: false, projeto: null, avancado: {},
 });
 
 let E = novo(), disponivel = true, aoSalvar = () => {};
@@ -34,8 +34,8 @@ export const hoje = () => Math.floor((Date.now() - new Date().getTimezoneOffset(
 
 // Só o que vai para a nuvem (ajustes ficam no aparelho)
 export function progresso() {
-  const { missoes, licoes, dias, meta, revisao, revisoes, antesVisto, liberadas, diagnostico, projeto } = E;
-  return { v: VERSAO, missoes, licoes, dias, meta, revisao, revisoes, antesVisto, liberadas, diagnostico, projeto };
+  const { missoes, licoes, dias, meta, revisao, revisoes, antesVisto, liberadas, diagnostico, projeto, avancado } = E;
+  return { v: VERSAO, missoes, licoes, dias, meta, revisao, revisoes, antesVisto, liberadas, diagnostico, projeto, avancado: avancado || {} };
 }
 
 // Junta o progresso da conta com o deste aparelho sem perder nada dos dois lados.
@@ -66,6 +66,7 @@ export function juntarProgresso(nuvem) {
   E.diagnostico = E.diagnostico || !!nuvem.diagnostico;
   // projeto final: fica o que já foi concluído; se nenhum foi, o deste aparelho (ou o da conta, se aqui não há)
   if (nuvem.projeto && (!E.projeto || (!E.projeto.concluidoEm && nuvem.projeto.concluidoEm))) E.projeto = nuvem.projeto;
+  E.avancado = juntarAvancado(E.avancado, nuvem.avancado);
   salvar();
 }
 
@@ -153,6 +154,34 @@ export function salvarRelatorio(campo, texto) {
 export function concluirProjeto() {
   if (!E.projeto) return;
   if (!E.projeto.concluidoEm) E.projeto.concluidoEm = Date.now();
+  registrarAtividade();
+  salvar();
+}
+
+// ---------- nível avançado ----------
+// Fica numa chave só dele: não entra em XP, selos, revisão, projeto nem certificado.
+// { [missao]: { s: semente dos sorteios, passo, ex: { [exercicio]: { em, d: dicas abertas } }, rod: { [exercicio]: n }, resp: { [exercicio]: rascunho }, concluidaEm } }
+export function juntarAvancado(aqui, nuvem) {
+  const out = { ...(aqui || {}) };
+  for (const [id, n] of Object.entries(nuvem || {})) {
+    const l = out[id];
+    if (!l) { out[id] = n; continue; }
+    // os dados sorteados e os rascunhos andam juntos: ficam os de quem resolveu mais (no empate, os deste aparelho)
+    const feitos = m => Object.keys(m?.ex || {}).length, base = feitos(n) > feitos(l) ? n : l;
+    const em = [l.concluidaEm, n.concluidaEm].filter(Boolean);
+    out[id] = { ...base, passo: Math.max(l.passo || 0, n.passo || 0), ex: { ...n.ex, ...l.ex } };
+    if (em.length) out[id].concluidaEm = Math.min(...em);
+  }
+  return out;
+}
+export function avancado(id) {
+  const A = E.avancado || (E.avancado = {});
+  return A[id] || (A[id] = { s: Math.floor(Math.random() * 2 ** 31).toString(36), passo: 0, ex: {}, rod: {}, resp: {} });
+}
+export function resolverAvancado(id, ex, dicas, total) {
+  const m = avancado(id);
+  if (!m.ex[ex]) m.ex[ex] = { em: Date.now(), d: dicas };
+  if (!m.concluidaEm && Object.keys(m.ex).length >= total) m.concluidaEm = Date.now();
   registrarAtividade();
   salvar();
 }

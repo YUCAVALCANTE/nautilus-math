@@ -31,7 +31,7 @@ function no(a) {
     case 'linha': return m('msup', null, no(a.a), mo('′'));
     case 'sub': return m('msub', null, no(a.a), no(a.b));
     case 'seq': return m('mrow', null, a.itens.map(x => (x.t === 'sep' ? mo(x.s, x.s === ',' ? { separator: 'true' } : null) : no(x))));
-    case 'mat': return m('mrow', null, mo('['), m('mtable', null, a.linhas.map(l => m('mtr', null, l.map(c => m('mtd', null, no(c)))))), mo(']'));
+    case 'mat': return m('mtable', { class: 'f-mat' }, a.linhas.map(l => m('mtr', null, l.map(c => m('mtd', null, no(c))))));
     case 'fn':
       if (a.n === 'sqrt') return m('msqrt', null, no(semPar(a.args[0])));
       if (a.n === 'abs') return m('mrow', null, mo('|', { form: 'prefix' }), no(semPar(a.args[0])), mo('|', { form: 'postfix' }));
@@ -53,6 +53,7 @@ function no(a) {
     }
     case 'op': {
       const { o, a: x, b: y } = a;
+      if ((o === '*' || o === '/') && x.t === 'neg') return m('mrow', null, mo('−', { form: 'prefix' }), no({ ...a, a: x.a }));
       if (o === '/') return m('mfrac', null, no(semPar(x)), no(semPar(y)));
       if (o === '^') return m('msup', null, x.t === 'fn' && x.n !== 'C' ? paren(no(x)) : dentro(x, 5), no(semPar(y)));
       if (o === '*') return m('mrow', null, dentro(x, 2), mo(a.imp ? '\u2062' : '·'), y.t === 'neg' ? paren(no(y)) : dentro(y, 2));
