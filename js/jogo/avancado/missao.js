@@ -197,7 +197,7 @@ export async function abrirAvancada(C, id, pagina, montar) {
   }
   function ir(i, focar = true) {
     guardar();
-    atual = i; reg.passo = i; E.salvar();
+    atual = i; reg.passo = i; reg.passoEm = Date.now(); E.salvar();
     history.replaceState(null, '', `#/avancado/${id}/${paginas[i]}`);
     pintarTrilho();
     limpar(corpo).append(i === 0 ? caso() : i === 1 ? ideia() : i === 2 ? exemplo() : i === paginas.length - 1 ? fecho() : exercicio(exs[i - 3], i - 3));
