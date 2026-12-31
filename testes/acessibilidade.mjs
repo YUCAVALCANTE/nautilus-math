@@ -82,9 +82,11 @@ for (const [modo, opts] of [['computador', { viewport: { width: 1280, height: 90
   await ir('#/diagnostico', '.diag-corpo h2'); await auditar(p, 'teste "Já sei um pouco"');
   await p.locator('.diag-corpo .opcao').first().click(); await auditar(p, 'teste com resposta');
   await ir('#/licao/cardumes', '.licao h1'); await auditar(p, 'lição: abertura');
-  for (const nome of ['nova ideia', 'exemplo resolvido']) { await p.click('.pl-rodape .btn'); await auditar(p, `lição: ${nome}`); }
-  while ((await p.textContent('.pl-rodape .btn')).includes('próximo')) await p.click('.pl-rodape .btn');
+  await p.click('.pl-rodape .btn'); await auditar(p, 'lição: nova ideia');
   await p.click('.pl-rodape .btn'); await p.locator('.pl-corpo .opcao').first().click(); await auditar(p, 'lição: confira');
+  await p.click('.pl-rodape .btn');
+  while ((await p.textContent('.pl-rodape .btn')).includes('próximo')) await p.click('.pl-rodape .btn');
+  await auditar(p, 'lição: exemplo resolvido');
 
   await pr(estado());
   await ir('#/mapa', '.jornada'); await p.reload(); await p.waitForSelector('.jornada'); await auditar(p, 'início com progresso');

@@ -107,7 +107,7 @@ function jornada(C, st, atalhos) {
     const restam = lab.missoes.filter(id => !st.missoes[id]?.concluida).length;
     const emAndamento = (st.missoes[prox]?.passo || 0) > 0;
     const comecou = Object.keys(st.missoes).length > 0;
-    balao = [h('p', { class: 'jr-sobre' }, `${L('Mundo', 'World')} ${mundo.numero} · ${tx(mundo.nome)} · ${L(`uns ${minutos(def)} min`, `about ${minutos(def)} min`)}`),
+    balao = [h('p', { class: 'jr-sobre' }, `${L('Mundo', 'World')} ${mundo.numero} · ${tx(mundo.nome)} · ${comecou ? L(`uns ${minutos(def)} min`, `about ${minutos(def)} min`) : L(`1ª pergunta em 1 min · missão de uns ${minutos(def)} min`, `first question in 1 min · mission of about ${minutos(def)} min`)}`),
       h('p', { class: 'jr-titulo' }, tx(def.titulo)),
       h('p', { class: 'jr-falta' }, !comecou
         ? L('Eu guardo uma câmara para cada ideia. Vamos acender a primeira juntos?', 'I keep one chamber for every idea. Shall we light the first one together?')

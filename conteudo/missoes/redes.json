@@ -143,6 +143,7 @@
    ]
   },
   "confira": {
+    "comFigura": true,
    "pergunta": {
     "pt": "Depois de fixar S, qual vértice o Dijkstra fixa em seguida?",
     "en": "After fixing S, which vertex does Dijkstra fix next?"
