@@ -90,9 +90,10 @@
    ]
   },
   "confira": {
+    "comFigura": true,
    "pergunta": {
-    "pt": "No exemplo, quanto custa a rota A → C → B?",
-    "en": "In the example, how much does the route A → C → B cost?"
+    "pt": "Na figura, quanto custa a rota A → C → B?",
+    "en": "In the figure, how much does the route A → C → B cost?"
    },
    "opcoes": [
     {

@@ -9,6 +9,7 @@ import { ev } from './metricas.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 import { lerNumero, perto, fmt, nivel, xp } from './logica.js';
 import { ordemNaTela } from './ordem.js';
+import { gestoDeEspera } from './espera.js';
 
 const f = v => fmt(v, getLang());
 
@@ -40,7 +41,7 @@ const textoPrevisao = (pv, valor) => pv.opcoes ? tx(pv.opcoes[valor]) : f(valor)
 const previsaoCerta = (pv, valor) => pv.opcoes ? valor === pv.resposta : perto(valor, pv.resposta, pv.tolerancia ?? 0);
 
 // ---------- lição ----------
-// Em tela focada, um passo por vez (abertura → nova ideia → exemplo resolvido → confira), como no Silk.
+// Em tela focada, um passo por vez (abertura → nova ideia → confira → exemplo resolvido): a primeira pergunta chega em dois cliques, como no Silk.
 export function mundoDe(C, id) {
   if (C.projeto?.problemas.some(p => p.id === id)) return L('Projeto final', 'Final project');
   const lab = C.labs.find(l => l.missoes.includes(id));
@@ -52,7 +53,7 @@ export function mostrarLicao(C, id, raiz, { aoComecar }) {
   const L0 = def.licao;
   const passos = L0.exemplo.passos;
   const P = player({ mundo: mundoDe(C, id), titulo: tx(def.titulo) });
-  const telas = ['abertura', 'ideia', 'exemplo', 'confira'];
+  const telas = ['abertura', 'ideia', 'confira', 'exemplo'];
   let k = 0;
   const sair = () => { E.marcarLicao(id); aoComecar(); };
   limpar(raiz).append(h('article', { class: 'licao' }, P.el));
@@ -80,7 +81,7 @@ export function mostrarLicao(C, id, raiz, { aoComecar }) {
       pintar();
       partes.push(chip(L('Exemplo resolvido', 'Worked example')), h('h1', { tabindex: '-1' }, t('exemploResolvido')),
         h('div', { class: 'exemplo-grade' }, figura(L0.exemplo.figura), lista));
-      const rotulo = () => { botao.textContent = vistos < passos.length ? t('proximoPasso') : L('Continuar', 'Continue'); };
+      const rotulo = () => { botao.textContent = vistos < passos.length ? t('proximoPasso') : t('comecarMissao'); };
       botao.removeEventListener('click', avancar);
       botao.addEventListener('click', () => {
         if (vistos < passos.length) { vistos++; pintar(); anunciar(tx(passos[vistos - 1])); rotulo(); }
@@ -90,14 +91,17 @@ export function mostrarLicao(C, id, raiz, { aoComecar }) {
     } else {
       const confRet = h('div', { 'aria-live': 'polite' });
       partes.push(chip(L('Confira', 'Check')), h('h1', { tabindex: '-1' }, t('confira')), fala(def.quem, h('p', { class: 'pl-pergunta' }, tx(L0.confira.pergunta))),
+        L0.confira.comFigura ? h('div', { class: 'confira-figura' }, figura({ ...L0.exemplo.figura, destacar: undefined })) : null,
         escolha(L0.confira.opcoes, (o, i, b) => {
           b.classList.add(o.ok ? 'certa' : 'errada');
           limpar(confRet).append(retorno(o.ok ? 'ok' : 'nao', o.ok ? t('ok') : t('nao'), tx(o.fb)));
         }), confRet);
-      botao.textContent = t('comecarMissao');
+      botao.textContent = L('Ver o exemplo resolvido', 'See the worked example');
     }
-    limpar(P.corpo).append(...partes);
+    limpar(P.corpo).append(...partes.filter(Boolean));
     limpar(P.rodape).append(botao);
+    const quemFala = P.corpo.querySelector('.fala');
+    if (quemFala) gestoDeEspera(quemFala); // dá um oi para quem fica parado
     if (k > 0) P.corpo.querySelector('h1').focus();
   }
   mostrar();
@@ -243,6 +247,7 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
     if (blocoPrev && !blocoPrev.feita()) { corpo.setAttribute('inert', ''); corpo.classList.add('travado'); }
 
     limpar(area).append(...[...cabeca, rotulo, pedido, blocoPrev?.el, corpo, ret, pistas].filter(Boolean));
+    gestoDeEspera(pedido);
     limpar(P.rodape).append(seguir);
     if (blocoPrev?.feita()) blocoPrev.liberar();
     if (blocoPrev && !blocoPrev.feita()) blocoPrev.el.querySelector('input, button')?.focus();

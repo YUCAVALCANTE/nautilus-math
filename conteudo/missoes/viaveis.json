@@ -84,6 +84,7 @@
    ]
   },
   "confira": {
+    "comFigura": true,
    "pergunta": {
     "pt": "A carga (6, 3) é viável?",
     "en": "Is the load (6, 3) feasible?"

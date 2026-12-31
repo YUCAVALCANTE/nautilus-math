@@ -202,11 +202,13 @@ async function resolverEtapa(p, et) {
     await p.waitForSelector('.licao h1');
     ok(await p.locator('.player .pl-fechar').count() === 1 && await p.locator('#topo').isHidden(), 'missão nova abre a lição antes, em tela focada');
     await p.click('.pl-rodape .btn'); // abertura → nova ideia
-    await p.click('.pl-rodape .btn'); // nova ideia → exemplo
+    await p.click('.pl-rodape .btn'); // nova ideia → confira
+    ok(await p.locator('.pl-corpo .opcao').count() >= 2, 'a primeira pergunta chega em dois cliques');
+    ok((await p.locator('.confira-figura svg').count() === 1) === !!def.licao.confira.comFigura, 'a figura acompanha a pergunta que depende dela');
+    await p.click('.pl-rodape .btn'); // confira → exemplo resolvido
     const passos = def.licao.exemplo.passos.length;
     for (let i = 1; i < passos; i++) await p.click('.pl-rodape .btn:has-text("Mostrar o próximo passo")');
     ok(await p.locator('.passos-exemplo li').count() === passos, `exemplo resolvido mostra os ${passos} passos`);
-    await p.click('.pl-rodape .btn'); // exemplo → confira
     await p.click('.pl-rodape .btn:has-text("Começar a missão")');
     await p.waitForSelector('.bancada');
     const etapas = [...def.etapas, def.transferencia];
