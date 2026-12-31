@@ -113,7 +113,7 @@ ${JSON.stringify(ld, null, 2)}
   <h1 data-pt="${esc(s.titulo.pt)}" data-en="${esc(s.titulo.en)}">${esc(s.titulo.pt)}</h1>
   <p class="lead" data-pt="${esc(s.descricao.pt)}" data-en="${esc(s.descricao.en)}">${esc(s.descricao.pt)}</p>
   <p class="cta"><a class="botao" href="../../#/licao/${id}">▶ ${bi({ pt: `Jogar a missão “${m.titulo.pt}”`, en: `Play the mission “${m.titulo.en}”` })}</a></p>
-  <p class="nota">${bi({ pt: 'Grátis, sem instalar nada e sem conta. Tudo o que se arrasta também funciona pelo teclado.', en: 'Free, nothing to install and no account. Everything you can drag also works from the keyboard.' })}</p>
+  <p class="nota">${bi({ pt: 'Grátis, sem instalar nada e com a primeira missão sem conta. Tudo o que se arrasta também funciona pelo teclado.', en: 'Free, nothing to install, and the first mission needs no account. Everything you can drag also works from the keyboard.' })}</p>
 
   <section aria-labelledby="t-ideia">
     <h2 id="t-ideia">${bi({ pt: 'A ideia', en: 'The idea' })}</h2>

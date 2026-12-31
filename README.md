@@ -57,7 +57,7 @@ No relatório da última missão o jogo confere só os números citados, um tama
 
 As escolhas de didática vêm de pesquisa: falha produtiva (prever antes de ver), integração intrínseca (a matemática é a própria mecânica), manipulação direta com alternativa numérica, exemplos resolvidos com revelação gradual, pistas em três degraus e revisão espaçada. Os laboratórios aceitam qualquer solução válida e explicam o erro mais comum de cada conta.
 
-Tem também: conta opcional da Code Fauna (Google, GitHub ou Microsoft) com progresso na nuvem, certificado com código e QR (sigla NMT, 12 horas) para quem conclui as vinte missões e o projeto final, conquistas, meta semanal, PT/EN, texto maior, alto contraste, animações desligáveis e uma página de aula por missão para busca (`aulas/`).
+Tem também: conta da Code Fauna (Google, GitHub ou Microsoft) com progresso na nuvem, certificado com código e QR (sigla NMT, 12 horas) para quem conclui as vinte missões e o projeto final, conquistas, meta semanal, PT/EN, texto maior, alto contraste, animações desligáveis e uma página de aula por missão para busca (`aulas/`).
 
 A referência oficial é o GDD v1.0 e o documento mestre v2.0, no [hub da Code Fauna](https://github.com/YUCAVALCANTE/code-fauna/tree/main/docs).
 
