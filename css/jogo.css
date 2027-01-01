@@ -593,3 +593,11 @@ article.licao, div.missao { max-width: none; padding-top: 0; }
 .marco-anda { position: absolute; z-index: 5; pointer-events: none; inset: 0; }
 .mundo-item:has(.marco-anda) { z-index: 3; }
 .m-nautilus { cursor: pointer; }
+
+/* conquista nova: a concha cresce em espiral: a cada volta fica maior, na mesma forma; uma vez só */
+.conq-nova-item > :first-child { animation: concha-cresce 1.2s linear 0.35s both; }
+.conq-nova-item:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.conq-nova-item:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes concha-cresce { 0% { opacity: 0; transform: rotate(-270deg) scale(.2); } 33% { opacity: .6; transform: rotate(-180deg) scale(.34); } 66% { opacity: .85; transform: rotate(-90deg) scale(.58); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .conq-nova-item > :first-child { animation: none; } }
+.sem-movimento .conq-nova-item > :first-child { animation: none; }
