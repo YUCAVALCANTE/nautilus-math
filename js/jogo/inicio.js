@@ -7,6 +7,7 @@ import { h, s, limpar, fala, retrato } from './ui.js';
 import * as E from './estado.js';
 import { nivel, xp } from './logica.js';
 import { quadroDaCamara, instrumento, profundimetro, cronometro, camaraSVG, perolaSVG, vigiarSifao, reagirAoRedor } from './mar.js';
+import { andarNoMapa } from './caminho.js';
 
 export const NIVEIS = [
   { xp: 0, pt: 'Primeira câmara', en: 'First chamber' },
@@ -198,7 +199,7 @@ function descida(C, st, statusMissao, bloqueada) {
         texto.append(h('p', { class: 'cam-fala' }, tx(lab.resumo)));
         mascote = retrato('nautilus', 'desc-mascote');
         areaMascote = li;
-        arte.append(mascote);
+        arte.append(h('span', { class: 'marco-anda', 'aria-hidden': 'true' }, mascote)); // quem nada pela concha até a câmara da vez
       }
     } else {
       texto.append(h('p', { class: 'cam-futuro' }, tx(m.missao), ' ', L('Esta câmara ainda está selada: chega numa próxima versão, sem custo.', 'This chamber is still sealed: it arrives in a future version, at no cost.')));
@@ -251,5 +252,6 @@ export function telaInicio(C, raiz, { statusMissao, atalhos, instrumentos, depoi
   // o Nautilus da cena também reage ao botão
   const cm = raiz.querySelector('.cm-mascote'), bt = raiz.querySelector('.jornada-btn');
   if (cm && bt) ['pointerenter', 'focus'].forEach(ev => bt.addEventListener(ev, () => window.NMMascotes?.reagir(cm, 'feliz', 1400)));
+  andarNoMapa(raiz.querySelector('.descida .marco-anda'), [...raiz.querySelectorAll('.descida .mundo-item[id^="mundo-"]')].map(el => ({ id: el.id.slice(6), el: el.querySelector('.cam-arte') })), String(mundoAtual(C, st)), { olha: -1 });
   return d.parar;
 }
