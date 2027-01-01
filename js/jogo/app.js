@@ -3,6 +3,7 @@
 // #/avancado[/<missao>[/<parte>]].
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, anunciar, limpar, retrato, redesenharRetratos } from './ui.js';
+import { vozDoBicho, ligarVoz, vozLigada } from './voz.js';
 import { telaDiagnostico } from './diagnostico.js';
 import * as E from './estado.js';
 import { mostrarLicao, abrirMissao } from './motor.js';
@@ -31,9 +32,12 @@ async function carregarConteudo() {
   return { labs: labs.laboratorios, missoes, ordem: ids, mundos, projeto };
 }
 
+// clicar no bicho, em qualquer tela, faz ele falar
+document.addEventListener('click', e => { if (e.target.closest?.('.m-nautilus')) vozDoBicho(); });
 function aplicarAjustes() {
   const a = E.estado().ajustes;
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ligarVoz(a.somBicho ?? a.sons !== false); // quem já jogava sem som continua sem som
   document.documentElement.classList.toggle('texto-maior', !!a.textoMaior);
   document.documentElement.classList.toggle('alto-contraste', !!a.contraste);
   document.documentElement.classList.toggle('sem-movimento', a.animacoes === false || (a.animacoes == null && reduz));
@@ -97,7 +101,8 @@ function abrirAjustes() {
     caixa('textoMaior', t('textoMaior'), !!a.textoMaior, v => E.ajustar('textoMaior', v)),
     caixa('contraste', t('contraste'), !!a.contraste, v => E.ajustar('contraste', v)),
     caixa('animacoes', t('animacoes'), !document.documentElement.classList.contains('sem-movimento'), v => E.ajustar('animacoes', v)),
-    caixa('sons', t('sons'), a.sons !== false, v => E.ajustar('sons', v)),
+    caixa('sons', L('Sons do jogo', 'Game sounds'), a.sons !== false, v => { E.ajustar('somBicho', vozLigada()); E.ajustar('sons', v); }),
+    caixa('somBicho', L('Som do bicho', 'Animal sounds'), vozLigada(), v => { E.ajustar('somBicho', v); ligarVoz(v); vozDoBicho(); }),
     caixa('metricas', L('Métricas anônimas', 'Anonymous metrics'), a.metricas !== false, v => E.ajustar('metricas', v)),
     h('p', { class: 'small aj-nota' }, L('Contam, sem nome nem conta, em que etapa as pessoas param e que erro mais confunde, para melhorar as missões. Nada do que você digita é enviado. Com “Não rastrear” ligado no navegador, nada sai.', 'They count, with no name or account, where people stop and which mistake confuses most, to improve the missions. Nothing you type is sent. With “Do Not Track” on in your browser, nothing is sent.')),
     h('hr'), apagar);

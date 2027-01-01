@@ -3,6 +3,7 @@
 import { t, tx, L, getLang } from './i18n.js';
 import { h, anunciar, limpar, fala, retorno, escolha, retrato, player, chip } from './ui.js';
 import { som } from './audio.js';
+import { vozDoBicho } from './voz.js';
 import * as E from './estado.js';
 import { LABS, figura } from './oficinas.js';
 import { ev } from './metricas.js';
@@ -285,6 +286,7 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
     anunciar(t('resultadoTitulo'));
     som.concluir();
     if (novas?.length) setTimeout(() => som.conquista(), 700);
+    setTimeout(() => { if (festa.isConnected) vozDoBicho(); }, 2000); // depois da música, o bicho comemora
     window.NMMascotes?.reagir(festa, 'feliz', 2600);
   }
 
