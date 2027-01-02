@@ -1,6 +1,7 @@
 // Nautilus.math: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço:
 // #/antes, #/mapa, #/revisao, #/certificado, #/projeto[/missao|escolher|editar|feito], #/licao/<missao>, #/missao/<missao>,
 // #/avancado[/<missao>[/<parte>]].
+import { recado } from './cuidados.js';
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, anunciar, limpar, retrato, redesenharRetratos, cliqueSeparado } from './ui.js';
 import { vozDoBicho, ligarVoz, vozLigada } from './voz.js';
@@ -191,7 +192,7 @@ function rota() {
   if (tela === 'antes') telaAntes();
   else if ((tela === 'licao' || tela === 'missao') && C.missoes[id] && !E.liberada(C, id)) {
     location.replace('#/mapa');
-    anunciar(L('Essa missão ainda está bloqueada. Conclua a anterior para liberar.', 'That mission is still locked. Finish the previous one to unlock it.'));
+    recado(L('Essa missão ainda está bloqueada. Conclua a anterior para liberar.', 'That mission is still locked. Finish the previous one to unlock it.'));
     return;
   } else if (tela === 'diagnostico') {
     document.title = `${L('Já sei um pouco', 'I already know some')} · Nautilus.math`;
