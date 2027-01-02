@@ -2,7 +2,7 @@
 // #/antes, #/mapa, #/revisao, #/certificado, #/projeto[/missao|escolher|editar|feito], #/licao/<missao>, #/missao/<missao>,
 // #/avancado[/<missao>[/<parte>]].
 import { t, tx, L, setLang, getLang } from './i18n.js';
-import { h, anunciar, limpar, retrato, redesenharRetratos } from './ui.js';
+import { h, anunciar, limpar, retrato, redesenharRetratos, cliqueSeparado } from './ui.js';
 import { vozDoBicho, ligarVoz, vozLigada } from './voz.js';
 import { telaDiagnostico } from './diagnostico.js';
 import * as E from './estado.js';
@@ -90,8 +90,9 @@ function abrirAjustes() {
   const voltar = document.activeElement;
   const caixa = (chave, rotulo, valor, aoMudar) => h('label', { class: 'ajuste' },
     h('input', { type: 'checkbox', checked: valor, onchange: e => { aoMudar(e.target.checked); aplicarAjustes(); } }), h('span', {}, rotulo));
-  let confirmar = false;
-  const apagar = h('button', { class: 'btn perigo mini', type: 'button', onclick: () => {
+  let confirmar = false; const separado = cliqueSeparado();
+  const apagar = h('button', { class: 'btn perigo mini', type: 'button', onclick: e => {
+    if (!separado(e)) return;
     if (!confirmar) { confirmar = true; apagar.textContent = t('apagarQ'); return; }
     E.limparProgresso(usuario()?.id); anunciar(t('apagado')); fechar(); rota();
   } }, usuario() ? L('Apagar meu progresso neste aparelho e na conta', 'Delete my progress on this device and in the account') : t('apagarProgresso'));
